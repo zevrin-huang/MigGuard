@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this artifact or benchmark, please cite our PVLDB Vol. 20 paper."
+title: "MigGuard: Mechanism-Based Verification and Repair of Online PostgreSQL Migrations [Experiment, Analysis & Benchmark]"
+type: software
+authors:
+  - family-names: "Huang"
+    given-names: "Zebin"
+repository-code: "https://github.com/zevrin-huang/MigGuard"
+license: MIT
+preferred-citation:
+  type: article
+  title: "MigGuard: Mechanism-Based Verification and Repair of Online PostgreSQL Migrations [Experiment, Analysis & Benchmark]"
+  authors:
+    - family-names: "Huang"
+      given-names: "Zebin"
+  journal: "Proceedings of the VLDB Endowment (PVLDB)"
+  volume: 20
+  year: 2027

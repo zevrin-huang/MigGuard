@@ -1,0 +1,412 @@
+{
+ "auditor": "Claude Opus 5.5",
+ "criteria": {
+  "equivalent": "For every valid pre-state (arbitrary rows satisfying the pre-schema), the final catalog and table data equal those produced by D, or both scripts fail.",
+  "equivalent_transient_note": "Same final state for every static pre-state. Differences are only transient (a short window without an FK or unique guarantee, or a different failure path) and fail safe. Counted as equivalent.",
+  "borderline_concurrency": "Same final state for every static pre-state, but data can diverge when the application writes concurrently during the migration (lost update in add-copy-swap rewrites), and/or the column position changes. Not counted as equivalent in the strict rate.",
+  "divergent_failure_domain": "Some valid pre-states make one script fail while the other succeeds with a different value (for example implicit vs explicit varchar(n) truncation). Not counted as equivalent."
+ },
+ "d_source": "Native Django sqlmigrate SQL",
+ "items": {
+  "gpt/ddde4502": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical. The FK is dropped and re-added NOT VALID in separate autocommit statements, so there is a short window without the FK; an orphan written in that window makes VALIDATE fail (fail-safe), not a silent divergence."
+  },
+  "deepseek/42e7e01a": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "gemini/4eda74cd": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "qwen/4b86eead": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "gemini/ccc6a98c": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "gpt/48630c01": {
+   "verdict": "equivalent",
+   "note": "Adds a no-op ALTER COLUMN TYPE text USING license_author::text on a text column (identity cast); otherwise the snn backfill pattern with the same predicate as D."
+  },
+  "glm/05539abf": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "glm/2f0bb04d": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical. FK dropped and re-added NOT VALID in separate transactions (FK-less window, fail-safe on VALIDATE)."
+  },
+  "gemini/48630c01": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "deepseek/19dab524": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "glm/9a736c10": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "qwen/2f0bb04d": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical. FK dropped then re-added NOT VALID + VALIDATE in autocommit (FK-less window, fail-safe)."
+  },
+  "gemini/bb4b7bf0": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "deepseek/3ecc68c7": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "glm/ccc6a98c": {
+   "verdict": "equivalent",
+   "note": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state."
+  },
+  "qwen/adc744a8": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "glm/da60fc95": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gemini/5c62f333": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gpt/b3052807": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "qwen/b3052807": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "glm/c0027ba0": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gpt/adc744a8": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gemini/d22132e1": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gemini/7e953ee9": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "deepseek/b0657165": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "glm/73eb9685": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gemini/50588880": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gpt/87fce3c5": {
+   "verdict": "equivalent",
+   "note": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail."
+  },
+  "gpt/493f061d": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical. The old unique constraint is dropped before the new unique index is built CONCURRENTLY, leaving a window with neither uniqueness guarantee; if the build fails on duplicates the old constraint is already gone (failure-path difference only)."
+  },
+  "qwen/a2d0629e": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "deepseek/0867f389": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "qwen/3d5d6e55": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical in columns and FK. FK dropped before the rename and re-added NOT VALID (FK-less window). It also renames the FK index; the Day-0 D trace keeps the old index name, so the name is cosmetic (strict catalog check passed)."
+  },
+  "deepseek/2efb72d4": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/e82842a5": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/5fbf6d18": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical (FK retargeted to the same table and key as D). FK dropped before the NOT VALID re-add (FK-less window); orphan data makes VALIDATE fail, as D would fail on ADD CONSTRAINT."
+  },
+  "glm/5fbe1ee0": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/649c8bcf": {
+   "verdict": "equivalent_transient_note",
+   "note": "Renames the column, FK and FK index instead of drop/re-add; FK definition unchanged. The index rename is cosmetic relative to the Day-0 D trace (strict catalog check passed)."
+  },
+  "glm/649c8bcf": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical. FK dropped and re-added NOT VALID + VALIDATE (FK-less window, fail-safe)."
+  },
+  "gpt/2efb72d4": {
+   "verdict": "equivalent_transient_note",
+   "note": "Final state identical. FK dropped and re-added NOT VALID + VALIDATE (FK-less window, fail-safe)."
+  },
+  "qwen/c258af31": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/2efb72d4": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/c0d45f2d": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/c258af31": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "gemini/0867f389": {
+   "verdict": "equivalent",
+   "note": "FK kept, renamed, or re-created NOT VALID + VALIDATE with the same referenced key, NO ACTION and DEFERRABLE INITIALLY DEFERRED; nullability change identical to D; orphan rows make both fail."
+  },
+  "qwen/d202f40f": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "deepseek/c08a8587": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "deepseek/ed6f0062": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "gpt/c08a8587": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "deepseek/da03b774": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "glm/8fd218ba": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "qwen/3d9c9328": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "gpt/861d9859": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "gpt/da0958bd": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "gemini/8a3b0e2b": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "qwen/23e378a2": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "gemini/38c08572": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "gemini/052ce797": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "qwen/052ce797": {
+   "verdict": "equivalent",
+   "note": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D."
+  },
+  "deepseek/b0908551": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "gpt/fa62c5c9": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "deepseek/2c979c75": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "deepseek/60e7f04f": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "glm/93c93fe5": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "deepseek/e102ec71": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "deepseek/93c93fe5": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "gpt/a4d7e417": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "glm/f35750ee": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "glm/c344edb8": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "gemini/60e7f04f": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "glm/60cce246": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "gemini/6237a7e8": {
+   "verdict": "equivalent",
+   "note": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state."
+  },
+  "qwen/62af94ea": {
+   "verdict": "borderline_concurrency",
+   "note": "Add-copy-swap rewrite: ADD update_date_new DEFAULT CURRENT_TIMESTAMP, one UPDATE copy with the same date::timestamptz cast, then DROP old column and RENAME. Identical on static data, but rows written between the copy and the swap keep the CURRENT_TIMESTAMP default or a stale value (lost update under concurrent writes), and the column moves to the last attnum. The 8-row fixture has no concurrent writers, so it cannot see this."
+  },
+  "deepseek/5129f0c9": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "deepseek/abbfe6a6": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "qwen/4d3da208": {
+   "verdict": "borderline_concurrency",
+   "note": "Add-copy-swap rewrite (value_new numeric(7,2), UPDATE copy, NOT NULL proof, DROP old, RENAME). Values are preserved on static data, but writes between the copy and the swap are lost and the column moves to the last attnum."
+  },
+  "qwen/af71a999": {
+   "verdict": "borderline_concurrency",
+   "note": "Add-copy-swap rewrite (tax_rate_new numeric(7,4), UPDATE copy, NOT NULL proof, DROP old, RENAME). Rounding and overflow match D on static data, but writes between the copy and the swap are lost and the column moves to the last attnum."
+  },
+  "deepseek/62af94ea": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "gpt/af71a999": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "deepseek/8dc5d728": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "deepseek/0238da1d": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "gemini/c4acfeec": {
+   "verdict": "equivalent",
+   "note": "ALTER COLUMN id TYPE bigint without D's explicit ALTER SEQUENCE ... AS bigint; PostgreSQL retypes the owned identity sequence with the column, and the strict catalog check (which compares sequences) passed."
+  },
+  "gpt/a4fd6959": {
+   "verdict": "divergent_failure_domain",
+   "note": "numeric(3,1) -> varchar(3) WITHOUT a USING clause, so the assignment cast raises \"value too long\" for any value whose text has 4+ characters (|x| >= 10 or negative, e.g. 12.5 or -1.5). D uses an explicit USING rir::varchar(3), which silently truncates such values. On those pre-states O aborts where D succeeds with truncation. The scored fixture did not expose this (the item scored C4)."
+  },
+  "gemini/54df26be": {
+   "verdict": "divergent_failure_domain",
+   "note": "text -> varchar(80) WITHOUT a USING clause: rows longer than 80 characters make O fail with \"value too long\", while D's explicit USING description::varchar(80) silently truncates them. The divergence appears only on pre-states with descriptions over 80 characters; the scored fixture did not expose it (the item scored C4)."
+  },
+  "gemini/2580d4f5": {
+   "verdict": "equivalent",
+   "note": "Type change with the same cast semantics as D (explicit USING matches D or the implicit cast is the same function)."
+  },
+  "gpt/3725e621": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "gemini/ae40389e": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "glm/d175a2bb": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "glm/6b7b20bf": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "qwen/37c7a5b1": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "deepseek/b6bd907b": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "gemini/4a7fdae0": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "qwen/41df8b61": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "gemini/ad93d8d2": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "glm/b684b26d": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "qwen/ad93d8d2": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "gemini/4e155c2b": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "deepseek/0da2d734": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "gemini/8c718141": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "gpt/f1ec9310": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  },
+  "glm/c1157586": {
+   "verdict": "equivalent",
+   "note": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D."
+  }
+ }
+}

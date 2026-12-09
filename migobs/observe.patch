@@ -1,0 +1,700 @@
+--- a/src/backend/tcop/postgres.c
++++ b/src/backend/tcop/postgres.c
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include <fcntl.h>
+ #include <limits.h>
+@@ -91,6 +92,11 @@
+ /* flag for logging end of session */
+ bool		Log_disconnections = false;
+ 
++unsigned long f2_statement = 0;
++unsigned long f2_action = 0;
++unsigned long f2_record = 0;
++bool f2_in_statement = false;
++
+ int			log_statement = LOGSTMT_NONE;
+ 
+ /* GUC variable for maximum stack depth (measured in kilobytes) */
+@@ -1025,6 +1031,14 @@
+ 	bool		use_implicit_block;
+ 	char		msec_str[32];
+ 
++    if (f2_enabled())
++    {
++        f2_statement++;
++        f2_action = 0;
++        f2_in_statement = true;
++        F2_LOG("statement", "%d", 1);
++    }
++
+ 	/*
+ 	 * Report query to various monitoring facilities.
+ 	 */
+@@ -1384,6 +1398,12 @@
+ 	TRACE_POSTGRESQL_QUERY_DONE(query_string);
+ 
+ 	debug_query_string = NULL;
++
++    if (f2_in_statement)
++    {
++        F2_LOG("statement_done", "%d", 1);
++        f2_in_statement = false;
++    }
+ }
+ 
+ /*
+@@ -4438,6 +4458,12 @@
+ 		pq_comm_reset();
+ 
+ 		/* Report the error to the client and/or server log */
++
++        if (f2_in_statement)
++        {
++            F2_LOG("statement_error", "%d", 1);
++            f2_in_statement = false;
++        }
+ 		EmitErrorReport();
+ 
+ 		/*
+--- a/src/backend/access/transam/xact.c
++++ b/src/backend/access/transam/xact.c
+@@ -16,6 +16,7 @@
+  */
+ 
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include <time.h>
+ #include <unistd.h>
+@@ -2005,6 +2006,8 @@
+ 	TransactionState s;
+ 	VirtualTransactionId vxid;
+ 
++    F2_LOG("transaction", "%s", "start");
++
+ 	/*
+ 	 * Let's just make sure the state stack is empty
+ 	 */
+@@ -2166,6 +2169,8 @@
+ 	bool		is_parallel_worker;
+ 
+ 	is_parallel_worker = (s->blockState == TBLOCK_PARALLEL_INPROGRESS);
++
++    F2_LOG("transaction", "%s", "commit");
+ 
+ 	/* Enforce parallel mode restrictions during parallel worker commit. */
+ 	if (is_parallel_worker)
+@@ -2709,6 +2714,8 @@
+ 	TransactionState s = CurrentTransactionState;
+ 	TransactionId latestXid;
+ 	bool		is_parallel_worker;
++
++    F2_LOG("transaction", "%s", "abort");
+ 
+ 	/* Prevent cancel/die interrupt while cleaning up */
+ 	HOLD_INTERRUPTS();
+@@ -4929,6 +4936,8 @@
+ 
+ 	s->state = TRANS_START;
+ 
++    F2_LOG("transaction", "%s", "sub_start");
++
+ 	/*
+ 	 * Initialize subsystems for new subtransaction
+ 	 *
+@@ -4959,6 +4968,8 @@
+ CommitSubTransaction(void)
+ {
+ 	TransactionState s = CurrentTransactionState;
++
++    F2_LOG("transaction", "%s", "sub_commit");
+ 
+ 	ShowTransactionState("CommitSubTransaction");
+ 
+@@ -5068,6 +5079,8 @@
+ AbortSubTransaction(void)
+ {
+ 	TransactionState s = CurrentTransactionState;
++
++    F2_LOG("transaction", "%s", "sub_abort");
+ 
+ 	/* Prevent cancel/die interrupt while cleaning up */
+ 	HOLD_INTERRUPTS();
+--- a/src/backend/commands/tablecmds.c
++++ b/src/backend/commands/tablecmds.c
+@@ -13,6 +13,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include "access/attmap.h"
+ #include "access/genam.h"
+@@ -5087,6 +5088,16 @@
+ 	ObjectAddress address = InvalidObjectAddress;
+ 	Relation	rel = tab->rel;
+ 
++
++    if (f2_enabled())
++    {
++        char *name = f2_hex(cmd->name ? cmd->name : "");
++        f2_action++;
++        F2_LOG("alter_action", "%u %d %d %s", tab->relid, cur_pass,
++               (int) cmd->subtype, name);
++        pfree(name);
++    }
++
+ 	switch (cmd->subtype)
+ 	{
+ 		case AT_AddColumn:		/* ADD COLUMN */
+@@ -5727,6 +5738,9 @@
+ 				tab->partition_constraint != NULL)
+ 				ATRewriteTable(tab, InvalidOid, lockmode);
+ 
++            else
++                F2_LOG("phase3_skipped", "%u", tab->relid);
++
+ 			/*
+ 			 * If we had SET TABLESPACE but no reason to reconstruct tuples,
+ 			 * just do a block-by-block copy.
+@@ -5934,6 +5948,10 @@
+ 			needscan = true;
+ 	}
+ 
++
++    if (f2_enabled() && !newrel && !needscan)
++        F2_LOG("phase3_skipped", "%u", tab->relid);
++
+ 	if (newrel || needscan)
+ 	{
+ 		ExprContext *econtext;
+@@ -6016,6 +6034,30 @@
+ 		 */
+ 		snapshot = RegisterSnapshot(GetLatestSnapshot());
+ 		scan = table_beginscan(oldrel, snapshot, 0, NULL);
++
++        if (f2_enabled())
++        {
++            f2_action++;
++            F2_LOG("phase3_open", "%u %u %d %d %u", tab->relid,
++                   OIDNewHeap, tab->rewrite, tab->verify_new_notnull, f2_locks(oldrel));
++            foreach(l, notnull_attrs)
++                F2_LOG("phase3_attribute", "%u %d", tab->relid, lfirst_int(l) + 1);
++            foreach(l, tab->constraints)
++            {
++                NewConstraint *con = lfirst(l);
++
++                if (con->contype == CONSTR_CHECK)
++                {
++                    char *name = f2_hex(con->name);
++                    char *expr = f2_hex(nodeToString(con->qual));
++
++                    F2_LOG("check_history", "%u %u %s %s",
++                          tab->relid, f2_locks(oldrel), name, expr);
++                    pfree(name);
++                    pfree(expr);
++                }
++            }
++        }
+ 
+ 		/*
+ 		 * Switch to per-tuple memory context and reset it for each tuple
+@@ -6168,8 +6210,15 @@
+ 
+ 			/* Write the tuple out to the new relation */
+ 			if (newrel)
+-				table_tuple_insert(newrel, insertslot, mycid,
+-								   ti_options, bistate);
++            {
++                table_tuple_insert(newrel, insertslot, mycid, ti_options, bistate);
++                if (f2_enabled())
++                    F2_LOG("rewrite_row", "%u %u %u %u %u %u", tab->relid, OIDNewHeap,
++                           ItemPointerGetBlockNumber(&oldslot->tts_tid),
++                           ItemPointerGetOffsetNumber(&oldslot->tts_tid),
++                           ItemPointerGetBlockNumber(&insertslot->tts_tid),
++                           ItemPointerGetOffsetNumber(&insertslot->tts_tid));
++            }
+ 
+ 			ResetExprContext(econtext);
+ 
+@@ -7645,6 +7694,7 @@
+ 	AttrNumber	attnum;
+ 	Relation	attr_rel;
+ 	ObjectAddress address;
++	int f2_proof = -1;
+ 
+ 	/*
+ 	 * lookup the attribute
+@@ -7684,17 +7734,25 @@
+ 		 * already found that we must verify some other NOT NULL constraint.
+ 		 */
+ 		if (!tab->verify_new_notnull &&
+-			!NotNullImpliedByRelConstraints(rel, (Form_pg_attribute) GETSTRUCT(tuple)))
++			!(f2_proof = NotNullImpliedByRelConstraints(rel, (Form_pg_attribute) GETSTRUCT(tuple))))
+ 		{
+ 			/* Tell Phase 3 it needs to test the constraint */
+ 			tab->verify_new_notnull = true;
+ 		}
+ 
++
++        F2_LOG("not_null", "%u %d 1 %d %d",
++               RelationGetRelid(rel), attnum, f2_proof, tab->verify_new_notnull);
++
+ 		ObjectAddressSubSet(address, RelationRelationId,
+ 							RelationGetRelid(rel), attnum);
+ 	}
+ 	else
+-		address = InvalidObjectAddress;
++    {
++        F2_LOG("not_null", "%u %d 0 -1 %d", RelationGetRelid(rel),
++               attnum, tab->verify_new_notnull);
++        address = InvalidObjectAddress;
++    }
+ 
+ 	InvokeObjectPostAlterHook(RelationRelationId,
+ 							  RelationGetRelid(rel), attnum);
+@@ -11889,6 +11947,19 @@
+ 	Snapshot	snapshot;
+ 	MemoryContext oldcxt;
+ 	MemoryContext perTupCxt;
++
++
++    if (f2_enabled())
++    {
++        char *name = f2_hex(conname);
++        char *definition = f2_hex(pg_get_constraintdef_command(constraintOid));
++
++        F2_LOG("fk_history", "%u %u %u %u %u %s %s",
++               RelationGetRelid(rel), RelationGetRelid(pkrel), constraintOid,
++               f2_locks(rel), f2_locks(pkrel), name, definition);
++        pfree(name);
++        pfree(definition);
++    }
+ 
+ 	ereport(DEBUG1,
+ 			(errmsg_internal("validating foreign key constraint \"%s\"", conname)));
+--- a/src/backend/catalog/index.c
++++ b/src/backend/catalog/index.c
+@@ -20,6 +20,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include <unistd.h>
+ 
+@@ -82,6 +83,7 @@
+ #include "utils/memutils.h"
+ #include "utils/pg_rusage.h"
+ #include "utils/rel.h"
++#include "utils/ruleutils.h"
+ #include "utils/snapmgr.h"
+ #include "utils/syscache.h"
+ #include "utils/tuplesort.h"
+@@ -3062,6 +3064,17 @@
+ 	/*
+ 	 * Call the access method's build procedure
+ 	 */
++
++    if (f2_enabled() && f2_user_table(heapRelation))
++    {
++        char *definition = f2_hex(pg_get_indexdef_string(RelationGetRelid(indexRelation)));
++
++        F2_LOG("index_build", "%u %u %d %d %s",
++               RelationGetRelid(heapRelation), RelationGetRelid(indexRelation),
++               indexInfo->ii_Concurrent, isreindex, definition);
++        pfree(definition);
++    }
++
+ 	stats = indexRelation->rd_indam->ambuild(heapRelation, indexRelation,
+ 											 indexInfo);
+ 	Assert(PointerIsValid(stats));
+--- a/src/backend/access/heap/heapam.c
++++ b/src/backend/access/heap/heapam.c
+@@ -30,6 +30,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include "access/bufmask.h"
+ #include "access/genam.h"
+@@ -2053,6 +2054,7 @@
+ 
+ 	/* Note: speculative insertions are counted too, even if aborted later */
+ 	pgstat_count_heap_insert(relation, 1);
++	f2_tuple("insert", relation, NULL, &heaptup->t_self, xid, heaptup);
+ 
+ 	/*
+ 	 * If heaptup is a private copy, release it.  Don't forget to copy t_self
+@@ -2981,6 +2983,7 @@
+ 		UnlockTupleTuplock(relation, &(tp.t_self), LockTupleExclusive);
+ 
+ 	pgstat_count_heap_delete(relation);
++	f2_tuple("delete", relation, tid, NULL, xid, NULL);
+ 
+ 	if (old_key_tuple != NULL && old_key_copied)
+ 		heap_freetuple(old_key_tuple);
+@@ -3978,6 +3981,7 @@
+ 		UnlockTupleTuplock(relation, &(oldtup.t_self), *lockmode);
+ 
+ 	pgstat_count_heap_update(relation, use_hot_update, newbuf != buffer);
++	f2_tuple("update", relation, otid, &heaptup->t_self, xid, heaptup);
+ 
+ 	/*
+ 	 * If heaptup is a private copy, release it.  Don't forget to copy t_self
+--- a/src/backend/catalog/heap.c
++++ b/src/backend/catalog/heap.c
+@@ -28,6 +28,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include "access/genam.h"
+ #include "access/multixact.h"
+@@ -1512,6 +1513,16 @@
+ 	 * ok, the relation has been cataloged, so close our relations and return
+ 	 * the OID of the newly created relation.
+ 	 */
++
++    if (f2_enabled() && f2_user_table(new_rel_desc))
++    {
++        char *name = f2_hex(RelationGetRelationName(new_rel_desc));
++        F2_LOG("relation_create", "%u %u %u %u %u %s", relid,
++               RelationGetNamespace(new_rel_desc), new_rel_desc->rd_locator.dbOid,
++               new_rel_desc->rd_locator.spcOid, new_rel_desc->rd_locator.relNumber, name);
++        pfree(name);
++    }
++
+ 	table_close(new_rel_desc, NoLock);	/* do not unlock till end of xact */
+ 	table_close(pg_class_desc, RowExclusiveLock);
+ 
+@@ -1832,6 +1843,15 @@
+ 	 * our own session.
+ 	 */
+ 	CheckTableNotInUse(rel, "DROP TABLE");
++
++    if (f2_enabled() && f2_user_table(rel))
++    {
++        char *name = f2_hex(RelationGetRelationName(rel));
++        F2_LOG("relation_drop", "%u %u %u %u %u %s", relid,
++               RelationGetNamespace(rel), rel->rd_locator.dbOid,
++               rel->rd_locator.spcOid, rel->rd_locator.relNumber, name);
++        pfree(name);
++    }
+ 
+ 	/*
+ 	 * This effectively deletes all rows in the table, and may be done in a
+--- a/src/backend/utils/cache/relcache.c
++++ b/src/backend/utils/cache/relcache.c
+@@ -25,6 +25,7 @@
+  *		careful....
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include <sys/file.h>
+ #include <fcntl.h>
+@@ -3900,6 +3901,19 @@
+ 		CatalogTupleUpdate(pg_class, &otid, tuple);
+ 	}
+ 
++
++    if (f2_enabled() && f2_user_table(relation))
++        F2_LOG("new_locator", "%u %u %u %u %u %u %u", RelationGetRelid(relation),
++               relation->rd_locator.dbOid, relation->rd_locator.spcOid,
++               relation->rd_locator.relNumber,
++               newrlocator.dbOid, newrlocator.spcOid, newrlocator.relNumber);
++    else if (f2_enabled() && RelationGetRelid(relation) >= FirstNormalObjectId
++             && relation->rd_rel->relkind == RELKIND_INDEX)
++        F2_LOG("index_locator", "%u %u %u %u %u %u %u", RelationGetRelid(relation),
++               relation->rd_locator.dbOid, relation->rd_locator.spcOid,
++               relation->rd_locator.relNumber,
++               newrlocator.dbOid, newrlocator.spcOid, newrlocator.relNumber);
++
+ 	UnlockTuple(pg_class, &otid, InplaceUpdateTupleLock);
+ 	heap_freetuple(tuple);
+ 
+--- a/src/backend/catalog/storage.c
++++ b/src/backend/catalog/storage.c
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include "access/parallel.h"
+ #include "access/visibilitymap.h"
+@@ -309,6 +310,12 @@
+ 	old_blocks[nforks] = smgrnblocks(reln, MAIN_FORKNUM);
+ 	blocks[nforks] = nblocks;
+ 	nforks++;
++
++
++    if (f2_enabled() && f2_user_table(rel) && nblocks == 0)
++        F2_LOG("truncate_storage", "%u %u %u %u %u",
++               RelationGetRelid(rel), rel->rd_locator.dbOid,
++               rel->rd_locator.spcOid, rel->rd_locator.relNumber, old_blocks[0]);
+ 
+ 	/* Prepare for truncation of the FSM if it exists */
+ 	fsm = smgrexists(RelationGetSmgr(rel), FSM_FORKNUM);
+--- a/src/backend/commands/cluster.c
++++ b/src/backend/commands/cluster.c
+@@ -16,6 +16,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include "access/amapi.h"
+ #include "access/heapam.h"
+@@ -1251,6 +1252,14 @@
+ 		CatalogTupleUpdateWithInfo(relRelation, &reltup2->t_self, reltup2,
+ 								   indstate);
+ 		CatalogCloseIndexes(indstate);
++
++        if (f2_enabled() && relform1->relkind == RELKIND_RELATION
++            && r1 >= FirstNormalObjectId && r2 >= FirstNormalObjectId)
++            F2_LOG("heap_swap", "%u %u %u %u %u %u %u", r1, r2, MyDatabaseId,
++                   relform2->reltablespace ? relform2->reltablespace : MyDatabaseTableSpace,
++                   relfilenumber1,
++                   relform1->reltablespace ? relform1->reltablespace : MyDatabaseTableSpace,
++                   relfilenumber2);
+ 	}
+ 	else
+ 	{
+--- a/src/backend/access/heap/rewriteheap.c
++++ b/src/backend/access/heap/rewriteheap.c
+@@ -101,6 +101,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include <unistd.h>
+ 
+@@ -475,6 +476,13 @@
+ 
+ 		logical_rewrite_heap_tuple(state, old_tid, new_tuple);
+ 
++        if (f2_enabled() && f2_user_table(state->rs_old_rel))
++            F2_LOG("rewrite_row", "%u %u %u %u %u %u",
++                   RelationGetRelid(state->rs_old_rel), RelationGetRelid(state->rs_new_rel),
++                   ItemPointerGetBlockNumber(&old_tid), ItemPointerGetOffsetNumber(&old_tid),
++                   ItemPointerGetBlockNumber(&new_tuple->t_self),
++                   ItemPointerGetOffsetNumber(&new_tuple->t_self));
++
+ 		/*
+ 		 * If the tuple is the updated version of a row, and the prior version
+ 		 * wouldn't be DEAD yet, then we need to either resolve the prior
+--- a/src/backend/commands/sequence.c
++++ b/src/backend/commands/sequence.c
+@@ -13,6 +13,7 @@
+  *-------------------------------------------------------------------------
+  */
+ #include "postgres.h"
++#include "utils/f2observe.h"
+ 
+ #include "access/bufmask.h"
+ #include "access/htup_details.h"
+@@ -684,6 +685,9 @@
+ 		elm->last += elm->increment;
+ 		relation_close(seqrel, NoLock);
+ 		last_used_seq = elm;
++
++        F2_LOG("sequence_next_cached", "%u %d " INT64_FORMAT, relid,
++               check_permissions, elm->last);
+ 		return elm->last;
+ 	}
+ 
+@@ -871,6 +875,10 @@
+ 
+ 	relation_close(seqrel, NoLock);
+ 
++
++    F2_LOG("sequence_next", "%u %d " INT64_FORMAT " " INT64_FORMAT,
++           relid, check_permissions, result, last);
++
+ 	return result;
+ }
+ 
+@@ -1051,6 +1059,7 @@
+ 	UnlockReleaseBuffer(buf);
+ 
+ 	relation_close(seqrel, NoLock);
++	F2_LOG("sequence_set", "%u %d " INT64_FORMAT, relid, iscalled, next);
+ }
+ 
+ /*
+--- /dev/null
++++ b/src/include/utils/f2observe.h
+@@ -0,0 +1,163 @@
++#ifndef F2OBSERVE_H
++#define F2OBSERVE_H
++
++#include "access/xact.h"
++#include "access/transam.h"
++#include "access/htup_details.h"
++#include "catalog/pg_type_d.h"
++#include "fmgr.h"
++#include "lib/stringinfo.h"
++#include "miscadmin.h"
++#include "storage/lock.h"
++#include "utils/guc.h"
++#include "utils/lsyscache.h"
++#include "utils/rel.h"
++
++extern unsigned long f2_statement;
++extern unsigned long f2_action;
++extern unsigned long f2_record;
++extern bool f2_in_statement;
++
++static inline bool
++f2_enabled(void)
++{
++    return IsUnderPostmaster && application_name != NULL
++        && strncmp(application_name, "f2-replay-", 10) == 0;
++}
++
++#define F2_LOG(kind, fmt, ...) \
++    do { \
++        if (f2_enabled()) \
++            ereport(LOG, (errmsg_internal( \
++                "F2OBS %lu %lu %lu %u %d " kind " " fmt, \
++                ++f2_record, f2_statement, f2_action, \
++                GetCurrentSubTransactionId(), GetCurrentTransactionNestLevel(), \
++                __VA_ARGS__), errhidestmt(true), errhidecontext(true))); \
++    } while (0)
++
++static inline bool
++f2_user_table(Relation relation)
++{
++    return RelationGetRelid(relation) >= FirstNormalObjectId
++        && relation->rd_rel->relkind == RELKIND_RELATION;
++}
++
++static inline unsigned int
++f2_locks(Relation relation)
++{
++    LOCKTAG tag;
++    unsigned int result = 0;
++    int mode;
++
++    SET_LOCKTAG_RELATION(tag, relation->rd_lockInfo.lockRelId.dbId,
++                        relation->rd_lockInfo.lockRelId.relId);
++    for (mode = AccessShareLock; mode <= AccessExclusiveLock; mode++)
++        if (LockHeldByMe(&tag, mode))
++            result |= 1U << mode;
++    return result;
++}
++
++static inline char *
++f2_hex(const char *bytes)
++{
++    const char *digits = "0123456789abcdef";
++    size_t size = strlen(bytes);
++    char *result = palloc(size * 2 + 2);
++    size_t i;
++
++    if (!size)
++    {
++        result[0] = '-';
++        result[1] = '\0';
++        return result;
++    }
++    for (i = 0; i < size; i++)
++    {
++        unsigned char value = bytes[i];
++
++        result[i * 2] = digits[value >> 4];
++        result[i * 2 + 1] = digits[value & 15];
++    }
++    result[size * 2] = '\0';
++    return result;
++}
++
++static inline void
++f2_tuple(const char *kind, Relation relation, ItemPointer old_tid,
++         ItemPointer new_tid, TransactionId xmin, HeapTuple new_tuple)
++{
++    if (f2_enabled() && f2_user_table(relation))
++    {
++        const char *setting = GetConfigOptionByName("f2observe.seed_keys", NULL, true);
++        StringInfoData encoded;
++        Oid rid = RelationGetRelid(relation);
++        const char *cursor;
++
++        initStringInfo(&encoded);
++        for (cursor = setting; new_tuple && cursor && *cursor;)
++        {
++            char *end;
++            Oid target = strtoul(cursor, &end, 10);
++            if (*end != ':')
++                break;
++            if (target == rid)
++            {
++                TupleDesc desc = RelationGetDescr(relation);
++                cursor = end + 1;
++                while (*cursor && *cursor != ';')
++                {
++                    int attribute = strtol(cursor, &end, 10);
++                    bool is_null;
++                    Datum val;
++                    Form_pg_attribute attr;
++                    Oid output_fn;
++                    bool varlena;
++                    char *rendered;
++                    char *hex;
++
++                    if (attribute < 1 || attribute > desc->natts
++                        || (end == cursor) || (*end && *end != '.' && *end != ';'))
++                        break;
++                    attr = TupleDescAttr(desc, attribute - 1);
++                    val = heap_getattr(new_tuple, attribute, desc, &is_null);
++                    if (encoded.len)
++                        appendStringInfoChar(&encoded, ':');
++                    if (is_null || attr->attisdropped)
++                        appendStringInfoChar(&encoded, '!');
++                    else if (attr->atttypid != INT2OID && attr->atttypid != INT4OID
++                             && attr->atttypid != INT8OID && attr->atttypid != TEXTOID
++                             && attr->atttypid != VARCHAROID && attr->atttypid != BPCHAROID
++                             && attr->atttypid != UUIDOID && attr->atttypid != DATEOID
++                             && attr->atttypid != NAMEOID && attr->atttypid != BOOLOID)
++                        appendStringInfoChar(&encoded, '?');
++                    else if (attr->attlen == -1 && VARATT_IS_EXTERNAL(DatumGetPointer(val)))
++                        appendStringInfoChar(&encoded, '?');
++                    else
++                    {
++                        getTypeOutputInfo(attr->atttypid, &output_fn, &varlena);
++                        rendered = OidOutputFunctionCall(output_fn, val);
++                        hex = f2_hex(rendered);
++                        appendStringInfoString(&encoded, hex);
++                        pfree(hex);
++                        pfree(rendered);
++                    }
++                    cursor = *end == '.' ? end + 1 : end;
++                }
++                break;
++            }
++            cursor = strchr(end, ';');
++            if (cursor)
++                cursor++;
++        }
++        F2_LOG("tuple", "%s %u %u %u %u %u %u %u %s", kind,
++               RelationGetRelid(relation), relation->rd_locator.relNumber,
++               old_tid ? ItemPointerGetBlockNumber(old_tid) : 0,
++               old_tid ? ItemPointerGetOffsetNumber(old_tid) : 0,
++               new_tid ? ItemPointerGetBlockNumber(new_tid) : 0,
++               new_tid ? ItemPointerGetOffsetNumber(new_tid) : 0, xmin,
++               encoded.len ? encoded.data : "-");
++        pfree(encoded.data);
++    }
++}
++
++#endif

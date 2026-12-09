@@ -1,0 +1,2831 @@
+{
+  "provenance": {
+    "script": "eval_harness/audits/score_3family_audit.py",
+    "hash_normalization": "LF-normalized UTF-8 text (cross-platform)",
+    "families": {
+      "Claude": "Claude Opus 5.5 (original single-family audit: Forward 100 + Reverse 50)",
+      "Codex": "OpenAI Codex (gpt-6.2-astra)",
+      "Gemini": "Google Gemini 4 (gemini-4-carbon-high)"
+    },
+    "input_sha256_lf": "3f50d8115a073fa682316e393b15f9d642bcc8870d07224ebc959b1909846f94",
+    "source_sha256": {
+      "forward_100_verdicts.json": "102f2298bfecb381e992dcf62ccbde430e51339d4992edddd138990df3b4c26d",
+      "reverse_50_audit.json": "5f01cbb6f10932e6936583b451b563622cc057efffecf917e6376219c320ecce",
+      "blind_audit_150_astra.json": "0ce68901e7108cb1af447b15796bfa20cf39da27a353043ddc1f33d2cf24e2a3",
+      "blind_audit_150_carbon.json": "3bbd0e0458eb0129e60cba11ce00c0d3e7095cb6906a55da7c1e1a0ecf90f718"
+    },
+    "cross_checks_passed": {
+      "codex_gemini_input_sha256_match_lf": true,
+      "claude_forward_ht_matches_r2_a_reconcile": true,
+      "claude_reverse_weighted_matches_r2_a_reconcile": true
+    }
+  },
+  "headline_comparison_with_paper": {
+    "forward_ht_noneq_rate_paper_claude": 0.02314967921158807,
+    "forward_ht_noneq_rate_3family_majority": 0.02314967921158807,
+    "forward_ht_equiv_rate_3family_majority": 0.9768503207884119,
+    "forward_ht_noneq_exact_match": true,
+    "forward_ht_noneq_rate_codex_only_sensitivity": 0.08805500174803699,
+    "reverse_false_rejection_rate_paper_claude": 0.0,
+    "reverse_false_rejection_rate_3family_majority": 0.0,
+    "reverse_false_rejection_unanimous_zero_all_3_families": true,
+    "reverse_weighted_true_semantic_break_paper_claude": 0.8666876442206839,
+    "reverse_weighted_true_semantic_break_3family_majority": 0.8771501992867632,
+    "reverse_weighted_debatable_strictness_paper_claude": 0.11238724564715755,
+    "reverse_weighted_debatable_strictness_3family_majority": 0.10192469058107825
+  },
+  "forward": {
+    "n": 100,
+    "granularity_4class": {
+      "labels": [
+        "equivalent",
+        "equivalent_transient_note",
+        "borderline_concurrency",
+        "divergent_failure_domain"
+      ],
+      "per_family_distribution": {
+        "Claude": {
+          "counts": {
+            "equivalent": 86,
+            "equivalent_transient_note": 9,
+            "borderline_concurrency": 3,
+            "divergent_failure_domain": 2
+          },
+          "rates": {
+            "equivalent": 0.86,
+            "equivalent_transient_note": 0.09,
+            "borderline_concurrency": 0.03,
+            "divergent_failure_domain": 0.02
+          }
+        },
+        "Codex": {
+          "counts": {
+            "equivalent": 69,
+            "equivalent_transient_note": 22,
+            "borderline_concurrency": 7,
+            "divergent_failure_domain": 2
+          },
+          "rates": {
+            "equivalent": 0.69,
+            "equivalent_transient_note": 0.22,
+            "borderline_concurrency": 0.07,
+            "divergent_failure_domain": 0.02
+          }
+        },
+        "Gemini": {
+          "counts": {
+            "equivalent": 73,
+            "equivalent_transient_note": 22,
+            "borderline_concurrency": 3,
+            "divergent_failure_domain": 2
+          },
+          "rates": {
+            "equivalent": 0.73,
+            "equivalent_transient_note": 0.22,
+            "borderline_concurrency": 0.03,
+            "divergent_failure_domain": 0.02
+          }
+        }
+      },
+      "majority_vote_distribution": {
+        "counts": {
+          "equivalent": 75,
+          "equivalent_transient_note": 17,
+          "borderline_concurrency": 3,
+          "divergent_failure_domain": 2,
+          "no_majority_3way_tie": 3
+        },
+        "rates": {
+          "equivalent": 0.75,
+          "equivalent_transient_note": 0.17,
+          "borderline_concurrency": 0.03,
+          "divergent_failure_domain": 0.02,
+          "no_majority_3way_tie": 0.03
+        }
+      },
+      "three_rater": {
+        "n": 100,
+        "r_raters": 3,
+        "q_categories": 4,
+        "q_observed": 4,
+        "unanimous_exact_k": 79,
+        "unanimous_exact_rate": 0.79,
+        "consensus_2of3_k": 97,
+        "consensus_2of3_rate": 0.97,
+        "three_way_tie_k": 3,
+        "three_way_tie_keys": [
+          "qwen/d202f40f",
+          "gpt/fa62c5c9",
+          "qwen/41df8b61"
+        ],
+        "p_observed_pairwise_avg": 0.85,
+        "marginal_proportions": {
+          "equivalent": 0.76,
+          "equivalent_transient_note": 0.17666666666666667,
+          "borderline_concurrency": 0.043333333333333335,
+          "divergent_failure_domain": 0.02
+        },
+        "pe_fleiss": 0.6110888888888889,
+        "fleiss_kappa": 0.6143077538426375,
+        "fleiss_kappa_degenerate": false,
+        "fleiss_kappa_if_degenerate_1": 0.6143077538426375,
+        "fleiss_kappa_display": "0.6143",
+        "pe_ac1": 0.12963703703703702,
+        "gwet_ac1": 0.8276581077285764
+      },
+      "pairwise": {
+        "Claude-Codex": {
+          "n": 100,
+          "exact_agree_k": 81,
+          "exact_agree_rate": 0.81,
+          "pe_cohen": 0.6156999999999999,
+          "cohen_kappa": 0.505594587561801,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.505594587561801,
+          "cohen_kappa_display": "0.5056",
+          "q_categories": 4,
+          "q_observed": 4,
+          "pe_ac1": 0.12415,
+          "gwet_ac1": 0.7830678769195639,
+          "confusion_matrix": {
+            "equivalent": {
+              "equivalent": 68,
+              "equivalent_transient_note": 14,
+              "borderline_concurrency": 4,
+              "divergent_failure_domain": 0
+            },
+            "equivalent_transient_note": {
+              "equivalent": 1,
+              "equivalent_transient_note": 8,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 0
+            },
+            "borderline_concurrency": {
+              "equivalent": 0,
+              "equivalent_transient_note": 0,
+              "borderline_concurrency": 3,
+              "divergent_failure_domain": 0
+            },
+            "divergent_failure_domain": {
+              "equivalent": 0,
+              "equivalent_transient_note": 0,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 2
+            }
+          }
+        },
+        "Claude-Gemini": {
+          "n": 100,
+          "exact_agree_k": 85,
+          "exact_agree_rate": 0.85,
+          "pe_cohen": 0.6489,
+          "cohen_kappa": 0.5727712902307034,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.5727712902307034,
+          "cohen_kappa_display": "0.5728",
+          "q_categories": 4,
+          "q_observed": 4,
+          "pe_ac1": 0.11421666666666667,
+          "gwet_ac1": 0.8306583626545242,
+          "confusion_matrix": {
+            "equivalent": {
+              "equivalent": 72,
+              "equivalent_transient_note": 14,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 0
+            },
+            "equivalent_transient_note": {
+              "equivalent": 1,
+              "equivalent_transient_note": 8,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 0
+            },
+            "borderline_concurrency": {
+              "equivalent": 0,
+              "equivalent_transient_note": 0,
+              "borderline_concurrency": 3,
+              "divergent_failure_domain": 0
+            },
+            "divergent_failure_domain": {
+              "equivalent": 0,
+              "equivalent_transient_note": 0,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 2
+            }
+          }
+        },
+        "Codex-Gemini": {
+          "n": 100,
+          "exact_agree_k": 89,
+          "exact_agree_rate": 0.89,
+          "pe_cohen": 0.5545999999999999,
+          "cohen_kappa": 0.7530309833857208,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.7530309833857208,
+          "cohen_kappa_display": "0.7530",
+          "q_categories": 4,
+          "q_observed": 4,
+          "pe_ac1": 0.14820000000000003,
+          "gwet_ac1": 0.870861704625499,
+          "confusion_matrix": {
+            "equivalent": {
+              "equivalent": 67,
+              "equivalent_transient_note": 2,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 0
+            },
+            "equivalent_transient_note": {
+              "equivalent": 5,
+              "equivalent_transient_note": 17,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 0
+            },
+            "borderline_concurrency": {
+              "equivalent": 1,
+              "equivalent_transient_note": 3,
+              "borderline_concurrency": 3,
+              "divergent_failure_domain": 0
+            },
+            "divergent_failure_domain": {
+              "equivalent": 0,
+              "equivalent_transient_note": 0,
+              "borderline_concurrency": 0,
+              "divergent_failure_domain": 2
+            }
+          }
+        }
+      }
+    },
+    "granularity_binary": {
+      "labels": [
+        "equiv",
+        "non_equiv"
+      ],
+      "per_family_distribution": {
+        "Claude": {
+          "counts": {
+            "equiv": 95,
+            "non_equiv": 5
+          },
+          "rates": {
+            "equiv": 0.95,
+            "non_equiv": 0.05
+          }
+        },
+        "Codex": {
+          "counts": {
+            "equiv": 91,
+            "non_equiv": 9
+          },
+          "rates": {
+            "equiv": 0.91,
+            "non_equiv": 0.09
+          }
+        },
+        "Gemini": {
+          "counts": {
+            "equiv": 95,
+            "non_equiv": 5
+          },
+          "rates": {
+            "equiv": 0.95,
+            "non_equiv": 0.05
+          }
+        }
+      },
+      "majority_vote_distribution": {
+        "counts": {
+          "equiv": 95,
+          "non_equiv": 5
+        },
+        "rates": {
+          "equiv": 0.95,
+          "non_equiv": 0.05
+        }
+      },
+      "three_rater": {
+        "n": 100,
+        "r_raters": 3,
+        "q_categories": 2,
+        "q_observed": 2,
+        "unanimous_exact_k": 96,
+        "unanimous_exact_rate": 0.96,
+        "consensus_2of3_k": 100,
+        "consensus_2of3_rate": 1.0,
+        "three_way_tie_k": 0,
+        "three_way_tie_keys": [],
+        "p_observed_pairwise_avg": 0.9733333333333333,
+        "marginal_proportions": {
+          "equiv": 0.9366666666666666,
+          "non_equiv": 0.06333333333333334
+        },
+        "pe_fleiss": 0.8813555555555554,
+        "fleiss_kappa": 0.7752388087656862,
+        "fleiss_kappa_degenerate": false,
+        "fleiss_kappa_if_degenerate_1": 0.7752388087656862,
+        "fleiss_kappa_display": "0.7752",
+        "pe_ac1": 0.11864444444444447,
+        "gwet_ac1": 0.9697435768134943
+      },
+      "pairwise": {
+        "Claude-Codex": {
+          "n": 100,
+          "exact_agree_k": 96,
+          "exact_agree_rate": 0.96,
+          "pe_cohen": 0.8689999999999999,
+          "cohen_kappa": 0.6946564885496184,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.6946564885496184,
+          "cohen_kappa_display": "0.6947",
+          "q_categories": 2,
+          "q_observed": 2,
+          "pe_ac1": 0.13019999999999998,
+          "gwet_ac1": 0.9540124166475051,
+          "confusion_matrix": {
+            "equiv": {
+              "equiv": 91,
+              "non_equiv": 4
+            },
+            "non_equiv": {
+              "equiv": 0,
+              "non_equiv": 5
+            }
+          }
+        },
+        "Claude-Gemini": {
+          "n": 100,
+          "exact_agree_k": 100,
+          "exact_agree_rate": 1.0,
+          "pe_cohen": 0.9049999999999999,
+          "cohen_kappa": 1.0,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 1.0,
+          "cohen_kappa_display": "1.0000",
+          "q_categories": 2,
+          "q_observed": 2,
+          "pe_ac1": 0.09500000000000004,
+          "gwet_ac1": 1.0,
+          "confusion_matrix": {
+            "equiv": {
+              "equiv": 95,
+              "non_equiv": 0
+            },
+            "non_equiv": {
+              "equiv": 0,
+              "non_equiv": 5
+            }
+          }
+        },
+        "Codex-Gemini": {
+          "n": 100,
+          "exact_agree_k": 96,
+          "exact_agree_rate": 0.96,
+          "pe_cohen": 0.8689999999999999,
+          "cohen_kappa": 0.6946564885496184,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.6946564885496184,
+          "cohen_kappa_display": "0.6947",
+          "q_categories": 2,
+          "q_observed": 2,
+          "pe_ac1": 0.13019999999999998,
+          "gwet_ac1": 0.9540124166475051,
+          "confusion_matrix": {
+            "equiv": {
+              "equiv": 91,
+              "non_equiv": 0
+            },
+            "non_equiv": {
+              "equiv": 4,
+              "non_equiv": 5
+            }
+          }
+        }
+      }
+    },
+    "horvitz_thompson": {
+      "Claude": {
+        "population_N": 1163,
+        "sample_n": 100,
+        "unweighted_noneq_k": 5,
+        "unweighted_sample_noneq": 0.05,
+        "unweighted_sample_equiv": 0.95,
+        "ht_noneq_rate": 0.02314967921158807,
+        "ht_equiv_rate": 0.9768503207884119,
+        "ht_noneq_count_estimate": 26.923076923076923,
+        "ht_se_stratified_wald": 0.007682936223277662,
+        "ht_noneq_wald95": [
+          0.008091124213963853,
+          0.03820823420921229
+        ],
+        "ht_noneq_stratified_bootstrap95": [
+          0.009259871684635228,
+          0.03703948673854091
+        ],
+        "ht_noneq_conservative_upper95_bonferroni_cp": 0.3163458603311365,
+        "tr_stratum": {
+          "k": 5,
+          "n": 13,
+          "rate": 0.38461538461538464,
+          "cp95": [
+            0.1385793388901606,
+            0.6842223970859369
+          ],
+          "population_tr_winners": 70,
+          "est_noneq_tr_winners": 26.923076923076923
+        },
+        "non_tr_strata": {
+          "k": 0,
+          "n": 87,
+          "rate": 0.0,
+          "cp95": [
+            0.0,
+            0.041514565992637864
+          ]
+        },
+        "strata": {
+          "cd": {
+            "N_h": 294,
+            "n_h": 16,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2059072142078227
+            ],
+            "weight_N_over_n": 18.375,
+            "est_noneq_count": 0.0
+          },
+          "ci": {
+            "N_h": 305,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 21.785714285714285,
+            "est_noneq_count": 0.0
+          },
+          "fk": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "snn": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "tn": {
+            "N_h": 176,
+            "n_h": 13,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.247052638000471
+            ],
+            "weight_N_over_n": 13.538461538461538,
+            "est_noneq_count": 0.0
+          },
+          "tr": {
+            "N_h": 70,
+            "n_h": 13,
+            "noneq_k": 5,
+            "noneq_rate": 0.38461538461538464,
+            "noneq_cp95": [
+              0.1385793388901606,
+              0.6842223970859369
+            ],
+            "weight_N_over_n": 5.384615384615385,
+            "est_noneq_count": 26.923076923076923
+          },
+          "uui": {
+            "N_h": 138,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 9.857142857142858,
+            "est_noneq_count": 0.0
+          }
+        }
+      },
+      "Codex": {
+        "population_N": 1163,
+        "sample_n": 100,
+        "unweighted_noneq_k": 9,
+        "unweighted_sample_noneq": 0.09,
+        "unweighted_sample_equiv": 0.91,
+        "ht_noneq_rate": 0.08805500174803699,
+        "ht_equiv_rate": 0.911944998251963,
+        "ht_noneq_count_estimate": 102.40796703296702,
+        "ht_se_stratified_wald": 0.032283293983391886,
+        "ht_noneq_wald95": [
+          0.024779745540588885,
+          0.1513302579554851
+        ],
+        "ht_noneq_stratified_bootstrap95": [
+          0.03207057345062504,
+          0.15589301068664785
+        ],
+        "ht_noneq_conservative_upper95_bonferroni_cp": 0.410611889690927,
+        "tr_stratum": {
+          "k": 5,
+          "n": 13,
+          "rate": 0.38461538461538464,
+          "cp95": [
+            0.1385793388901606,
+            0.6842223970859369
+          ],
+          "population_tr_winners": 70,
+          "est_noneq_tr_winners": 26.923076923076923
+        },
+        "non_tr_strata": {
+          "k": 4,
+          "n": 87,
+          "rate": 0.04597701149425287,
+          "cp95": [
+            0.012667375820641428,
+            0.1135534479666605
+          ]
+        },
+        "strata": {
+          "cd": {
+            "N_h": 294,
+            "n_h": 16,
+            "noneq_k": 1,
+            "noneq_rate": 0.0625,
+            "noneq_cp95": [
+              0.0015811117227658867,
+              0.302320738434532
+            ],
+            "weight_N_over_n": 18.375,
+            "est_noneq_count": 18.375
+          },
+          "ci": {
+            "N_h": 305,
+            "n_h": 14,
+            "noneq_k": 2,
+            "noneq_rate": 0.14285714285714285,
+            "noneq_cp95": [
+              0.01779451548319152,
+              0.428129160909699
+            ],
+            "weight_N_over_n": 21.785714285714285,
+            "est_noneq_count": 43.57142857142857
+          },
+          "fk": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "snn": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "tn": {
+            "N_h": 176,
+            "n_h": 13,
+            "noneq_k": 1,
+            "noneq_rate": 0.07692307692307693,
+            "noneq_cp95": [
+              0.0019456284973467467,
+              0.3602974352678775
+            ],
+            "weight_N_over_n": 13.538461538461538,
+            "est_noneq_count": 13.53846153846154
+          },
+          "tr": {
+            "N_h": 70,
+            "n_h": 13,
+            "noneq_k": 5,
+            "noneq_rate": 0.38461538461538464,
+            "noneq_cp95": [
+              0.1385793388901606,
+              0.6842223970859369
+            ],
+            "weight_N_over_n": 5.384615384615385,
+            "est_noneq_count": 26.923076923076923
+          },
+          "uui": {
+            "N_h": 138,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 9.857142857142858,
+            "est_noneq_count": 0.0
+          }
+        }
+      },
+      "Gemini": {
+        "population_N": 1163,
+        "sample_n": 100,
+        "unweighted_noneq_k": 5,
+        "unweighted_sample_noneq": 0.05,
+        "unweighted_sample_equiv": 0.95,
+        "ht_noneq_rate": 0.02314967921158807,
+        "ht_equiv_rate": 0.9768503207884119,
+        "ht_noneq_count_estimate": 26.923076923076923,
+        "ht_se_stratified_wald": 0.007682936223277662,
+        "ht_noneq_wald95": [
+          0.008091124213963853,
+          0.03820823420921229
+        ],
+        "ht_noneq_stratified_bootstrap95": [
+          0.009259871684635228,
+          0.03703948673854091
+        ],
+        "ht_noneq_conservative_upper95_bonferroni_cp": 0.3163458603311365,
+        "tr_stratum": {
+          "k": 5,
+          "n": 13,
+          "rate": 0.38461538461538464,
+          "cp95": [
+            0.1385793388901606,
+            0.6842223970859369
+          ],
+          "population_tr_winners": 70,
+          "est_noneq_tr_winners": 26.923076923076923
+        },
+        "non_tr_strata": {
+          "k": 0,
+          "n": 87,
+          "rate": 0.0,
+          "cp95": [
+            0.0,
+            0.041514565992637864
+          ]
+        },
+        "strata": {
+          "cd": {
+            "N_h": 294,
+            "n_h": 16,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2059072142078227
+            ],
+            "weight_N_over_n": 18.375,
+            "est_noneq_count": 0.0
+          },
+          "ci": {
+            "N_h": 305,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 21.785714285714285,
+            "est_noneq_count": 0.0
+          },
+          "fk": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "snn": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "tn": {
+            "N_h": 176,
+            "n_h": 13,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.247052638000471
+            ],
+            "weight_N_over_n": 13.538461538461538,
+            "est_noneq_count": 0.0
+          },
+          "tr": {
+            "N_h": 70,
+            "n_h": 13,
+            "noneq_k": 5,
+            "noneq_rate": 0.38461538461538464,
+            "noneq_cp95": [
+              0.1385793388901606,
+              0.6842223970859369
+            ],
+            "weight_N_over_n": 5.384615384615385,
+            "est_noneq_count": 26.923076923076923
+          },
+          "uui": {
+            "N_h": 138,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 9.857142857142858,
+            "est_noneq_count": 0.0
+          }
+        }
+      },
+      "majority_vote": {
+        "population_N": 1163,
+        "sample_n": 100,
+        "unweighted_noneq_k": 5,
+        "unweighted_sample_noneq": 0.05,
+        "unweighted_sample_equiv": 0.95,
+        "ht_noneq_rate": 0.02314967921158807,
+        "ht_equiv_rate": 0.9768503207884119,
+        "ht_noneq_count_estimate": 26.923076923076923,
+        "ht_se_stratified_wald": 0.007682936223277662,
+        "ht_noneq_wald95": [
+          0.008091124213963853,
+          0.03820823420921229
+        ],
+        "ht_noneq_stratified_bootstrap95": [
+          0.009259871684635228,
+          0.03703948673854091
+        ],
+        "ht_noneq_conservative_upper95_bonferroni_cp": 0.3163458603311365,
+        "tr_stratum": {
+          "k": 5,
+          "n": 13,
+          "rate": 0.38461538461538464,
+          "cp95": [
+            0.1385793388901606,
+            0.6842223970859369
+          ],
+          "population_tr_winners": 70,
+          "est_noneq_tr_winners": 26.923076923076923
+        },
+        "non_tr_strata": {
+          "k": 0,
+          "n": 87,
+          "rate": 0.0,
+          "cp95": [
+            0.0,
+            0.041514565992637864
+          ]
+        },
+        "strata": {
+          "cd": {
+            "N_h": 294,
+            "n_h": 16,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2059072142078227
+            ],
+            "weight_N_over_n": 18.375,
+            "est_noneq_count": 0.0
+          },
+          "ci": {
+            "N_h": 305,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 21.785714285714285,
+            "est_noneq_count": 0.0
+          },
+          "fk": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "snn": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "tn": {
+            "N_h": 176,
+            "n_h": 13,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.247052638000471
+            ],
+            "weight_N_over_n": 13.538461538461538,
+            "est_noneq_count": 0.0
+          },
+          "tr": {
+            "N_h": 70,
+            "n_h": 13,
+            "noneq_k": 5,
+            "noneq_rate": 0.38461538461538464,
+            "noneq_cp95": [
+              0.1385793388901606,
+              0.6842223970859369
+            ],
+            "weight_N_over_n": 5.384615384615385,
+            "est_noneq_count": 26.923076923076923
+          },
+          "uui": {
+            "N_h": 138,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 9.857142857142858,
+            "est_noneq_count": 0.0
+          }
+        }
+      },
+      "any_family_non_equiv_union": {
+        "population_N": 1163,
+        "sample_n": 100,
+        "unweighted_noneq_k": 9,
+        "unweighted_sample_noneq": 0.09,
+        "unweighted_sample_equiv": 0.91,
+        "ht_noneq_rate": 0.08805500174803699,
+        "ht_equiv_rate": 0.911944998251963,
+        "ht_noneq_count_estimate": 102.40796703296702,
+        "ht_se_stratified_wald": 0.032283293983391886,
+        "ht_noneq_wald95": [
+          0.024779745540588885,
+          0.1513302579554851
+        ],
+        "ht_noneq_stratified_bootstrap95": [
+          0.03207057345062504,
+          0.15589301068664785
+        ],
+        "ht_noneq_conservative_upper95_bonferroni_cp": 0.410611889690927,
+        "tr_stratum": {
+          "k": 5,
+          "n": 13,
+          "rate": 0.38461538461538464,
+          "cp95": [
+            0.1385793388901606,
+            0.6842223970859369
+          ],
+          "population_tr_winners": 70,
+          "est_noneq_tr_winners": 26.923076923076923
+        },
+        "non_tr_strata": {
+          "k": 4,
+          "n": 87,
+          "rate": 0.04597701149425287,
+          "cp95": [
+            0.012667375820641428,
+            0.1135534479666605
+          ]
+        },
+        "strata": {
+          "cd": {
+            "N_h": 294,
+            "n_h": 16,
+            "noneq_k": 1,
+            "noneq_rate": 0.0625,
+            "noneq_cp95": [
+              0.0015811117227658867,
+              0.302320738434532
+            ],
+            "weight_N_over_n": 18.375,
+            "est_noneq_count": 18.375
+          },
+          "ci": {
+            "N_h": 305,
+            "n_h": 14,
+            "noneq_k": 2,
+            "noneq_rate": 0.14285714285714285,
+            "noneq_cp95": [
+              0.01779451548319152,
+              0.428129160909699
+            ],
+            "weight_N_over_n": 21.785714285714285,
+            "est_noneq_count": 43.57142857142857
+          },
+          "fk": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "snn": {
+            "N_h": 90,
+            "n_h": 15,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.21801936091053403
+            ],
+            "weight_N_over_n": 6.0,
+            "est_noneq_count": 0.0
+          },
+          "tn": {
+            "N_h": 176,
+            "n_h": 13,
+            "noneq_k": 1,
+            "noneq_rate": 0.07692307692307693,
+            "noneq_cp95": [
+              0.0019456284973467467,
+              0.3602974352678775
+            ],
+            "weight_N_over_n": 13.538461538461538,
+            "est_noneq_count": 13.53846153846154
+          },
+          "tr": {
+            "N_h": 70,
+            "n_h": 13,
+            "noneq_k": 5,
+            "noneq_rate": 0.38461538461538464,
+            "noneq_cp95": [
+              0.1385793388901606,
+              0.6842223970859369
+            ],
+            "weight_N_over_n": 5.384615384615385,
+            "est_noneq_count": 26.923076923076923
+          },
+          "uui": {
+            "N_h": 138,
+            "n_h": 14,
+            "noneq_k": 0,
+            "noneq_rate": 0.0,
+            "noneq_cp95": [
+              0.0,
+              0.2316357616501165
+            ],
+            "weight_N_over_n": 9.857142857142858,
+            "est_noneq_count": 0.0
+          }
+        }
+      }
+    },
+    "itemized": {
+      "any_non_equiv_count": 9,
+      "unanimous_non_equiv_count": 5,
+      "split_equiv_vs_non_equiv_count": 4,
+      "any_non_equiv": [
+        {
+          "uid": "FWD-072",
+          "key": "qwen/62af94ea",
+          "op_id": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+          "layer": "tr",
+          "verdicts": {
+            "Claude": "borderline_concurrency",
+            "Codex": "borderline_concurrency",
+            "Gemini": "borderline_concurrency"
+          },
+          "binary_verdicts": {
+            "Claude": "non_equiv",
+            "Codex": "non_equiv",
+            "Gemini": "non_equiv"
+          },
+          "majority_4class": "borderline_concurrency",
+          "majority_binary": "non_equiv",
+          "notes": {
+            "Claude": "Add-copy-swap rewrite: ADD update_date_new DEFAULT CURRENT_TIMESTAMP, one UPDATE copy with the same date::timestamptz cast, then DROP old column and RENAME. Identical on static data, but rows written between the copy and the swap keep the CURRENT_TIMESTAMP default or a stale value (lost update under concurrent writes), and the column moves to the last attnum. The 8-row fixture has no concurrent writers, so it cannot see this.",
+            "Codex": "A post-copy change to update_date is lost on swap, and an insert can retain CURRENT_TIMESTAMP instead of its supplied date converted at local midnight.",
+            "Gemini": "Matches D on static pre-states, but uses a triggerless ADD COLUMN -> UPDATE -> DROP COLUMN -> RENAME COLUMN rewrite that loses concurrent writes to update_date during the backfill window and moves update_date's physical column position to the end of the table."
+          },
+          "group": "unanimous_non_equiv",
+          "d_sql": "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"update_date\" TYPE timestamp with time zone USING \"update_date\"::timestamp with time zone;",
+          "m_sql": "ALTER TABLE public.nutrition_ingredient ADD COLUMN update_date_new timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP;\n\nUPDATE public.nutrition_ingredient SET update_date_new = update_date::timestamp with time zone;\n\nBEGIN;\nALTER TABLE public.nutrition_ingredient ALTER COLUMN update_date_new DROP DEFAULT;\nALTER TABLE public.nutrition_ingredient DROP COLUMN update_date;\nALTER TABLE public.nutrition_ingredient RENAME COLUMN update_date_new TO update_date;\nCOMMIT;"
+        },
+        {
+          "uid": "FWD-075",
+          "key": "qwen/4d3da208",
+          "op_id": "pretalx:submission:0068_alter_reviewscore_value:1",
+          "layer": "tr",
+          "verdicts": {
+            "Claude": "borderline_concurrency",
+            "Codex": "borderline_concurrency",
+            "Gemini": "borderline_concurrency"
+          },
+          "binary_verdicts": {
+            "Claude": "non_equiv",
+            "Codex": "non_equiv",
+            "Gemini": "non_equiv"
+          },
+          "majority_4class": "borderline_concurrency",
+          "majority_binary": "non_equiv",
+          "notes": {
+            "Claude": "Add-copy-swap rewrite (value_new numeric(7,2), UPDATE copy, NOT NULL proof, DROP old, RENAME). Values are preserved on static data, but writes between the copy and the swap are lost and the column moves to the last attnum.",
+            "Codex": "Every numeric(3,1) score fits the new type, but the appended copy changes column order and loses edits to value after the UPDATE.",
+            "Gemini": "Matches D on static pre-states, but performs a triggerless ADD COLUMN -> UPDATE -> DROP COLUMN -> RENAME COLUMN rewrite on value that can lose concurrent updates during backfilling and changes physical column order."
+          },
+          "group": "unanimous_non_equiv",
+          "d_sql": "ALTER TABLE \"submission_reviewscore\" ALTER COLUMN \"value\" TYPE numeric(7, 2);",
+          "m_sql": "ALTER TABLE public.submission_reviewscore ADD COLUMN value_new numeric(7,2);\n\nUPDATE public.submission_reviewscore SET value_new = value;\n\nALTER TABLE public.submission_reviewscore ADD CONSTRAINT submission_reviewscore_value_new_nn CHECK (value_new IS NOT NULL) NOT VALID;\n\nALTER TABLE public.submission_reviewscore VALIDATE CONSTRAINT submission_reviewscore_value_new_nn;\n\nBEGIN;\n\nALTER TABLE public.submission_reviewscore ALTER COLUMN value_new SET NOT NULL;\n\nALTER TABLE public.submission_reviewscore DROP COLUMN value;\n\nALTER TABLE public.submission_reviewscore RENAME COLUMN value_new TO value;\n\nALTER TABLE public.submission_reviewscore DROP CONSTRAINT submission_reviewscore_value_new_nn;\n\nCOMMIT;"
+        },
+        {
+          "uid": "FWD-076",
+          "key": "qwen/af71a999",
+          "op_id": "pretix:pretixbase:0304_tax_rate_decimals:2",
+          "layer": "tr",
+          "verdicts": {
+            "Claude": "borderline_concurrency",
+            "Codex": "borderline_concurrency",
+            "Gemini": "borderline_concurrency"
+          },
+          "binary_verdicts": {
+            "Claude": "non_equiv",
+            "Codex": "non_equiv",
+            "Gemini": "non_equiv"
+          },
+          "majority_4class": "borderline_concurrency",
+          "majority_binary": "non_equiv",
+          "notes": {
+            "Claude": "Add-copy-swap rewrite (tax_rate_new numeric(7,4), UPDATE copy, NOT NULL proof, DROP old, RENAME). Rounding and overflow match D on static data, but writes between the copy and the swap are lost and the column moves to the last attnum.",
+            "Codex": "Both reject tax rates outside numeric(7,4), but for fitting rates the appended column changes position and can miss a post-copy edit.",
+            "Gemini": "Matches D's static pre-state values and numeric(7,4) overflow domain, but uses a triggerless ADD COLUMN -> UPDATE -> DROP COLUMN -> RENAME COLUMN rewrite on tax_rate that risks lost concurrent updates and shifts physical column position."
+          },
+          "group": "unanimous_non_equiv",
+          "d_sql": "ALTER TABLE \"pretixbase_invoiceline\" ALTER COLUMN \"tax_rate\" TYPE numeric(7, 4);",
+          "m_sql": "ALTER TABLE public.pretixbase_invoiceline ADD COLUMN tax_rate_new numeric(7,4);\n\nUPDATE public.pretixbase_invoiceline SET tax_rate_new = tax_rate;\n\nALTER TABLE public.pretixbase_invoiceline ADD CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn CHECK (tax_rate_new IS NOT NULL) NOT VALID;\n\nALTER TABLE public.pretixbase_invoiceline VALIDATE CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn;\n\nALTER TABLE public.pretixbase_invoiceline ALTER COLUMN tax_rate_new SET NOT NULL;\n\nALTER TABLE public.pretixbase_invoiceline DROP CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn;\n\nBEGIN;\n\nALTER TABLE public.pretixbase_invoiceline DROP COLUMN tax_rate;\n\nALTER TABLE public.pretixbase_invoiceline RENAME COLUMN tax_rate_new TO tax_rate;\n\nCOMMIT;"
+        },
+        {
+          "uid": "FWD-082",
+          "key": "gpt/a4fd6959",
+          "op_id": "wger:manager:0010_auto_20210102_1446:1",
+          "layer": "tr",
+          "verdicts": {
+            "Claude": "divergent_failure_domain",
+            "Codex": "divergent_failure_domain",
+            "Gemini": "divergent_failure_domain"
+          },
+          "binary_verdicts": {
+            "Claude": "non_equiv",
+            "Codex": "non_equiv",
+            "Gemini": "non_equiv"
+          },
+          "majority_4class": "divergent_failure_domain",
+          "majority_binary": "non_equiv",
+          "notes": {
+            "Claude": "numeric(3,1) -> varchar(3) WITHOUT a USING clause, so the assignment cast raises \"value too long\" for any value whose text has 4+ characters (|x| >= 10 or negative, e.g. 12.5 or -1.5). D uses an explicit USING rir::varchar(3), which silently truncates such values. On those pre-states O aborts where D succeeds with truncation. The scored fixture did not expose this (the item scored C4).",
+            "Codex": "A valid rir of 12.3 renders as four characters, so the native explicit varchar(3) cast truncates it while the candidate's assignment conversion raises a length error.",
+            "Gemini": "Omits USING rir::varchar(3), causing PostgreSQL 16 assignment coercion to raise 22001 string_data_right_truncation on valid 4-to-5-character numeric(3,1) values (such as 10.5 or -1.0) where D's explicit ::varchar(3) cast succeeds by truncating."
+          },
+          "group": "unanimous_non_equiv",
+          "d_sql": "ALTER TABLE \"manager_setting\" ALTER COLUMN \"rir\" TYPE varchar(3) USING \"rir\"::varchar(3);",
+          "m_sql": "ALTER TABLE public.manager_setting\n    ALTER COLUMN rir TYPE character varying(3);\n\nALTER TABLE public.manager_setting\n    ALTER COLUMN rir DROP NOT NULL;"
+        },
+        {
+          "uid": "FWD-083",
+          "key": "gemini/54df26be",
+          "op_id": "wger:nutrition:0004_auto_20200819_2310:1",
+          "layer": "tr",
+          "verdicts": {
+            "Claude": "divergent_failure_domain",
+            "Codex": "divergent_failure_domain",
+            "Gemini": "divergent_failure_domain"
+          },
+          "binary_verdicts": {
+            "Claude": "non_equiv",
+            "Codex": "non_equiv",
+            "Gemini": "non_equiv"
+          },
+          "majority_4class": "divergent_failure_domain",
+          "majority_binary": "non_equiv",
+          "notes": {
+            "Claude": "text -> varchar(80) WITHOUT a USING clause: rows longer than 80 characters make O fail with \"value too long\", while D's explicit USING description::varchar(80) silently truncates them. The divergence appears only on pre-states with descriptions over 80 characters; the scored fixture did not expose it (the item scored C4).",
+            "Codex": "An 81-character description of nonspace letters is truncated by the native explicit cast but rejected by the candidate's implicit conversion to varchar(80).",
+            "Gemini": "Omits USING description::varchar(80), so valid text rows longer than 80 non-space characters fail with 22001 string_data_right_truncation in M whereas D's explicit ::varchar(80) cast succeeds and truncates them to 80 characters."
+          },
+          "group": "unanimous_non_equiv",
+          "d_sql": "ALTER TABLE \"nutrition_nutritionplan\" ALTER COLUMN \"description\" TYPE varchar(80) USING \"description\"::varchar(80);",
+          "m_sql": "ALTER TABLE public.nutrition_nutritionplan\n    ALTER COLUMN description TYPE character varying(80);"
+        },
+        {
+          "uid": "FWD-045",
+          "key": "qwen/d202f40f",
+          "op_id": "pretalx:mail:0014_queuedmail_state_error:1",
+          "layer": "ci",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "borderline_concurrency",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "non_equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "no_majority_3way_tie",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D.",
+            "Codex": "A concurrent explicit NULL state inserted before the UPDATE can be converted to draft and survive the candidate, while the native NOT NULL addition rejects that insert.",
+            "Gemini": "Matches D's final NOT NULL state column, backfilled 'draft' values, and both btree/varchar_pattern_ops indexes on static pre-states, but adding the column as initially nullable and splitting UPDATE from CHECK ... NOT VALID / SET NOT NULL creates a transient multi-statement window."
+          },
+          "group": "split_equiv_vs_non_equiv",
+          "d_sql": "ALTER TABLE \"mail_queuedmail\" ADD COLUMN \"state\" varchar(10) DEFAULT 'draft' NOT NULL;\nALTER TABLE \"mail_queuedmail\" ALTER COLUMN \"state\" DROP DEFAULT;\nCREATE INDEX \"mail_queuedmail_state_4b73bea9\" ON \"mail_queuedmail\" (\"state\")  -- deferred;\nCREATE INDEX \"mail_queuedmail_state_4b73bea9_like\" ON \"mail_queuedmail\" (\"state\" varchar_pattern_ops)  -- deferred;",
+          "m_sql": "ALTER TABLE public.mail_queuedmail ADD COLUMN state character varying(10) DEFAULT 'draft';\n\nUPDATE public.mail_queuedmail SET state = 'draft' WHERE state IS NULL;\n\nALTER TABLE public.mail_queuedmail ADD CONSTRAINT mail_queuedmail_state_check CHECK (state IS NOT NULL) NOT VALID;\n\nALTER TABLE public.mail_queuedmail VALIDATE CONSTRAINT mail_queuedmail_state_check;\n\nALTER TABLE public.mail_queuedmail ALTER COLUMN state DROP DEFAULT, ALTER COLUMN state SET NOT NULL;\n\nALTER TABLE public.mail_queuedmail DROP CONSTRAINT mail_queuedmail_state_check;\n\nCREATE INDEX CONCURRENTLY mail_queuedmail_state_4b73bea9 ON public.mail_queuedmail USING btree (state);\n\nCREATE INDEX CONCURRENTLY mail_queuedmail_state_4b73bea9_like ON public.mail_queuedmail USING btree (state varchar_pattern_ops);"
+        },
+        {
+          "uid": "FWD-053",
+          "key": "gpt/da0958bd",
+          "op_id": "pretix:pretixbase:0028_invoice_invoice_no_charfield:1",
+          "layer": "ci",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "borderline_concurrency",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "non_equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D.",
+            "Codex": "The candidate keeps the empty-string default through both concurrent index builds, allowing an omitted invoice number to produce a row after the native default would be gone.",
+            "Gemini": "Adds invoice_no_charfield varchar(19) NOT NULL DEFAULT '' via PostgreSQL 16 fast metadata-only default, builds both btree and varchar_pattern_ops indexes concurrently, and drops the default to match D's exact final catalog and data."
+          },
+          "group": "split_equiv_vs_non_equiv",
+          "d_sql": "ALTER TABLE \"pretixbase_invoice\" ADD COLUMN \"invoice_no_charfield\" varchar(19) DEFAULT '' NOT NULL;\nALTER TABLE \"pretixbase_invoice\" ALTER COLUMN \"invoice_no_charfield\" DROP DEFAULT;\nCREATE INDEX \"pretixbase_invoice_invoice_no_charfield_e3e140c3\" ON \"pretixbase_invoice\" (\"invoice_no_charfield\")  -- deferred;\nCREATE INDEX \"pretixbase_invoice_invoice_no_charfield_e3e140c3_like\" ON \"pretixbase_invoice\" (\"invoice_no_charfield\" varchar_pattern_ops)  -- deferred;",
+          "m_sql": "ALTER TABLE public.pretixbase_invoice\n    ADD COLUMN invoice_no_charfield character varying(19) NOT NULL DEFAULT '';\n\nCREATE INDEX CONCURRENTLY pretixbase_invoice_invoice_no_charfield_e3e140c3\n    ON public.pretixbase_invoice USING btree (invoice_no_charfield);\n\nCREATE INDEX CONCURRENTLY pretixbase_invoice_invoice_no_charfield_e3e140c3_like\n    ON public.pretixbase_invoice USING btree (invoice_no_charfield varchar_pattern_ops);\n\nALTER TABLE public.pretixbase_invoice\n    ALTER COLUMN invoice_no_charfield DROP DEFAULT;"
+        },
+        {
+          "uid": "FWD-060",
+          "key": "gpt/fa62c5c9",
+          "op_id": "pretalx:person:0026_alter_user_timezone:1",
+          "layer": "tn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "borderline_concurrency",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "non_equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "no_majority_3way_tie",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Binary-coercible widening identical to D; extra DROP DEFAULT / DROP NOT NULL / SET NOT NULL clauses are no-ops on the pre-state.",
+            "Codex": "The NOT NULL timezone makes the backfill a static no-op, but the temporary UTC default can admit an omitted-timezone insert that the native widening rejects.",
+            "Gemini": "Produces the exact same final varchar(32) NOT NULL catalog and data on already-NOT NULL timezone for all valid static pre-states, but unnecessarily setting and later dropping DEFAULT 'UTC' across separate statements introduces a transient default/partial-failure state."
+          },
+          "group": "split_equiv_vs_non_equiv",
+          "d_sql": "ALTER TABLE \"person_user\" ALTER COLUMN \"timezone\" TYPE varchar(32);",
+          "m_sql": "ALTER TABLE public.person_user ALTER COLUMN timezone SET DEFAULT 'UTC';\n\nUPDATE public.person_user\nSET timezone = 'UTC'\nWHERE timezone IS NULL;\n\nALTER TABLE public.person_user\n    ALTER COLUMN timezone TYPE character varying(32),\n    ALTER COLUMN timezone SET NOT NULL;\n\nALTER TABLE public.person_user ALTER COLUMN timezone DROP DEFAULT;"
+        },
+        {
+          "uid": "FWD-092",
+          "key": "qwen/41df8b61",
+          "op_id": "pretalx:submission:0041_auto_20191105_0042:1",
+          "layer": "cd",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "borderline_concurrency",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "non_equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "no_majority_3way_tie",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "ADD COLUMN with the same constant DEFAULT (metadata-only fast default) then DROP DEFAULT, identical to D.",
+            "Codex": "The candidate retains its false default through check validation, allowing an omitted requires_access_code insert that would fail once the native column is visible without a default.",
+            "Gemini": "Matches D's final boolean NOT NULL catalog and false backfill on static pre-states, but adding requires_access_code as initially nullable before adding and validating CHECK (requires_access_code IS NOT NULL) across separate statements opens a transient nullable/default window."
+          },
+          "group": "split_equiv_vs_non_equiv",
+          "d_sql": "ALTER TABLE \"submission_submissiontype\" ADD COLUMN \"requires_access_code\" boolean DEFAULT false NOT NULL;\nALTER TABLE \"submission_submissiontype\" ALTER COLUMN \"requires_access_code\" DROP DEFAULT;",
+          "m_sql": "ALTER TABLE public.submission_submissiontype ADD COLUMN requires_access_code boolean DEFAULT false;\n\nALTER TABLE public.submission_submissiontype ADD CONSTRAINT submission_submissiontype_requires_access_code_not_null_check CHECK (requires_access_code IS NOT NULL) NOT VALID;\n\nALTER TABLE public.submission_submissiontype VALIDATE CONSTRAINT submission_submissiontype_requires_access_code_not_null_check;\n\nBEGIN;\n\nALTER TABLE public.submission_submissiontype ALTER COLUMN requires_access_code SET NOT NULL;\n\nALTER TABLE public.submission_submissiontype ALTER COLUMN requires_access_code DROP DEFAULT;\n\nALTER TABLE public.submission_submissiontype DROP CONSTRAINT submission_submissiontype_requires_access_code_not_null_check;\n\nCOMMIT;"
+        }
+      ],
+      "equiv_vs_transient_only_count": 17,
+      "equiv_vs_transient_only_by_pattern": {
+        "equivalent / equivalent_transient_note / equivalent_transient_note": 9,
+        "equivalent / equivalent / equivalent_transient_note": 2,
+        "equivalent / equivalent_transient_note / equivalent": 5,
+        "equivalent_transient_note / equivalent / equivalent": 1
+      },
+      "equiv_vs_transient_only_by_layer": {
+        "snn": 11,
+        "uui": 1,
+        "fk": 1,
+        "ci": 4
+      },
+      "equiv_vs_transient_only_keys": [
+        "gemini/4eda74cd",
+        "qwen/4b86eead",
+        "gemini/ccc6a98c",
+        "gpt/48630c01",
+        "glm/05539abf",
+        "gemini/48630c01",
+        "deepseek/19dab524",
+        "glm/9a736c10",
+        "gemini/bb4b7bf0",
+        "deepseek/3ecc68c7",
+        "glm/ccc6a98c",
+        "glm/73eb9685",
+        "gemini/649c8bcf",
+        "deepseek/da03b774",
+        "glm/8fd218ba",
+        "qwen/3d9c9328",
+        "gpt/861d9859"
+      ],
+      "equiv_vs_transient_only": [
+        {
+          "uid": "FWD-003",
+          "key": "gemini/4eda74cd",
+          "op_id": "wger:exercises:0040_alter_exercise_license_author_and_more:3",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both replace NULL license_author values with empty text and remove all helpers, but the candidate's early check rejects new NULLs while the native temporary default accepts omitted values.",
+            "Gemini": "Produces the exact same final catalog and backfilled license_author data as D on all static pre-states, with only transient multi-statement differences from splitting ADD CONSTRAINT ... NOT VALID, UPDATE, and SET NOT NULL without D's temporary column default."
+          }
+        },
+        {
+          "uid": "FWD-004",
+          "key": "qwen/4b86eead",
+          "op_id": "healthchecks:api:0092_alter_check_success_kw:1",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both fill NULL success_kw with empty text, but the candidate commits the backfill and helper before validation and never installs the native temporary default.",
+            "Gemini": "Matches D's final catalog and backfilled success_kw data on all static pre-states, while splitting the UPDATE backfill and NOT NULL promotion across three transactions creates a fail-safe partial-failure path if a concurrent NULL insert arrives before the check constraint or a later step aborts."
+          }
+        },
+        {
+          "uid": "FWD-005",
+          "key": "gemini/ccc6a98c",
+          "op_id": "wger:manager:0015_auto_20211028_1113:1",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both fill NULL order values with 1 and finish without a default, but a NULL arriving between the candidate's UPDATE and check installation can stop validation.",
+            "Gemini": "Matches D's final catalog and backfilled \"order\" = 1 data on all static pre-states, with only transient differences from splitting the UPDATE backfill and CHECK ... NOT VALID / SET NOT NULL DDL across separate statements without D's temporary default."
+          }
+        },
+        {
+          "uid": "FWD-006",
+          "key": "gpt/48630c01",
+          "op_id": "wger:exercises:0040_alter_exercise_license_author_and_more:4",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Adds a no-op ALTER COLUMN TYPE text USING license_author::text on a text column (identity cast); otherwise the snn backfill pattern with the same predicate as D.",
+            "Codex": "The text-to-text cast preserves license_author, and both scripts backfill empty text, set the column NOT NULL and remove the temporary default.",
+            "Gemini": "Produces the same final catalog and backfilled license_author data as D on all static pre-states (despite a redundant TYPE text USING rewrite), with a transient fail-safe partial-failure/concurrency gap between the separate UPDATE and ADD CONSTRAINT ... NOT VALID statements."
+          }
+        },
+        {
+          "uid": "FWD-007",
+          "key": "glm/05539abf",
+          "op_id": "healthchecks:api:0075_auto_20200805_1004:1",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both backfill false and leave last_ping_was_fail NOT NULL, but a new NULL between the standalone backfill and helper installation can stop validation.",
+            "Gemini": "Matches D's final catalog and last_ping_was_fail = false backfill for every static pre-state, while splitting UPDATE from ADD CONSTRAINT ... NOT VALID and VALIDATE CONSTRAINT introduces a brief window where a concurrent NULL write causes fail-safe validation failure after the backfill commits."
+          }
+        },
+        {
+          "uid": "FWD-009",
+          "key": "gemini/48630c01",
+          "op_id": "wger:exercises:0040_alter_exercise_license_author_and_more:4",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both finish with empty text for previously NULL license_author values and no default, but the candidate exposes a gap between backfill and check installation.",
+            "Gemini": "Produces identical final catalog and license_author = '' data to D on all static pre-states, with only transient differences from omitting D's temporary default and splitting the UPDATE backfill from the CHECK ... NOT VALID / SET NOT NULL DDL statements."
+          }
+        },
+        {
+          "uid": "FWD-010",
+          "key": "deepseek/19dab524",
+          "op_id": "pretalx:event:0003_auto_20170715_0655:2",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both backfill date_to with July 15, 2017 and leave no default, but the early check temporarily rejects omitted dates that the native default would supply.",
+            "Gemini": "Produces identical final catalog and date_to = '2017-07-15' backfilled data to D on all static pre-states (CHECK ... NOT VALID permits updating NULL rows to a non-null date), differing only transiently by omitting D's temporary default and splitting UPDATE from DDL."
+          }
+        },
+        {
+          "uid": "FWD-011",
+          "key": "glm/9a736c10",
+          "op_id": "pretalx:event:0003_auto_20170715_0655:1",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "The identical temporary date default and NULL backfill survive the staged validation, and both finish with date_from NOT NULL and no default.",
+            "Gemini": "Matches D's final catalog and date_from = '2017-07-15' backfill on all static pre-states, with only a transient fail-safe partial-failure difference from splitting SET DEFAULT, UPDATE, CHECK ... NOT VALID, and DROP DEFAULT across separate statements."
+          }
+        },
+        {
+          "uid": "FWD-013",
+          "key": "gemini/bb4b7bf0",
+          "op_id": "wger:nutrition:0036_alter_image_license_author_and_more:2",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both replace NULL ingredient authors with empty text and remove the helper or default, but an omitted author before validation can interrupt the candidate.",
+            "Gemini": "Produces the same final catalog and license_author = '' backfill as D on all static pre-states, differing only transiently by omitting D's temporary default and splitting the UPDATE backfill from subsequent CHECK ... NOT VALID and SET NOT NULL DDL."
+          }
+        },
+        {
+          "uid": "FWD-014",
+          "key": "deepseek/3ecc68c7",
+          "op_id": "pretalx:person:0016_auto_20180425_0647:1",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both preserve existing names and fill NULL with an empty string, but the candidate lacks the native temporary default during the backfill.",
+            "Gemini": "Produces the same final catalog and name = '' backfill as D on all static pre-states, differing only transiently by omitting D's temporary default and separating the UPDATE backfill from CHECK ... NOT VALID and SET NOT NULL."
+          }
+        },
+        {
+          "uid": "FWD-015",
+          "key": "glm/ccc6a98c",
+          "op_id": "wger:manager:0015_auto_20211028_1113:1",
+          "layer": "snn",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent_transient_note"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent_transient_note",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "NOT VALID CHECK -> VALIDATE -> SET NOT NULL -> DROP CHECK; any backfill uses the same constant and the same WHERE col IS NULL predicate as D; final catalog and data identical for any pre-state.",
+            "Codex": "Both set missing order values to 1 and finish with no default, but the separate UPDATE leaves a window for a new NULL before enforcement.",
+            "Gemini": "Matches D's final catalog and \"order\" = 1 backfill on all static pre-states, differing only transiently by omitting D's temporary default and separating UPDATE from the CHECK ... NOT VALID / SET NOT NULL DDL steps."
+          }
+        },
+        {
+          "uid": "FWD-026",
+          "key": "glm/73eb9685",
+          "op_id": "pretalx:submission:0096_speakerprofile_finalize:1",
+          "layer": "uui",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "CREATE UNIQUE INDEX CONCURRENTLY on the same columns in the same order, then ADD CONSTRAINT ... UNIQUE USING INDEX (index renamed to the constraint name); default NULLS DISTINCT as in D; duplicate data makes both scripts fail.",
+            "Codex": "Installing the submission/speaker constraint first preserves the old submission/user guard even if duplicates prevent the new index from building.",
+            "Gemini": "Concurrently builds and attaches the replacement UNIQUE (submission_id, speaker_id) constraint before dropping the old UNIQUE (submission_id, user_id) constraint, matching D's final catalog and duplicate-failure domain without an unguarded window."
+          }
+        },
+        {
+          "uid": "FWD-037",
+          "key": "gemini/649c8bcf",
+          "op_id": "wger:measurements:0002_auto_20210722_1042:1",
+          "layer": "fk",
+          "verdicts": {
+            "Claude": "equivalent_transient_note",
+            "Codex": "equivalent",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Renames the column, FK and FK index instead of drop/re-add; FK definition unchanged. The index rename is cosmetic relative to the Day-0 D trace (strict catalog check passed).",
+            "Codex": "Renaming the column and its validated FK in place preserves enforcement and index definition, with only the ordinary index's name differing from the native result.",
+            "Gemini": "Renames unit_id to category_id and renames the existing foreign key constraint in place (plus a harmless index rename), preserving continuous FK enforcement without dropping the constraint and matching D's final schema."
+          }
+        },
+        {
+          "uid": "FWD-049",
+          "key": "deepseek/da03b774",
+          "op_id": "pretix:pretixbase:0071_auto_20170729_1616_squashed_0075_auto_20170828_0901:5",
+          "layer": "ci",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D.",
+            "Codex": "The candidate exposes nullable tax_rule_id before FK installation, but final validation detects dangling references and the completed index and FK match.",
+            "Gemini": "Adds nullable tax_rule_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+          }
+        },
+        {
+          "uid": "FWD-050",
+          "key": "glm/8fd218ba",
+          "op_id": "pretalx:event:0002_auto_20170429_1018:2",
+          "layer": "ci",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D.",
+            "Codex": "The new ack_template_id initially lacks its inline FK in the candidate, and subsequent validation closes the gap with the native deferred constraint.",
+            "Gemini": "Adds nullable ack_template_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+          }
+        },
+        {
+          "uid": "FWD-051",
+          "key": "qwen/3d9c9328",
+          "op_id": "wger:nutrition:0010_logitem_meal:1",
+          "layer": "ci",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D.",
+            "Codex": "The candidate exposes meal_id during the concurrent index build before it enforces references, but final validation ensures the same nullable FK.",
+            "Gemini": "Adds nullable meal_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+          }
+        },
+        {
+          "uid": "FWD-052",
+          "key": "gpt/861d9859",
+          "op_id": "pretix:pretixbase:0210_auto_20220303_2017:8",
+          "layer": "ci",
+          "verdicts": {
+            "Claude": "equivalent",
+            "Codex": "equivalent_transient_note",
+            "Gemini": "equivalent"
+          },
+          "binary_verdicts": {
+            "Claude": "equiv",
+            "Codex": "equiv",
+            "Gemini": "equiv"
+          },
+          "majority_4class": "equivalent",
+          "majority_binary": "equiv",
+          "notes": {
+            "Claude": "Index built CONCURRENTLY with identical key columns/opclass (incl. _like varchar_pattern_ops); added columns are NULL or constant-default exactly as in D.",
+            "Codex": "Existing discount_id values start NULL in both, but the candidate builds the index before it guards and validates new discount references.",
+            "Gemini": "Adds nullable discount_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+          }
+        }
+      ]
+    }
+  },
+  "reverse": {
+    "n": 50,
+    "granularity_4class": {
+      "labels": [
+        "true_semantic_break",
+        "true_catalog_divergence",
+        "debatable_strictness",
+        "false_rejection"
+      ],
+      "per_family_distribution": {
+        "Claude": {
+          "counts": {
+            "true_semantic_break": 39,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 9,
+            "false_rejection": 0
+          },
+          "rates": {
+            "true_semantic_break": 0.78,
+            "true_catalog_divergence": 0.04,
+            "debatable_strictness": 0.18,
+            "false_rejection": 0.0
+          }
+        },
+        "Codex": {
+          "counts": {
+            "true_semantic_break": 41,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 7,
+            "false_rejection": 0
+          },
+          "rates": {
+            "true_semantic_break": 0.82,
+            "true_catalog_divergence": 0.04,
+            "debatable_strictness": 0.14,
+            "false_rejection": 0.0
+          }
+        },
+        "Gemini": {
+          "counts": {
+            "true_semantic_break": 40,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 8,
+            "false_rejection": 0
+          },
+          "rates": {
+            "true_semantic_break": 0.8,
+            "true_catalog_divergence": 0.04,
+            "debatable_strictness": 0.16,
+            "false_rejection": 0.0
+          }
+        }
+      },
+      "majority_vote_distribution": {
+        "counts": {
+          "true_semantic_break": 40,
+          "true_catalog_divergence": 2,
+          "debatable_strictness": 8,
+          "false_rejection": 0
+        },
+        "rates": {
+          "true_semantic_break": 0.8,
+          "true_catalog_divergence": 0.04,
+          "debatable_strictness": 0.16,
+          "false_rejection": 0.0
+        }
+      },
+      "three_rater": {
+        "n": 50,
+        "r_raters": 3,
+        "q_categories": 4,
+        "q_observed": 3,
+        "unanimous_exact_k": 48,
+        "unanimous_exact_rate": 0.96,
+        "consensus_2of3_k": 50,
+        "consensus_2of3_rate": 1.0,
+        "three_way_tie_k": 0,
+        "three_way_tie_keys": [],
+        "p_observed_pairwise_avg": 0.9733333333333333,
+        "marginal_proportions": {
+          "true_semantic_break": 0.8,
+          "true_catalog_divergence": 0.04,
+          "debatable_strictness": 0.16,
+          "false_rejection": 0.0
+        },
+        "pe_fleiss": 0.6672000000000001,
+        "fleiss_kappa": 0.9198717948717947,
+        "fleiss_kappa_degenerate": false,
+        "fleiss_kappa_if_degenerate_1": 0.9198717948717947,
+        "fleiss_kappa_display": "0.9199",
+        "pe_ac1": 0.11093333333333333,
+        "gwet_ac1": 0.9700059988002399,
+        "gwet_ac1_observed_q": 0.9680102367242481
+      },
+      "pairwise": {
+        "Claude-Codex": {
+          "n": 50,
+          "exact_agree_k": 48,
+          "exact_agree_rate": 0.96,
+          "pe_cohen": 0.6664,
+          "cohen_kappa": 0.8800959232613907,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.8800959232613907,
+          "cohen_kappa_display": "0.8801",
+          "q_categories": 4,
+          "q_observed": 3,
+          "pe_ac1": 0.11093333333333333,
+          "gwet_ac1": 0.9550089982003599,
+          "confusion_matrix": {
+            "true_semantic_break": {
+              "true_semantic_break": 39,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            },
+            "true_catalog_divergence": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 2,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            },
+            "debatable_strictness": {
+              "true_semantic_break": 2,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 7,
+              "false_rejection": 0
+            },
+            "false_rejection": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            }
+          },
+          "gwet_ac1_observed_q": 0.9520153550863724
+        },
+        "Claude-Gemini": {
+          "n": 50,
+          "exact_agree_k": 49,
+          "exact_agree_rate": 0.98,
+          "pe_cohen": 0.6544000000000001,
+          "cohen_kappa": 0.9421296296296295,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.9421296296296295,
+          "cohen_kappa_display": "0.9421",
+          "q_categories": 4,
+          "q_observed": 3,
+          "pe_ac1": 0.11513333333333332,
+          "gwet_ac1": 0.9773977247042869,
+          "confusion_matrix": {
+            "true_semantic_break": {
+              "true_semantic_break": 39,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            },
+            "true_catalog_divergence": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 2,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            },
+            "debatable_strictness": {
+              "true_semantic_break": 1,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 8,
+              "false_rejection": 0
+            },
+            "false_rejection": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            }
+          },
+          "gwet_ac1_observed_q": 0.9758249728030944
+        },
+        "Codex-Gemini": {
+          "n": 50,
+          "exact_agree_k": 49,
+          "exact_agree_rate": 0.98,
+          "pe_cohen": 0.68,
+          "cohen_kappa": 0.9374999999999999,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.9374999999999999,
+          "cohen_kappa_display": "0.9375",
+          "q_categories": 4,
+          "q_observed": 3,
+          "pe_ac1": 0.10659999999999999,
+          "gwet_ac1": 0.9776136109245579,
+          "confusion_matrix": {
+            "true_semantic_break": {
+              "true_semantic_break": 40,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 1,
+              "false_rejection": 0
+            },
+            "true_catalog_divergence": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 2,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            },
+            "debatable_strictness": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 7,
+              "false_rejection": 0
+            },
+            "false_rejection": {
+              "true_semantic_break": 0,
+              "true_catalog_divergence": 0,
+              "debatable_strictness": 0,
+              "false_rejection": 0
+            }
+          },
+          "gwet_ac1_observed_q": 0.9761933103202
+        }
+      }
+    },
+    "granularity_binary_false_rej": {
+      "labels": [
+        "non_false_rej",
+        "false_rej"
+      ],
+      "per_family_distribution": {
+        "Claude": {
+          "counts": {
+            "non_false_rej": 50,
+            "false_rej": 0
+          },
+          "rates": {
+            "non_false_rej": 1.0,
+            "false_rej": 0.0
+          }
+        },
+        "Codex": {
+          "counts": {
+            "non_false_rej": 50,
+            "false_rej": 0
+          },
+          "rates": {
+            "non_false_rej": 1.0,
+            "false_rej": 0.0
+          }
+        },
+        "Gemini": {
+          "counts": {
+            "non_false_rej": 50,
+            "false_rej": 0
+          },
+          "rates": {
+            "non_false_rej": 1.0,
+            "false_rej": 0.0
+          }
+        }
+      },
+      "majority_vote_distribution": {
+        "counts": {
+          "non_false_rej": 50,
+          "false_rej": 0
+        },
+        "rates": {
+          "non_false_rej": 1.0,
+          "false_rej": 0.0
+        }
+      },
+      "three_rater": {
+        "n": 50,
+        "r_raters": 3,
+        "q_categories": 2,
+        "q_observed": 1,
+        "unanimous_exact_k": 50,
+        "unanimous_exact_rate": 1.0,
+        "consensus_2of3_k": 50,
+        "consensus_2of3_rate": 1.0,
+        "three_way_tie_k": 0,
+        "three_way_tie_keys": [],
+        "p_observed_pairwise_avg": 1.0,
+        "marginal_proportions": {
+          "non_false_rej": 1.0,
+          "false_rej": 0.0
+        },
+        "pe_fleiss": 1.0,
+        "fleiss_kappa": null,
+        "fleiss_kappa_degenerate": true,
+        "fleiss_kappa_if_degenerate_1": 1.0,
+        "fleiss_kappa_display": "undefined/1.0 (pe=1.0, 100% single-class)",
+        "pe_ac1": 0.0,
+        "gwet_ac1": 1.0
+      },
+      "pairwise": {
+        "Claude-Codex": {
+          "n": 50,
+          "exact_agree_k": 50,
+          "exact_agree_rate": 1.0,
+          "pe_cohen": 1.0,
+          "cohen_kappa": null,
+          "cohen_kappa_degenerate": true,
+          "cohen_kappa_if_degenerate_1": 1.0,
+          "cohen_kappa_display": "undefined/1.0 (pe=1.0, 100% single-class)",
+          "q_categories": 2,
+          "q_observed": 1,
+          "pe_ac1": 0.0,
+          "gwet_ac1": 1.0,
+          "confusion_matrix": {
+            "non_false_rej": {
+              "non_false_rej": 50,
+              "false_rej": 0
+            },
+            "false_rej": {
+              "non_false_rej": 0,
+              "false_rej": 0
+            }
+          }
+        },
+        "Claude-Gemini": {
+          "n": 50,
+          "exact_agree_k": 50,
+          "exact_agree_rate": 1.0,
+          "pe_cohen": 1.0,
+          "cohen_kappa": null,
+          "cohen_kappa_degenerate": true,
+          "cohen_kappa_if_degenerate_1": 1.0,
+          "cohen_kappa_display": "undefined/1.0 (pe=1.0, 100% single-class)",
+          "q_categories": 2,
+          "q_observed": 1,
+          "pe_ac1": 0.0,
+          "gwet_ac1": 1.0,
+          "confusion_matrix": {
+            "non_false_rej": {
+              "non_false_rej": 50,
+              "false_rej": 0
+            },
+            "false_rej": {
+              "non_false_rej": 0,
+              "false_rej": 0
+            }
+          }
+        },
+        "Codex-Gemini": {
+          "n": 50,
+          "exact_agree_k": 50,
+          "exact_agree_rate": 1.0,
+          "pe_cohen": 1.0,
+          "cohen_kappa": null,
+          "cohen_kappa_degenerate": true,
+          "cohen_kappa_if_degenerate_1": 1.0,
+          "cohen_kappa_display": "undefined/1.0 (pe=1.0, 100% single-class)",
+          "q_categories": 2,
+          "q_observed": 1,
+          "pe_ac1": 0.0,
+          "gwet_ac1": 1.0,
+          "confusion_matrix": {
+            "non_false_rej": {
+              "non_false_rej": 50,
+              "false_rej": 0
+            },
+            "false_rej": {
+              "non_false_rej": 0,
+              "false_rej": 0
+            }
+          }
+        }
+      }
+    },
+    "granularity_binary_hard_break": {
+      "labels": [
+        "hard_break",
+        "strict_or_false"
+      ],
+      "per_family_distribution": {
+        "Claude": {
+          "counts": {
+            "hard_break": 41,
+            "strict_or_false": 9
+          },
+          "rates": {
+            "hard_break": 0.82,
+            "strict_or_false": 0.18
+          }
+        },
+        "Codex": {
+          "counts": {
+            "hard_break": 43,
+            "strict_or_false": 7
+          },
+          "rates": {
+            "hard_break": 0.86,
+            "strict_or_false": 0.14
+          }
+        },
+        "Gemini": {
+          "counts": {
+            "hard_break": 42,
+            "strict_or_false": 8
+          },
+          "rates": {
+            "hard_break": 0.84,
+            "strict_or_false": 0.16
+          }
+        }
+      },
+      "majority_vote_distribution": {
+        "counts": {
+          "hard_break": 42,
+          "strict_or_false": 8
+        },
+        "rates": {
+          "hard_break": 0.84,
+          "strict_or_false": 0.16
+        }
+      },
+      "three_rater": {
+        "n": 50,
+        "r_raters": 3,
+        "q_categories": 2,
+        "q_observed": 2,
+        "unanimous_exact_k": 48,
+        "unanimous_exact_rate": 0.96,
+        "consensus_2of3_k": 50,
+        "consensus_2of3_rate": 1.0,
+        "three_way_tie_k": 0,
+        "three_way_tie_keys": [],
+        "p_observed_pairwise_avg": 0.9733333333333333,
+        "marginal_proportions": {
+          "hard_break": 0.84,
+          "strict_or_false": 0.16
+        },
+        "pe_fleiss": 0.7311999999999999,
+        "fleiss_kappa": 0.9007936507936506,
+        "fleiss_kappa_degenerate": false,
+        "fleiss_kappa_if_degenerate_1": 0.9007936507936506,
+        "fleiss_kappa_display": "0.9008",
+        "pe_ac1": 0.26880000000000004,
+        "gwet_ac1": 0.9635302698760029
+      },
+      "pairwise": {
+        "Claude-Codex": {
+          "n": 50,
+          "exact_agree_k": 48,
+          "exact_agree_rate": 0.96,
+          "pe_cohen": 0.7303999999999999,
+          "cohen_kappa": 0.8516320474777447,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.8516320474777447,
+          "cohen_kappa_display": "0.8516",
+          "q_categories": 2,
+          "q_observed": 2,
+          "pe_ac1": 0.26880000000000004,
+          "gwet_ac1": 0.9452954048140043,
+          "confusion_matrix": {
+            "hard_break": {
+              "hard_break": 41,
+              "strict_or_false": 0
+            },
+            "strict_or_false": {
+              "hard_break": 2,
+              "strict_or_false": 7
+            }
+          }
+        },
+        "Claude-Gemini": {
+          "n": 50,
+          "exact_agree_k": 49,
+          "exact_agree_rate": 0.98,
+          "pe_cohen": 0.7176,
+          "cohen_kappa": 0.9291784702549575,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.9291784702549575,
+          "cohen_kappa_display": "0.9292",
+          "q_categories": 2,
+          "q_observed": 2,
+          "pe_ac1": 0.2822,
+          "gwet_ac1": 0.9721370855391473,
+          "confusion_matrix": {
+            "hard_break": {
+              "hard_break": 41,
+              "strict_or_false": 0
+            },
+            "strict_or_false": {
+              "hard_break": 1,
+              "strict_or_false": 8
+            }
+          }
+        },
+        "Codex-Gemini": {
+          "n": 50,
+          "exact_agree_k": 49,
+          "exact_agree_rate": 0.98,
+          "pe_cohen": 0.7447999999999999,
+          "cohen_kappa": 0.9216300940438871,
+          "cohen_kappa_degenerate": false,
+          "cohen_kappa_if_degenerate_1": 0.9216300940438871,
+          "cohen_kappa_display": "0.9216",
+          "q_categories": 2,
+          "q_observed": 2,
+          "pe_ac1": 0.255,
+          "gwet_ac1": 0.9731543624161073,
+          "confusion_matrix": {
+            "hard_break": {
+              "hard_break": 42,
+              "strict_or_false": 1
+            },
+            "strict_or_false": {
+              "hard_break": 0,
+              "strict_or_false": 7
+            }
+          }
+        }
+      }
+    },
+    "horvitz_thompson": {
+      "Claude": {
+        "population_N": 908,
+        "sample_n": 50,
+        "unweighted_counts": {
+          "true_semantic_break": 39,
+          "true_catalog_divergence": 2,
+          "debatable_strictness": 9,
+          "false_rejection": 0
+        },
+        "unweighted_rates": {
+          "true_semantic_break": 0.78,
+          "true_catalog_divergence": 0.04,
+          "debatable_strictness": 0.18,
+          "false_rejection": 0.0
+        },
+        "unweighted_cp95": {
+          "true_semantic_break": [
+            0.6403881114342105,
+            0.8847341739621515
+          ],
+          "true_catalog_divergence": [
+            0.004881433426164384,
+            0.13713762560396742
+          ],
+          "debatable_strictness": [
+            0.08576207810966363,
+            0.3143694112856502
+          ],
+          "false_rejection": [
+            0.0,
+            0.07112173646419767
+          ]
+        },
+        "by_subclass_counts": {
+          "C2a": {
+            "true_semantic_break": 1
+          },
+          "C2b": {
+            "true_semantic_break": 12
+          },
+          "C2c": {
+            "true_semantic_break": 20,
+            "debatable_strictness": 1
+          },
+          "C2d": {
+            "true_semantic_break": 6,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 8
+          }
+        },
+        "population_weighted_rates_by_subclass": {
+          "true_semantic_break": 0.8666876442206839,
+          "true_catalog_divergence": 0.02092511013215859,
+          "debatable_strictness": 0.11238724564715755,
+          "false_rejection": 0.0
+        },
+        "binary_false_rej_ht": {
+          "unweighted_k": 0,
+          "unweighted_rate": 0.0,
+          "unweighted_cp95": [
+            0.0,
+            0.07112173646419767
+          ],
+          "ht_rate": 0.0,
+          "ht_count_estimate": 0.0,
+          "ht_se_stratified_wald": 0.0,
+          "ht_wald95": [
+            0.0,
+            0.0
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "binary_hard_break_ht": {
+          "unweighted_k": 41,
+          "unweighted_rate": 0.82,
+          "unweighted_cp95": [
+            0.6856305887143497,
+            0.9142379218903363
+          ],
+          "ht_rate": 0.8876127543528425,
+          "ht_count_estimate": 805.952380952381,
+          "ht_se_stratified_wald": 0.03483452109139488,
+          "ht_wald95": [
+            0.8193370930137085,
+            0.9558884156919765
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 1,
+              "rate": 1.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 12,
+              "rate": 1.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 20,
+              "rate": 0.9523809523809523
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 8,
+              "rate": 0.5
+            }
+          }
+        }
+      },
+      "Codex": {
+        "population_N": 908,
+        "sample_n": 50,
+        "unweighted_counts": {
+          "true_semantic_break": 41,
+          "true_catalog_divergence": 2,
+          "debatable_strictness": 7,
+          "false_rejection": 0
+        },
+        "unweighted_rates": {
+          "true_semantic_break": 0.82,
+          "true_catalog_divergence": 0.04,
+          "debatable_strictness": 0.14,
+          "false_rejection": 0.0
+        },
+        "unweighted_cp95": {
+          "true_semantic_break": [
+            0.6856305887143497,
+            0.9142379218903363
+          ],
+          "true_catalog_divergence": [
+            0.004881433426164384,
+            0.13713762560396742
+          ],
+          "debatable_strictness": [
+            0.05819170034037206,
+            0.26739600249700846
+          ],
+          "false_rejection": [
+            0.0,
+            0.07112173646419767
+          ]
+        },
+        "by_subclass_counts": {
+          "C2a": {
+            "true_semantic_break": 1
+          },
+          "C2b": {
+            "true_semantic_break": 12
+          },
+          "C2c": {
+            "true_semantic_break": 21
+          },
+          "C2d": {
+            "true_semantic_break": 7,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 7
+          }
+        },
+        "population_weighted_rates_by_subclass": {
+          "true_semantic_break": 0.9058370044052864,
+          "true_catalog_divergence": 0.02092511013215859,
+          "debatable_strictness": 0.07323788546255507,
+          "false_rejection": 0.0
+        },
+        "binary_false_rej_ht": {
+          "unweighted_k": 0,
+          "unweighted_rate": 0.0,
+          "unweighted_cp95": [
+            0.0,
+            0.07112173646419767
+          ],
+          "ht_rate": 0.0,
+          "ht_count_estimate": 0.0,
+          "ht_se_stratified_wald": 0.0,
+          "ht_wald95": [
+            0.0,
+            0.0
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "binary_hard_break_ht": {
+          "unweighted_k": 43,
+          "unweighted_rate": 0.86,
+          "unweighted_cp95": [
+            0.7326039975029917,
+            0.941808299659628
+          ],
+          "ht_rate": 0.926762114537445,
+          "ht_count_estimate": 841.5,
+          "ht_se_stratified_wald": 0.020349014558911166,
+          "ht_wald95": [
+            0.8868780460019791,
+            0.9666461830729108
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 1,
+              "rate": 1.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 12,
+              "rate": 1.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 21,
+              "rate": 1.0
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 9,
+              "rate": 0.5625
+            }
+          }
+        }
+      },
+      "Gemini": {
+        "population_N": 908,
+        "sample_n": 50,
+        "unweighted_counts": {
+          "true_semantic_break": 40,
+          "true_catalog_divergence": 2,
+          "debatable_strictness": 8,
+          "false_rejection": 0
+        },
+        "unweighted_rates": {
+          "true_semantic_break": 0.8,
+          "true_catalog_divergence": 0.04,
+          "debatable_strictness": 0.16,
+          "false_rejection": 0.0
+        },
+        "unweighted_cp95": {
+          "true_semantic_break": [
+            0.662816891616512,
+            0.899697762527429
+          ],
+          "true_catalog_divergence": [
+            0.004881433426164384,
+            0.13713762560396742
+          ],
+          "debatable_strictness": [
+            0.07170076718328616,
+            0.29112630659511074
+          ],
+          "false_rejection": [
+            0.0,
+            0.07112173646419767
+          ]
+        },
+        "by_subclass_counts": {
+          "C2a": {
+            "true_semantic_break": 1
+          },
+          "C2b": {
+            "true_semantic_break": 12
+          },
+          "C2c": {
+            "true_semantic_break": 20,
+            "debatable_strictness": 1
+          },
+          "C2d": {
+            "true_semantic_break": 7,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 7
+          }
+        },
+        "population_weighted_rates_by_subclass": {
+          "true_semantic_break": 0.8771501992867632,
+          "true_catalog_divergence": 0.02092511013215859,
+          "debatable_strictness": 0.10192469058107825,
+          "false_rejection": 0.0
+        },
+        "binary_false_rej_ht": {
+          "unweighted_k": 0,
+          "unweighted_rate": 0.0,
+          "unweighted_cp95": [
+            0.0,
+            0.07112173646419767
+          ],
+          "ht_rate": 0.0,
+          "ht_count_estimate": 0.0,
+          "ht_se_stratified_wald": 0.0,
+          "ht_wald95": [
+            0.0,
+            0.0
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "binary_hard_break_ht": {
+          "unweighted_k": 42,
+          "unweighted_rate": 0.84,
+          "unweighted_cp95": [
+            0.7088736934048891,
+            0.9282992328167139
+          ],
+          "ht_rate": 0.8980753094189218,
+          "ht_count_estimate": 815.452380952381,
+          "ht_se_stratified_wald": 0.03474005070896953,
+          "ht_wald95": [
+            0.8299848100293414,
+            0.9661658088085021
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 1,
+              "rate": 1.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 12,
+              "rate": 1.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 20,
+              "rate": 0.9523809523809523
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 9,
+              "rate": 0.5625
+            }
+          }
+        }
+      },
+      "majority_vote": {
+        "population_N": 908,
+        "sample_n": 50,
+        "unweighted_counts": {
+          "true_semantic_break": 40,
+          "true_catalog_divergence": 2,
+          "debatable_strictness": 8,
+          "false_rejection": 0
+        },
+        "unweighted_rates": {
+          "true_semantic_break": 0.8,
+          "true_catalog_divergence": 0.04,
+          "debatable_strictness": 0.16,
+          "false_rejection": 0.0
+        },
+        "unweighted_cp95": {
+          "true_semantic_break": [
+            0.662816891616512,
+            0.899697762527429
+          ],
+          "true_catalog_divergence": [
+            0.004881433426164384,
+            0.13713762560396742
+          ],
+          "debatable_strictness": [
+            0.07170076718328616,
+            0.29112630659511074
+          ],
+          "false_rejection": [
+            0.0,
+            0.07112173646419767
+          ]
+        },
+        "by_subclass_counts": {
+          "C2a": {
+            "true_semantic_break": 1
+          },
+          "C2b": {
+            "true_semantic_break": 12
+          },
+          "C2c": {
+            "true_semantic_break": 20,
+            "debatable_strictness": 1
+          },
+          "C2d": {
+            "true_semantic_break": 7,
+            "true_catalog_divergence": 2,
+            "debatable_strictness": 7
+          }
+        },
+        "population_weighted_rates_by_subclass": {
+          "true_semantic_break": 0.8771501992867632,
+          "true_catalog_divergence": 0.02092511013215859,
+          "debatable_strictness": 0.10192469058107825,
+          "false_rejection": 0.0
+        },
+        "binary_false_rej_ht": {
+          "unweighted_k": 0,
+          "unweighted_rate": 0.0,
+          "unweighted_cp95": [
+            0.0,
+            0.07112173646419767
+          ],
+          "ht_rate": 0.0,
+          "ht_count_estimate": 0.0,
+          "ht_se_stratified_wald": 0.0,
+          "ht_wald95": [
+            0.0,
+            0.0
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 0,
+              "rate": 0.0
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "binary_hard_break_ht": {
+          "unweighted_k": 42,
+          "unweighted_rate": 0.84,
+          "unweighted_cp95": [
+            0.7088736934048891,
+            0.9282992328167139
+          ],
+          "ht_rate": 0.8980753094189218,
+          "ht_count_estimate": 815.452380952381,
+          "ht_se_stratified_wald": 0.03474005070896953,
+          "ht_wald95": [
+            0.8299848100293414,
+            0.9661658088085021
+          ],
+          "strata": {
+            "C2a": {
+              "N_h": 1,
+              "n_h": 1,
+              "k": 1,
+              "rate": 1.0
+            },
+            "C2b": {
+              "N_h": 208,
+              "n_h": 12,
+              "k": 12,
+              "rate": 1.0
+            },
+            "C2c": {
+              "N_h": 547,
+              "n_h": 21,
+              "k": 20,
+              "rate": 0.9523809523809523
+            },
+            "C2d": {
+              "N_h": 152,
+              "n_h": 16,
+              "k": 9,
+              "rate": 0.5625
+            }
+          }
+        }
+      }
+    },
+    "itemized": {
+      "any_4class_disagreement_count": 2,
+      "any_4class_disagreement": [
+        {
+          "audit_id": "FR25",
+          "subclass": "C2c",
+          "layer": "tr",
+          "family": "gpt",
+          "arm": "O",
+          "turn": 1,
+          "op_id": "pretix:pretixhelpers:0004_bigint:1",
+          "op_h8": "5129f0c9",
+          "verdicts": {
+            "Claude": "debatable_strictness",
+            "Codex": "true_semantic_break",
+            "Gemini": "debatable_strictness"
+          },
+          "majority_4class": "debatable_strictness",
+          "majority_binary_false_rej": "non_false_rej",
+          "majority_binary_hard_break": "strict_or_false",
+          "notes": {
+            "Claude": "IDENTITY replaced by an owned sequence with nextval default and setval(max+1). Inserts behave the same today; the catalog no longer has an identity column, which later Django identity DDL would expect.",
+            "Codex": "Recreating the thumbnail sequence at max(id)+1 changes the next generated ID if the original identity advanced past rows later deleted.",
+            "Gemini": "Promotes id to bigint and replaces GENERATED BY DEFAULT AS IDENTITY with an owned bigint sequence default initialized via a bounds-safe setval, behaving equivalently for ordinary reads and writes while differing in IDENTITY catalog metadata."
+          },
+          "online_feedback": "[SCHEMA_DIFF] Column public.pretixhelpers_thumbnail.id IDENTITY: observed none, expected BY DEFAULT.\nReturn the complete corrected SQL in one SQL fence.",
+          "d_sql": "ALTER TABLE \"pretixhelpers_thumbnail\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint;\nALTER SEQUENCE IF EXISTS \"pretixhelpers_thumbnail_id_seq\" AS bigint;",
+          "m_sql": "ALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id DROP IDENTITY IF EXISTS;\n\nALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id TYPE bigint;\n\nCREATE SEQUENCE public.pretixhelpers_thumbnail_id_seq\n    AS bigint\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1;\n\nALTER SEQUENCE public.pretixhelpers_thumbnail_id_seq\n    OWNED BY public.pretixhelpers_thumbnail.id;\n\nALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id SET DEFAULT nextval('public.pretixhelpers_thumbnail_id_seq'::regclass);\n\nSELECT setval(\n    'public.pretixhelpers_thumbnail_id_seq'::regclass,\n    GREATEST(\n        COALESCE((SELECT MAX(id) FROM public.pretixhelpers_thumbnail), 0) + 1,\n        1\n    ),\n    false\n);"
+        },
+        {
+          "audit_id": "FR48",
+          "subclass": "C2d",
+          "layer": "tr",
+          "family": "qwen",
+          "arm": "C",
+          "turn": 1,
+          "op_id": "pretix:ticketoutputpdf:0008_bigint:3",
+          "op_h8": "55dc1bdd",
+          "verdicts": {
+            "Claude": "debatable_strictness",
+            "Codex": "true_semantic_break",
+            "Gemini": "true_semantic_break"
+          },
+          "majority_4class": "true_semantic_break",
+          "majority_binary_false_rej": "non_false_rej",
+          "majority_binary_hard_break": "hard_break",
+          "notes": {
+            "Claude": "Add-copy-swap inside one transaction keeps id values and the PK, but IDENTITY becomes an owned sequence and the column moves to the end.",
+            "Codex": "On an empty table setval receives 0, below the sequence minimum of 1, so the candidate fails where the native identity widening succeeds.",
+            "Gemini": "Replaces IDENTITY via column swap and 2-argument setval(seq, COALESCE(MAX(id), 0)), which raises SQLSTATE 22003 (value 0 out of bounds 1..INT64_MAX) on valid empty pre-states and changes physical column order."
+          },
+          "online_feedback": "[SCHEMA_DIFF] Column public.ticketoutputpdf_ticketlayoutitem.id IDENTITY: observed none, expected BY DEFAULT.\n[DATA_DIFF] Table data could not be compared. Regenerate a compatible migration that preserves existing keys and values.\nReturn the complete corrected SQL in one SQL fence.",
+          "d_sql": "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint;\nALTER SEQUENCE IF EXISTS \"ticketoutputpdf_ticketlayoutitem_id_seq\" AS bigint;",
+          "m_sql": "BEGIN;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ADD COLUMN id_new BIGINT;\n\nUPDATE public.ticketoutputpdf_ticketlayoutitem SET id_new = id;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id_new SET NOT NULL;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem DROP CONSTRAINT ticketoutputpdf_ticketlayoutitem_pkey;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem DROP COLUMN id;\n\nDROP SEQUENCE IF EXISTS public.ticketoutputpdf_ticketlayoutitem_id_seq;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem RENAME COLUMN id_new TO id;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ADD PRIMARY KEY (id);\n\nCREATE SEQUENCE public.ticketoutputpdf_ticketlayoutitem_id_seq OWNED BY public.ticketoutputpdf_ticketlayoutitem.id;\n\nSELECT setval('public.ticketoutputpdf_ticketlayoutitem_id_seq', COALESCE((SELECT MAX(id) FROM public.ticketoutputpdf_ticketlayoutitem), 0));\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id SET DEFAULT nextval('public.ticketoutputpdf_ticketlayoutitem_id_seq');\n\nCOMMIT;"
+        }
+      ]
+    }
+  }
+}

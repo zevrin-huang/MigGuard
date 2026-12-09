@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09",
+  "scope": "First-author review of all 5 unanimous non-equivalent Forward items, all 4 Forward binary disagreements (FWD-045, FWD-053, FWD-060, FWD-092), and all 2 Reverse 4-class disagreements (FR25, FR48)",
+  "decision": "Ratified 3-family 2/3 majority verdicts on all 11 items",
+  "families": {
+    "Claude": "Claude Opus 5.5",
+    "Codex": "OpenAI Codex (gpt-6.2-astra)",
+    "Gemini": "Google Gemini 4 (gemini-4-carbon-high)"
+  },
+  "final_forward_counts": {
+    "equivalent_or_transient": 95,
+    "borderline_concurrency": 3,
+    "divergent_failure_domain": 2,
+    "ht_non_equiv_rate": 0.0231
+  },
+  "final_reverse_counts": {
+    "true_semantic_break": 40,
+    "true_catalog_divergence": 2,
+    "debatable_strictness": 8,
+    "false_rejection": 0,
+    "ht_true_semantic_break_rate": 0.8772,
+    "ht_false_rejection_rate": 0.0
+  },
+  "ratified_critical_items": {
+    "forward_unanimous_non_equiv": [
+      {"uid": "FWD-072", "key": "qwen/62af94ea", "layer": "tr", "ratified_verdict": "borderline_concurrency"},
+      {"uid": "FWD-075", "key": "qwen/4d3da208", "layer": "tr", "ratified_verdict": "borderline_concurrency"},
+      {"uid": "FWD-076", "key": "qwen/af71a999", "layer": "tr", "ratified_verdict": "borderline_concurrency"},
+      {"uid": "FWD-082", "key": "gpt/a4fd6959", "layer": "tr", "ratified_verdict": "divergent_failure_domain"},
+      {"uid": "FWD-083", "key": "gemini/54df26be", "layer": "tr", "ratified_verdict": "divergent_failure_domain"}
+    ],
+    "forward_binary_disagreements": [
+      {"uid": "FWD-045", "key": "qwen/d202f40f", "layer": "ci", "ratified_binary": "equiv", "ratified_4class": "equivalent_transient_note"},
+      {"uid": "FWD-053", "key": "gpt/da0958bd", "layer": "ci", "ratified_binary": "equiv", "ratified_4class": "equivalent"},
+      {"uid": "FWD-060", "key": "gpt/fa62c5c9", "layer": "tn", "ratified_binary": "equiv", "ratified_4class": "equivalent_transient_note"},
+      {"uid": "FWD-092", "key": "qwen/41df8b61", "layer": "cd", "ratified_binary": "equiv", "ratified_4class": "equivalent_transient_note"}
+    ],
+    "reverse_4class_disagreements": [
+      {"audit_id": "FR25", "subclass": "C2c", "layer": "tr", "ratified_verdict": "debatable_strictness"},
+      {"audit_id": "FR48", "subclass": "C2d", "layer": "tr", "ratified_verdict": "true_semantic_break"}
+    ]
+  },
+  "input_lf_sha256": "3f50d8115a073fa682316e393b15f9d642bcc8870d07224ebc959b1909846f94"
+}

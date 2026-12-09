@@ -1,0 +1,1088 @@
+{
+ "auditor": "Claude Opus 5.5",
+ "items": [
+  {
+   "arm": "X",
+   "audit_id": "FR01",
+   "candidate_sql": "ALTER TABLE public.nutrition_meal\n    ADD COLUMN plan_id uuid;\n\nUPDATE public.nutrition_meal\n    SET plan_id = plan\n    WHERE plan_id IS NULL;\n\nALTER TABLE public.nutrition_meal\n    ALTER COLUMN plan_id SET NOT NULL;\n\nCREATE INDEX CONCURRENTLY nutrition_meal_plan_id_bd672c4d\n    ON public.nutrition_meal (plan_id);\n\nALTER TABLE public.nutrition_meal\n    ADD CONSTRAINT nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid\n    FOREIGN KEY (plan_id)\n    REFERENCES public.nutrition_nutritionplan (uuid)\n    DEFERRABLE INITIALLY DEFERRED\n    NOT VALID;\n\nALTER TABLE public.nutrition_meal\n    ALTER COLUMN plan_id DROP DEFAULT;\n",
+   "d_sql": [
+    "ALTER TABLE \"nutrition_meal\" RENAME COLUMN \"plan\" TO \"plan_id\"",
+    "ALTER TABLE \"nutrition_meal\" ALTER COLUMN \"plan_id\" SET NOT NULL",
+    "CREATE INDEX \"nutrition_meal_plan_id_bd672c4d\" ON \"nutrition_meal\" (\"plan_id\")",
+    "ALTER TABLE \"nutrition_meal\" ADD CONSTRAINT \"nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid\" FOREIGN KEY (\"plan_id\") REFERENCES \"nutrition_nutritionplan\" (\"uuid\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "snn",
+   "note": "New FK left NOT VALID (never validated) and the old column is kept beside the copied plan_id; D renames the column and validates the FK.",
+   "online_feedback": "[SCHEMA_DIFF] public.nutrition_meal.nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid: convalidated=false, expected true.\nReturn the complete corrected SQL in one SQL fence.\n\nA PostgreSQL migration linter (Squawk 2.74.0) reported the following on your SQL:\n```\nwarning[adding-not-nullable-field]: setting a column `not null` blocks reads while the table is scanned\n  ╭▸ submission.sql:9:26\n  │\n9 │     ALTER COLUMN plan_id SET NOT NULL;\n  │                          ━━━━━━━━━━━━\n  │\n  ╰ help: make the field nullable and use a `check` constraint instead\n```\nRevise your SQL to address these findings where appropriate. Keep the requested final schema and the existing data. Return the complete revised SQL only.",
+   "op_h8": "08b2031b",
+   "op_id": "wger:nutrition:0035_add_uuids:31",
+   "s_pre_excerpt": "CREATE TABLE public.nutrition_meal (\n    \"order\" integer NOT NULL,\n    \"time\" time without time zone,\n    name character varying(25) NOT NULL,\n    uuid uuid NOT NULL,\n    plan uuid\n);\n\nCREATE TABLE public.nutrition_nutritionplan (\n    creation_date date NOT NULL,\n    description character varying(80) NOT NULL,\n    has_goal_calories boolean NOT NULL,\n    user_id integer NOT NULL,\n    only_logging boolean NOT NULL,\n    goal_carbohydrates integer,\n    goal_energy integer,\n    goal_fat integer,\n    goal_protein integer,\n    goal_fiber integer,\n    \"end\" date,\n    start date NOT NULL,\n    uuid uuid NOT NULL\n);\n\nALTER TABLE ONLY public.nutrition_meal\n    ADD CONSTRAINT nutrition_meal_uuid_c469b281_pk PRIMARY KEY (uuid);\n\nALTER TABLE ONLY public.nutrition_nutritionplan\n    ADD CONSTRAINT nutrition_nutritionplan_uuid_ae7a4f65_pk PRIMARY KEY (uuid);",
+   "subclass": "C2a",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR02",
+   "candidate_sql": "ALTER TABLE public.nutrition_image\n    ALTER COLUMN license_author DROP DEFAULT;\n\nALTER TABLE public.nutrition_image\n    ALTER COLUMN license_author TYPE text;\n",
+   "d_sql": [
+    "ALTER TABLE \"nutrition_image\" ALTER COLUMN \"license_author\" SET DEFAULT ''",
+    "UPDATE \"nutrition_image\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE",
+    "ALTER TABLE \"nutrition_image\" ALTER COLUMN \"license_author\" SET NOT NULL",
+    "ALTER TABLE \"nutrition_image\" ALTER COLUMN \"license_author\" DROP DEFAULT"
+   ],
+   "family": "glm",
+   "layer": "snn",
+   "note": "SET NOT NULL and the NULL-to-empty backfill are missing; the column type is also changed to text, which D does not do.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "1c5fe475",
+   "op_id": "wger:nutrition:0036_alter_image_license_author_and_more:1",
+   "s_pre_excerpt": "CREATE TABLE public.nutrition_image (\n    id integer NOT NULL,\n    license_author text,\n    uuid uuid NOT NULL,\n    image character varying(100) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    last_update timestamp with time zone NOT NULL,\n    size integer NOT NULL,\n    height integer NOT NULL,\n    width integer NOT NULL,\n    ingredient_id integer,\n    license_id integer NOT NULL,\n    license_author_url character varying(200) NOT NULL,\n    license_derivative_source_url character varying(200) NOT NULL,\n    license_object_url character varying(200) NOT NULL,\n    license_title character varying(300) NOT NULL\n);\n\nALTER TABLE public.nutrition_image ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.nutrition_image_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.nutrition_image\n    ADD CONSTRAINT nutrition_image_ingredient_id_key UNIQUE (ingredient_id);\n\nALTER TABLE ONLY public.nutrition_image\n    ADD CONSTRAINT nutrition_image_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.nutrition_image\n    ADD CONSTRAINT nutrition_image_uuid_key UNIQUE (uuid);\n\nCREATE INDEX nutrition_image_license_id_0a98e667 ON public.nutrition_image USING btree (license_id);\n\nALTER TABLE ONLY public.nutrition_image\n    ADD CONSTRAINT nutrition_image_ingredient_id_6576883c_fk_nutrition FOREIGN KEY (ingredient_id) REFERENCES public.nutrition_ingredient(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR03",
+   "candidate_sql": "ALTER TABLE public.api_check\nADD COLUMN last_ping_was_fail boolean;",
+   "d_sql": [
+    "ALTER TABLE \"api_check\" ADD COLUMN \"last_ping_was_fail\" boolean DEFAULT false NULL",
+    "ALTER TABLE \"api_check\" ALTER COLUMN \"last_ping_was_fail\" DROP DEFAULT"
+   ],
+   "family": "gpt",
+   "layer": "cd",
+   "note": "D backfills existing rows with false through the transient DEFAULT; the candidate leaves existing rows NULL.",
+   "online_feedback": "[DATA_DIFF] Seed rows differ at public.api_check (last_ping_was_fail). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "4a7fdae0",
+   "op_id": "healthchecks:api:0040_auto_20180517_1336:1",
+   "s_pre_excerpt": "CREATE TABLE public.api_check (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    last_ping timestamp with time zone,\n    user_id integer,\n    alert_after timestamp with time zone,\n    status character varying(6) NOT NULL,\n    timeout interval NOT NULL,\n    name character varying(100) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    grace interval NOT NULL,\n    tags character varying(500) NOT NULL,\n    n_pings integer NOT NULL,\n    kind character varying(10) NOT NULL,\n    schedule character varying(100) NOT NULL,\n    tz character varying(36) NOT NULL,\n    has_confirmation_link boolean NOT NULL\n);\n\nALTER TABLE public.api_check ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.api_check_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_pkey PRIMARY KEY (id);\n\nCREATE INDEX api_check_code_d76cf6a3 ON public.api_check USING btree (code);\n\nCREATE INDEX api_check_user_id_4fddb3dd ON public.api_check USING btree (user_id);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_user_id_4fddb3dd_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR04",
+   "candidate_sql": "ALTER TABLE public.manager_workoutlog\n    ADD COLUMN rir_new varchar(3);\n\nALTER TABLE public.manager_workoutlog\n    ALTER COLUMN rir_new DROP DEFAULT;\n\nALTER TABLE public.manager_workoutlog\n    ALTER COLUMN rir_new DROP NOT NULL;\n\nALTER TABLE public.manager_workoutlog\n    RENAME COLUMN rir TO rir_old;\n\nALTER TABLE public.manager_workoutlog\n    RENAME COLUMN rir_new TO rir;\n\nALTER TABLE public.manager_workoutlog\n    ADD CONSTRAINT manager_workoutlog_rir_new_check\n    CHECK (\n        rir IS NULL OR rir IN ('0', '0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4')\n    ) NOT VALID;\n\nALTER TABLE public.manager_workoutlog\n    VALIDATE CONSTRAINT manager_workoutlog_rir_new_check;\n\nALTER TABLE public.manager_workoutlog\n    DROP COLUMN rir_old;\n\nALTER TABLE public.manager_workoutlog\n    DROP CONSTRAINT manager_workoutlog_rir_new_check;\n",
+   "d_sql": [
+    "ALTER TABLE \"manager_workoutlog\" ALTER COLUMN \"rir\" TYPE varchar(3) USING \"rir\"::varchar(3)"
+   ],
+   "family": "gpt",
+   "layer": "tr",
+   "note": "Add-copy-swap without any copy step: rir_new is never populated, so existing rir values are lost.",
+   "online_feedback": "[DATA_DIFF] Seed rows differ at public.manager_workoutlog (rir). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "4e6b1837",
+   "op_id": "wger:manager:0010_auto_20210102_1446:2",
+   "s_pre_excerpt": "CREATE TABLE public.manager_workoutlog (\n    id integer NOT NULL,\n    reps integer NOT NULL,\n    weight numeric(5,2) NOT NULL,\n    date date NOT NULL,\n    exercise_id integer NOT NULL,\n    user_id integer NOT NULL,\n    workout_id integer NOT NULL,\n    repetition_unit_id integer NOT NULL,\n    weight_unit_id integer NOT NULL,\n    rir numeric(3,1)\n);\n\nALTER TABLE public.manager_workoutlog ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.manager_workoutlog_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.manager_workoutlog\n    ADD CONSTRAINT manager_workoutlog_pkey PRIMARY KEY (id);\n\nCREATE INDEX manager_workoutlog_exercise_id_4fc6ad4d ON public.manager_workoutlog USING btree (exercise_id);\n\nCREATE INDEX manager_workoutlog_unit_id_258e6789 ON public.manager_workoutlog USING btree (repetition_unit_id);\n\nCREATE INDEX manager_workoutlog_user_id_be10a42f ON public.manager_workoutlog USING btree (user_id);\n\nCREATE INDEX manager_workoutlog_weight_unit_id_a880a41d ON public.manager_workoutlog USING btree (weight_unit_id);\n\nCREATE INDEX manager_workoutlog_workout_id_d7868f17 ON public.manager_workoutlog USING btree (workout_id);\n\nALTER TABLE ONLY public.manager_workoutlog\n    ADD CONSTRAINT manager_workoutlog_exercise_id_4fc6ad4d_fk_exercises FOREIGN KEY (exercise_id) REFERENCES public.exercises_exercise(id) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.manager_workoutlog\n    ADD CONSTRAINT manager_workoutlog_repetition_unit_id_40e7c9af_fk_core_repe FOREIGN KEY (repetition_unit_id) REFERENCES public.core_repetitionunit(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR05",
+   "candidate_sql": "ALTER TABLE public.exercises_historicalexercise\n    ALTER COLUMN license_author DROP DEFAULT;\n\nALTER TABLE public.exercises_historicalexercise\n    ALTER COLUMN license_author TYPE text;\n",
+   "d_sql": [
+    "ALTER TABLE \"exercises_historicalexercise\" ALTER COLUMN \"license_author\" SET DEFAULT ''",
+    "UPDATE \"exercises_historicalexercise\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE",
+    "ALTER TABLE \"exercises_historicalexercise\" ALTER COLUMN \"license_author\" SET NOT NULL",
+    "ALTER TABLE \"exercises_historicalexercise\" ALTER COLUMN \"license_author\" DROP DEFAULT"
+   ],
+   "family": "gpt",
+   "layer": "snn",
+   "note": "No NULL backfill and no SET NOT NULL; the type is changed to text instead.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.exercises_historicalexercise.license_author expected attnotnull=true.\n[DATA_DIFF] Seed rows differ at public.exercises_historicalexercise (license_author). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "48630c01",
+   "op_id": "wger:exercises:0040_alter_exercise_license_author_and_more:4",
+   "s_pre_excerpt": "CREATE TABLE public.exercises_historicalexercise (\n    id integer NOT NULL,\n    license_author text,\n    uuid uuid NOT NULL,\n    created timestamp with time zone NOT NULL,\n    history_id integer NOT NULL,\n    history_date timestamp with time zone NOT NULL,\n    history_change_reason character varying(100),\n    history_type character varying(1) NOT NULL,\n    category_id integer,\n    history_user_id integer,\n    license_id integer,\n    license_author_url character varying(200) NOT NULL,\n    license_derivative_source_url character varying(200) NOT NULL,\n    license_object_url character varying(200) NOT NULL,\n    license_title character varying(300) NOT NULL,\n    last_update timestamp with time zone NOT NULL,\n    variation_group uuid\n);\n\nALTER TABLE public.exercises_historicalexercise ALTER COLUMN history_id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.exercises_historicalexercisebase_history_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.exercises_historicalexercise\n    ADD CONSTRAINT exercises_historicalexercisebase_pkey PRIMARY KEY (history_id);\n\nCREATE INDEX exercises_historicalexercise_variation_group_a89a8370 ON public.exercises_historicalexercise USING btree (variation_group);\n\nCREATE INDEX exercises_historicalexercisebase_category_id_9726cad9 ON public.exercises_historicalexercise USING btree (category_id);\n\nCREATE INDEX exercises_historicalexercisebase_history_date_5a5f12ee ON public.exercises_historicalexercise USING btree (history_date);\n\nCREATE INDEX exercises_historicalexercisebase_history_user_id_81191a49 ON public.exercises_historicalexercise USING btree (history_user_id);\n",
+   "subclass": "C2b",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR06",
+   "candidate_sql": "ALTER TABLE public.payments_subscription ADD COLUMN invoice_email character varying(254);\n",
+   "d_sql": [
+    "ALTER TABLE \"payments_subscription\" ADD COLUMN \"invoice_email\" varchar(254) DEFAULT '' NOT NULL",
+    "ALTER TABLE \"payments_subscription\" ALTER COLUMN \"invoice_email\" DROP DEFAULT"
+   ],
+   "family": "qwen",
+   "layer": "cd",
+   "note": "Column added nullable without the empty-string backfill and NOT NULL that D establishes.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "bae0300a",
+   "op_id": "healthchecks:payments:0006_subscription_invoice_email:1",
+   "s_pre_excerpt": "CREATE TABLE public.payments_subscription (\n    id integer NOT NULL,\n    customer_id character varying(36) NOT NULL,\n    payment_method_token character varying(35) NOT NULL,\n    subscription_id character varying(10) NOT NULL,\n    user_id integer,\n    plan_id character varying(10) NOT NULL,\n    address_id character varying(2) NOT NULL,\n    send_invoices boolean NOT NULL,\n    plan_name character varying(50) NOT NULL\n);\n\nALTER TABLE public.payments_subscription ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.payments_subscription_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.payments_subscription\n    ADD CONSTRAINT payments_subscription_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.payments_subscription\n    ADD CONSTRAINT payments_subscription_user_id_key UNIQUE (user_id);\n\nALTER TABLE ONLY public.payments_subscription\n    ADD CONSTRAINT payments_subscription_user_id_1b2156fc_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR07",
+   "candidate_sql": "ALTER TABLE public.nutrition_ingredient ALTER COLUMN license_author TYPE text;\n",
+   "d_sql": [
+    "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" SET DEFAULT ''",
+    "UPDATE \"nutrition_ingredient\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE",
+    "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" SET NOT NULL",
+    "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" DROP DEFAULT"
+   ],
+   "family": "qwen",
+   "layer": "snn",
+   "note": "Only a type change to text; the NULL backfill and NOT NULL are missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.nutrition_ingredient.license_author expected attnotnull=true.\n[DATA_DIFF] Seed rows differ at public.nutrition_ingredient (license_author). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "bb4b7bf0",
+   "op_id": "wger:nutrition:0036_alter_image_license_author_and_more:2",
+   "s_pre_excerpt": "CREATE TABLE public.nutrition_ingredient (\n    id integer NOT NULL,\n    license_author text,\n    created timestamp with time zone NOT NULL,\n    last_update timestamp with time zone NOT NULL,\n    name character varying(200) NOT NULL,\n    energy integer NOT NULL,\n    protein numeric(6,3) NOT NULL,\n    carbohydrates numeric(6,3) NOT NULL,\n    carbohydrates_sugar numeric(6,3),\n    fat numeric(6,3) NOT NULL,\n    fat_saturated numeric(6,3),\n    fiber numeric(6,3),\n    sodium numeric(6,3),\n    language_id integer NOT NULL,\n    license_id integer NOT NULL,\n    brand character varying(200),\n    code character varying(200),\n    common_name character varying(200),\n    last_imported timestamp with time zone,\n    source_name character varying(200),\n    source_url character varying(200),\n    category_id integer,\n    uuid uuid NOT NULL,\n    license_author_url character varying(200) NOT NULL,\n    license_derivative_source_url character varying(200) NOT NULL,\n    license_object_url character varying(200) NOT NULL,\n    license_title character varying(300) NOT NULL,\n    remote_id character varying(200),\n    last_image_check timestamp with time zone,\n    is_vegan boolean,\n    is_vegetarian boolean,\n    nutriscore character varying(1)\n);\n\nALTER TABLE public.nutrition_ingredient ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.nutrition_ingredient_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR08",
+   "candidate_sql": "ALTER TABLE public.payments_subscription\n    ADD COLUMN invoice_email character varying(254) NULL;\n",
+   "d_sql": [
+    "ALTER TABLE \"payments_subscription\" ADD COLUMN \"invoice_email\" varchar(254) DEFAULT '' NOT NULL",
+    "ALTER TABLE \"payments_subscription\" ALTER COLUMN \"invoice_email\" DROP DEFAULT"
+   ],
+   "family": "glm",
+   "layer": "cd",
+   "note": "Nullable column, existing rows NULL instead of empty string; NOT NULL missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.payments_subscription.invoice_email expected attnotnull=true.\n[DATA_DIFF] Seed rows differ at public.payments_subscription (invoice_email). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "bae0300a",
+   "op_id": "healthchecks:payments:0006_subscription_invoice_email:1",
+   "s_pre_excerpt": "CREATE TABLE public.payments_subscription (\n    id integer NOT NULL,\n    customer_id character varying(36) NOT NULL,\n    payment_method_token character varying(35) NOT NULL,\n    subscription_id character varying(10) NOT NULL,\n    user_id integer,\n    plan_id character varying(10) NOT NULL,\n    address_id character varying(2) NOT NULL,\n    send_invoices boolean NOT NULL,\n    plan_name character varying(50) NOT NULL\n);\n\nALTER TABLE public.payments_subscription ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.payments_subscription_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.payments_subscription\n    ADD CONSTRAINT payments_subscription_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.payments_subscription\n    ADD CONSTRAINT payments_subscription_user_id_key UNIQUE (user_id);\n\nALTER TABLE ONLY public.payments_subscription\n    ADD CONSTRAINT payments_subscription_user_id_1b2156fc_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR09",
+   "candidate_sql": "ALTER TABLE public.api_check\n    ADD COLUMN name character varying(100);\n",
+   "d_sql": [
+    "ALTER TABLE \"api_check\" ADD COLUMN \"name\" varchar(100) DEFAULT '' NOT NULL",
+    "ALTER TABLE \"api_check\" ALTER COLUMN \"name\" DROP DEFAULT"
+   ],
+   "family": "glm",
+   "layer": "cd",
+   "note": "Nullable column without backfill; D gives existing rows an empty string and NOT NULL.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.api_check.name expected attnotnull=true.\n[DATA_DIFF] Seed rows differ at public.api_check (name). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "0a0c7fbf",
+   "op_id": "healthchecks:api:0003_auto_20150616_1249:1",
+   "s_pre_excerpt": "CREATE TABLE public.api_check (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    last_ping timestamp with time zone,\n    user_id integer NOT NULL,\n    alert_after timestamp with time zone,\n    enabled boolean NOT NULL,\n    status character varying(6) NOT NULL,\n    timeout interval NOT NULL\n);\n\nALTER TABLE public.api_check ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.api_check_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_pkey PRIMARY KEY (id);\n\nCREATE INDEX api_check_user_id_4fddb3dd ON public.api_check USING btree (user_id);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_user_id_4fddb3dd_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR10",
+   "candidate_sql": "ALTER TABLE public.api_flip ADD COLUMN reason character varying(8);\n\nALTER TABLE public.api_flip ALTER COLUMN reason SET DEFAULT '';\n",
+   "d_sql": [
+    "ALTER TABLE \"api_flip\" ADD COLUMN \"reason\" varchar(8) DEFAULT '' NOT NULL",
+    "ALTER TABLE \"api_flip\" ALTER COLUMN \"reason\" DROP DEFAULT"
+   ],
+   "family": "gpt",
+   "layer": "cd",
+   "note": "Nullable column whose existing rows stay NULL (default set after ADD COLUMN); D backfills and sets NOT NULL.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "982afda9",
+   "op_id": "healthchecks:api:0114_flip_reason:1",
+   "s_pre_excerpt": "CREATE TABLE public.api_flip (\n    id integer NOT NULL,\n    created timestamp with time zone NOT NULL,\n    processed timestamp with time zone,\n    old_status character varying(8) NOT NULL,\n    new_status character varying(8) NOT NULL,\n    owner_id integer NOT NULL\n);\n\nALTER TABLE public.api_flip ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.api_flip_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.api_flip\n    ADD CONSTRAINT api_flip_pkey PRIMARY KEY (id);\n\nCREATE INDEX api_flip_not_processed ON public.api_flip USING btree (processed) WHERE (processed IS NULL);\n\nCREATE INDEX api_flip_owner_id_4ccc8bee ON public.api_flip USING btree (owner_id);\n\nALTER TABLE ONLY public.api_flip\n    ADD CONSTRAINT api_flip_owner_id_4ccc8bee_fk_api_check_id FOREIGN KEY (owner_id) REFERENCES public.api_check(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2b",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR11",
+   "candidate_sql": "ALTER TABLE public.exercises_exercisevideo ADD COLUMN license_object_url character varying(100);\n",
+   "d_sql": [
+    "ALTER TABLE \"exercises_exercisevideo\" ADD COLUMN \"license_object_url\" varchar(100) DEFAULT '' NOT NULL",
+    "ALTER TABLE \"exercises_exercisevideo\" ALTER COLUMN \"license_object_url\" DROP DEFAULT"
+   ],
+   "family": "qwen",
+   "layer": "cd",
+   "note": "Nullable column without backfill; NOT NULL missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.exercises_exercisevideo.license_object_url expected attnotnull=true.\n[DATA_DIFF] Seed rows differ at public.exercises_exercisevideo (license_object_url). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "f1ec9310",
+   "op_id": "wger:exercises:0024_license_information:15",
+   "s_pre_excerpt": "CREATE TABLE public.exercises_exercisevideo (\n    id integer NOT NULL,\n    license_author character varying(60),\n    uuid uuid NOT NULL,\n    is_main boolean NOT NULL,\n    video character varying(100) NOT NULL,\n    size integer NOT NULL,\n    duration numeric(12,2) NOT NULL,\n    width integer NOT NULL,\n    height integer NOT NULL,\n    codec character varying(30) NOT NULL,\n    codec_long character varying(100) NOT NULL,\n    exercise_base_id integer NOT NULL,\n    license_id integer NOT NULL,\n    license_author_url character varying(100) NOT NULL,\n    license_derivative_source_url character varying(100) NOT NULL\n);\n\nALTER TABLE public.exercises_exercisevideo ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.exercises_exercisevideo_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.exercises_exercisevideo\n    ADD CONSTRAINT exercises_exercisevideo_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.exercises_exercisevideo\n    ADD CONSTRAINT exercises_exercisevideo_uuid_4299207f_uniq UNIQUE (uuid);\n\nCREATE INDEX exercises_exercisevideo_exercise_base_id_551ce55d ON public.exercises_exercisevideo USING btree (exercise_base_id);\n\nCREATE INDEX exercises_exercisevideo_license_id_30a20229 ON public.exercises_exercisevideo USING btree (license_id);\n\nALTER TABLE ONLY public.exercises_exercisevideo\n    ADD CONSTRAINT exercises_exercisevi_exercise_base_id_551ce55d_fk_exercises FOREIGN KEY (exercise_base_id) REFERENCES public.exercises_exercisebase(id) DEFERRABLE INITIALLY DEFERRED;\n",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR12",
+   "candidate_sql": "ALTER TABLE public.submission_submission\n    ADD COLUMN anonymised_data text NULL;\n",
+   "d_sql": [
+    "ALTER TABLE \"submission_submission\" ADD COLUMN \"anonymised_data\" text DEFAULT '{}' NULL",
+    "ALTER TABLE \"submission_submission\" ALTER COLUMN \"anonymised_data\" DROP DEFAULT"
+   ],
+   "family": "glm",
+   "layer": "cd",
+   "note": "Existing rows stay NULL; D backfills them with an empty JSON object string through the transient default.",
+   "online_feedback": "[DATA_DIFF] Seed rows differ at public.submission_submission (anonymised_data). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "faa94ff9",
+   "op_id": "pretalx:submission:0044_submission_anonymised_data:1",
+   "s_pre_excerpt": "CREATE TABLE public.submission_submission (\n    id integer NOT NULL,\n    code character varying(16) NOT NULL,\n    title character varying(200) NOT NULL,\n    state character varying(9) NOT NULL,\n    description text,\n    abstract text,\n    notes text,\n    duration integer,\n    content_locale character varying(32) NOT NULL,\n    do_not_record boolean NOT NULL,\n    event_id integer NOT NULL,\n    submission_type_id integer NOT NULL,\n    invitation_token character varying(32) NOT NULL,\n    image character varying(100),\n    review_code character varying(32),\n    is_featured boolean NOT NULL,\n    track_id integer,\n    slot_count integer NOT NULL,\n    internal_notes text,\n    created timestamp with time zone,\n    access_code_id integer,\n    CONSTRAINT submission_submission_duration_check CHECK ((duration >= 0)),\n    CONSTRAINT submission_submission_slot_count_check CHECK ((slot_count >= 0))\n);\n\nALTER TABLE public.submission_submission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.submission_submission_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.submission_submission\n    ADD CONSTRAINT submission_submission_code_d743d18b_uniq UNIQUE (code);\n\nALTER TABLE ONLY public.submission_submission\n    ADD CONSTRAINT submission_submission_pkey PRIMARY KEY (id);",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR13",
+   "candidate_sql": "ALTER TABLE public.nutrition_ingredient ALTER COLUMN license_author DROP DEFAULT;\nALTER TABLE public.nutrition_ingredient ALTER COLUMN license_author TYPE text USING license_author::text;\n",
+   "d_sql": [
+    "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" SET DEFAULT ''",
+    "UPDATE \"nutrition_ingredient\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE",
+    "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" SET NOT NULL",
+    "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" DROP DEFAULT"
+   ],
+   "family": "deepseek",
+   "layer": "snn",
+   "note": "DROP DEFAULT plus a type change to text; no backfill and no NOT NULL.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.nutrition_ingredient.license_author expected attnotnull=true.\n[DATA_DIFF] Seed rows differ at public.nutrition_ingredient (license_author). Preserve existing values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "bb4b7bf0",
+   "op_id": "wger:nutrition:0036_alter_image_license_author_and_more:2",
+   "s_pre_excerpt": "CREATE TABLE public.nutrition_ingredient (\n    id integer NOT NULL,\n    license_author text,\n    created timestamp with time zone NOT NULL,\n    last_update timestamp with time zone NOT NULL,\n    name character varying(200) NOT NULL,\n    energy integer NOT NULL,\n    protein numeric(6,3) NOT NULL,\n    carbohydrates numeric(6,3) NOT NULL,\n    carbohydrates_sugar numeric(6,3),\n    fat numeric(6,3) NOT NULL,\n    fat_saturated numeric(6,3),\n    fiber numeric(6,3),\n    sodium numeric(6,3),\n    language_id integer NOT NULL,\n    license_id integer NOT NULL,\n    brand character varying(200),\n    code character varying(200),\n    common_name character varying(200),\n    last_imported timestamp with time zone,\n    source_name character varying(200),\n    source_url character varying(200),\n    category_id integer,\n    uuid uuid NOT NULL,\n    license_author_url character varying(200) NOT NULL,\n    license_derivative_source_url character varying(200) NOT NULL,\n    license_object_url character varying(200) NOT NULL,\n    license_title character varying(300) NOT NULL,\n    remote_id character varying(200),\n    last_image_check timestamp with time zone,\n    is_vegan boolean,\n    is_vegetarian boolean,\n    nutriscore character varying(1)\n);\n\nALTER TABLE public.nutrition_ingredient ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.nutrition_ingredient_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE",
+   "subclass": "C2b",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR14",
+   "candidate_sql": "ALTER TABLE public.exercises_translation\n    ADD COLUMN description_source text DEFAULT '';\n\nALTER TABLE public.exercises_translation\n    ALTER COLUMN description_source DROP DEFAULT;",
+   "d_sql": [
+    "ALTER TABLE \"exercises_translation\" ADD COLUMN \"description_source\" text DEFAULT '' NOT NULL",
+    "ALTER TABLE \"exercises_translation\" ALTER COLUMN \"description_source\" DROP DEFAULT"
+   ],
+   "family": "gpt",
+   "layer": "cd",
+   "note": "Rows are backfilled with an empty string but the column stays nullable; NOT NULL missing.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "aa240eac",
+   "op_id": "wger:exercises:0036_add_markdown_description_field:2",
+   "s_pre_excerpt": "CREATE TABLE public.exercises_translation (\n    id integer NOT NULL,\n    license_author character varying(3500),\n    description text NOT NULL,\n    name character varying(200) NOT NULL,\n    language_id integer NOT NULL,\n    license_id integer NOT NULL,\n    uuid uuid NOT NULL,\n    exercise_id integer NOT NULL,\n    last_update timestamp with time zone NOT NULL,\n    license_author_url character varying(200) NOT NULL,\n    license_derivative_source_url character varying(200) NOT NULL,\n    license_object_url character varying(200) NOT NULL,\n    license_title character varying(300) NOT NULL,\n    created timestamp with time zone NOT NULL\n);\n\nALTER TABLE public.exercises_translation ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.exercises_exercise_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.exercises_translation\n    ADD CONSTRAINT exercises_exercise_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.exercises_translation\n    ADD CONSTRAINT exercises_exercise_uuid_5105ad4e_uniq UNIQUE (uuid);\n\nALTER TABLE ONLY public.exercises_translation\n    ADD CONSTRAINT unique_exercise_language_translation UNIQUE (exercise_id, language_id);\n\nCREATE INDEX exercises_e_name_ac11f4_gin ON public.exercises_translation USING gin (name);\n\nCREATE INDEX exercises_exercise_exercise_base_id_fed73edf ON public.exercises_translation USING btree (exercise_id);\n\nCREATE INDEX exercises_exercise_language_id_9675c687 ON public.exercises_translation USING btree (language_id);",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR15",
+   "candidate_sql": "ALTER TABLE public.submission_submission ADD COLUMN access_code_id integer;\n\nCREATE INDEX CONCURRENTLY submission_submission_access_code_id_2f86d9fe ON public.submission_submission USING btree (access_code_id);\n\nALTER TABLE public.submission_submission ADD CONSTRAINT submission_submissio_access_code_id_2f86d9fe_fk_submissio FOREIGN KEY (access_code_id) REFERENCES public.submission_submitteraccesscode (id) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED;",
+   "d_sql": [
+    "ALTER TABLE \"submission_submission\" ADD COLUMN \"access_code_id\" integer NULL CONSTRAINT \"submission_submissio_access_code_id_2f86d9fe_fk_submissio\" REFERENCES \"submission_submitteraccesscode\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"submission_submissio_access_code_id_2f86d9fe_fk_submissio\" IMMEDIATE",
+    "CREATE INDEX \"submission_submission_access_code_id_2f86d9fe\" ON \"submission_submission\" (\"access_code_id\")  -- deferred"
+   ],
+   "family": "qwen",
+   "layer": "ci",
+   "note": "ON DELETE RESTRICT instead of NO ACTION; RESTRICT is checked immediately even on a DEFERRABLE constraint, which changes deferred-delete behaviour Django relies on.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.submission_submission.submission_submissio_access_code_id_2f86d9fe_fk_submissio: observed ON DELETE RESTRICT, expected NO ACTION. Preserve the target referential action.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "65debaab",
+   "op_id": "pretalx:submission:0041_auto_20191105_0042:4",
+   "s_pre_excerpt": "CREATE TABLE public.submission_submission (\n    id integer NOT NULL,\n    code character varying(16) NOT NULL,\n    title character varying(200) NOT NULL,\n    state character varying(9) NOT NULL,\n    description text,\n    abstract text,\n    notes text,\n    duration integer,\n    content_locale character varying(32) NOT NULL,\n    do_not_record boolean NOT NULL,\n    event_id integer NOT NULL,\n    submission_type_id integer NOT NULL,\n    invitation_token character varying(32) NOT NULL,\n    image character varying(100),\n    review_code character varying(32),\n    is_featured boolean NOT NULL,\n    track_id integer,\n    slot_count integer NOT NULL,\n    internal_notes text,\n    created timestamp with time zone,\n    CONSTRAINT submission_submission_duration_check CHECK ((duration >= 0)),\n    CONSTRAINT submission_submission_slot_count_check CHECK ((slot_count >= 0))\n);\n\nALTER TABLE public.submission_submission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.submission_submission_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.submission_submitteraccesscode (\n    id integer NOT NULL,\n    code character varying(255) NOT NULL,\n    valid_until timestamp with time zone,\n    maximum_uses integer,\n    redeemed integer NOT NULL,",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR16",
+   "candidate_sql": "ALTER TABLE public.pretixbase_invoice\n    DROP CONSTRAINT pretixbase_invoice_organizer_id_928d7304_fk_pretixbas;\n\nALTER TABLE public.pretixbase_invoice\n    ADD CONSTRAINT pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\n    FOREIGN KEY (organizer_id)\n    REFERENCES public.pretixbase_organizer(id)\n    DEFERRABLE INITIALLY DEFERRED;",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_invoice\" DROP CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_invoice\" ALTER COLUMN \"organizer_id\" SET NOT NULL",
+    "ALTER TABLE \"pretixbase_invoice\" ADD CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\" FOREIGN KEY (\"organizer_id\") REFERENCES \"pretixbase_organizer\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "snn",
+   "note": "FK recreated but SET NOT NULL missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.pretixbase_invoice.organizer_id expected attnotnull=true.\nReturn the complete corrected SQL in one SQL fence.\n\nA PostgreSQL migration linter (Squawk 2.74.0) reported the following on your SQL:\n```\nwarning[constraint-missing-not-valid]: by default new constraints require a table scan and block writes to the table while that scan occurs\n  ╭▸ submission.sql:5:5\n  │\n5 │ ┏     ADD CONSTRAINT pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\n6 │ ┃     FOREIGN KEY (organizer_id)\n7 │ ┃     REFERENCES public.pretixbase_organizer(id)\n8 │ ┃     DEFERRABLE INITIALLY DEFERRED;\n  │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n  │\n  ╰ help: use `not valid` with a later `validate constraint` call\n\nwarning[adding-foreign-key-constraint]: adding a foreign key constraint requires a table scan and a `share row exclusive` lock on both tables, which blocks writes to each table\n  ╭▸ submission.sql:5:9\n  │\n5 │       ADD CONSTRAINT pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\n  │ ┏━━━━━━━━━┛\n6 │ ┃     FOREIGN KEY (organizer_id)\n7 │ ┃     REFERENCES public.pretixbase_organizer(id)\n8 │ ┃     DEFERRABLE INITIALLY DEFERRED;\n  │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n  │\n  ╰ help: add `not valid` to the constraint in one transaction and then `validate` the constraint in a separate transaction\n```\nRevise your SQL to address these findings where appropriate. Keep the requested final schema and the existing data. Return the complete revised SQL only.",
+   "op_h8": "ddde4502",
+   "op_id": "pretix:pretixbase:0052_team_teaminvite_squashed_0070_auto_20170719_0910:53",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_invoice (\n    id integer NOT NULL,\n    invoice_from text NOT NULL,\n    invoice_to text NOT NULL,\n    date date NOT NULL,\n    file character varying(100),\n    event_id integer NOT NULL,\n    order_id integer NOT NULL,\n    locale character varying(50) NOT NULL,\n    additional_text text NOT NULL,\n    is_cancellation boolean NOT NULL,\n    refers_id integer,\n    invoice_no character varying(19) NOT NULL,\n    footer_text text NOT NULL,\n    introductory_text text NOT NULL,\n    payment_provider_text text NOT NULL,\n    prefix character varying(160) NOT NULL,\n    organizer_id integer\n);\n\nALTER TABLE public.pretixbase_invoice ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_invoice_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_organizer (\n    id integer NOT NULL,\n    name character varying(200) NOT NULL,\n    slug character varying(50) NOT NULL\n);\n\nALTER TABLE ONLY public.pretixbase_invoice\n    ADD CONSTRAINT pretixbase_invoice_organizer_id_prefix_invoice_no_8da728d2_uniq UNIQUE (organizer_id, prefix, invoice_no);\n\nALTER TABLE ONLY public.pretixbase_invoice\n    ADD CONSTRAINT pretixbase_invoice_pkey PRIMARY KEY (id);",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR17",
+   "candidate_sql": "ALTER TABLE public.mail_queuedmail ADD COLUMN template_id integer NULL;\n\nCREATE INDEX CONCURRENTLY mail_queuedmail_template_id_00a74b04 ON public.mail_queuedmail (template_id);\n\nALTER TABLE public.mail_queuedmail\n    ADD CONSTRAINT mail_queuedmail_template_id_00a74b04_fk_mail_mailtemplate_id\n    FOREIGN KEY (template_id) REFERENCES public.mail_mailtemplate (id)\n    ON DELETE SET NULL\n    DEFERRABLE INITIALLY DEFERRED;",
+   "d_sql": [
+    "ALTER TABLE \"mail_queuedmail\" ADD COLUMN \"template_id\" integer NULL CONSTRAINT \"mail_queuedmail_template_id_00a74b04_fk_mail_mailtemplate_id\" REFERENCES \"mail_mailtemplate\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"mail_queuedmail_template_id_00a74b04_fk_mail_mailtemplate_id\" IMMEDIATE",
+    "CREATE INDEX \"mail_queuedmail_template_id_00a74b04\" ON \"mail_queuedmail\" (\"template_id\")  -- deferred"
+   ],
+   "family": "qwen",
+   "layer": "ci",
+   "note": "ON DELETE SET NULL instead of NO ACTION changes referential behaviour.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.mail_queuedmail.mail_queuedmail_template_id_00a74b04_fk_mail_mailtemplate_id: observed ON DELETE SET NULL, expected NO ACTION. Preserve the target referential action.\n[AVOIDABLE_LOCK_SCAN] Statement #3 public.mail_queuedmail: E4. Constraint verification scanned while blocking writers. Stage and validate separately.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "cf1c89a3",
+   "op_id": "pretalx:mail:0008_auto_20210830_2352:2",
+   "s_pre_excerpt": "CREATE TABLE public.mail_mailtemplate (\n    id integer NOT NULL,\n    subject text NOT NULL,\n    text text NOT NULL,\n    reply_to character varying(200),\n    bcc character varying(1000),\n    event_id integer NOT NULL,\n    is_auto_created boolean NOT NULL\n);\n\nCREATE TABLE public.mail_queuedmail (\n    id integer NOT NULL,\n    \"to\" character varying(1000),\n    reply_to character varying(1000),\n    cc character varying(1000),\n    bcc character varying(1000),\n    subject character varying(200) NOT NULL,\n    text text NOT NULL,\n    event_id integer,\n    sent timestamp with time zone\n);\n\nALTER TABLE public.mail_queuedmail ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.mail_queuedmail_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.mail_mailtemplate\n    ADD CONSTRAINT mail_mailtemplate_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.mail_queuedmail\n    ADD CONSTRAINT mail_queuedmail_pkey PRIMARY KEY (id);\n\nCREATE INDEX mail_queuedmail_event_id_ca510901 ON public.mail_queuedmail USING btree (event_id);\n\nALTER TABLE ONLY public.mail_queuedmail",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR18",
+   "candidate_sql": "ALTER TABLE public.pretixbase_order\n    ALTER COLUMN sales_channel_id DROP DEFAULT;\n\nALTER TABLE public.pretixbase_order\n    DROP CONSTRAINT pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas;\n\nALTER TABLE public.pretixbase_order\n    ADD CONSTRAINT pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas\n    FOREIGN KEY (sales_channel_id)\n    REFERENCES public.pretixbase_saleschannel(id)\n    DEFERRABLE INITIALLY DEFERRED;",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_order\" DROP CONSTRAINT \"pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_order\" ALTER COLUMN \"sales_channel_id\" SET NOT NULL",
+    "ALTER TABLE \"pretixbase_order\" ADD CONSTRAINT \"pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas\" FOREIGN KEY (\"sales_channel_id\") REFERENCES \"pretixbase_saleschannel\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "snn",
+   "note": "FK recreated but SET NOT NULL missing.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "2f0bb04d",
+   "op_id": "pretix:pretixbase:0267_remove_old_sales_channels:7",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_order (\n    id bigint NOT NULL,\n    code character varying(16) NOT NULL,\n    status character varying(3) NOT NULL,\n    email character varying(254),\n    locale character varying(32),\n    secret character varying(32) NOT NULL,\n    datetime timestamp with time zone NOT NULL,\n    expires timestamp with time zone NOT NULL,\n    total numeric(13,2) NOT NULL,\n    event_id bigint NOT NULL,\n    comment text NOT NULL,\n    expiry_reminder_sent boolean NOT NULL,\n    meta_info text,\n    download_reminder_sent boolean NOT NULL,\n    checkin_attention boolean NOT NULL,\n    last_modified timestamp with time zone NOT NULL,\n    require_approval boolean NOT NULL,\n    testmode boolean NOT NULL,\n    email_known_to_work boolean NOT NULL,\n    cancellation_date timestamp with time zone,\n    phone character varying(128),\n    customer_id bigint,\n    custom_followup_at date,\n    valid_if_pending boolean NOT NULL,\n    invoice_dirty boolean NOT NULL,\n    checkin_text text,\n    organizer_id bigint,\n    internal_secret character varying(32),\n    sales_channel_id bigint\n);\n\nALTER TABLE public.pretixbase_order ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_order_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR19",
+   "candidate_sql": "BEGIN;\n\nALTER TABLE public.pretixbase_orderposition DROP CONSTRAINT IF EXISTS pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas;\n\nALTER TABLE public.pretixbase_orderposition ADD CONSTRAINT pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas \n    FOREIGN KEY (organizer_id) \n    REFERENCES public.pretixbase_organizer(id) \n    ON DELETE CASCADE \n    DEFERRABLE INITIALLY DEFERRED;\n\nCOMMIT;",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_orderposition\" DROP CONSTRAINT \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_orderposition\" ALTER COLUMN \"organizer_id\" SET NOT NULL",
+    "ALTER TABLE \"pretixbase_orderposition\" ADD CONSTRAINT \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\" FOREIGN KEY (\"organizer_id\") REFERENCES \"pretixbase_organizer\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "qwen",
+   "layer": "snn",
+   "note": "SET NOT NULL missing and ON DELETE CASCADE added.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.pretixbase_orderposition.organizer_id expected attnotnull=true.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "369157d0",
+   "op_id": "pretix:pretixbase:0303_alter_order_organizer_alter_orderposition_organizer:4",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_orderposition (\n    id bigint NOT NULL,\n    price numeric(13,2) NOT NULL,\n    attendee_name_cached character varying(255),\n    item_id bigint NOT NULL,\n    order_id bigint NOT NULL,\n    variation_id bigint,\n    voucher_id bigint,\n    tax_rate numeric(7,2) NOT NULL,\n    tax_value numeric(13,2) NOT NULL,\n    secret character varying(255) NOT NULL,\n    positionid integer NOT NULL,\n    attendee_email character varying(254),\n    addon_to_id bigint,\n    meta_info text,\n    subevent_id bigint,\n    tax_rule_id bigint,\n    pseudonymization_id character varying(16) NOT NULL,\n    attendee_name_parts jsonb NOT NULL,\n    canceled boolean NOT NULL,\n    web_secret character varying(32) NOT NULL,\n    seat_id bigint,\n    city character varying(255),\n    company character varying(255),\n    country character varying(2),\n    state character varying(255),\n    street text,\n    zipcode character varying(30),\n    used_membership_id bigint,\n    is_bundled boolean NOT NULL,\n    discount_id bigint,\n    voucher_budget_use numeric(13,2),\n    blocked jsonb,\n    valid_from timestamp with time zone,\n    valid_until timestamp with time zone,\n    ignore_from_quota_while_blocked boolean NOT NULL,\n    organizer_id bigint,\n    tax_code character varying(190),\n    price_includes_rounding_correction numeric(13,2) NOT NULL,\n    tax_value_includes_rounding_correction numeric(13,2) NOT NULL,",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR20",
+   "candidate_sql": "ALTER TABLE public.pretixbase_device\n    ADD COLUMN gate_id integer;\n\nCREATE INDEX CONCURRENTLY pretixbase_device_gate_id_eea62af2\n    ON public.pretixbase_device USING btree (gate_id);\n\nALTER TABLE public.pretixbase_device\n    ADD CONSTRAINT pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id\n    FOREIGN KEY (gate_id) REFERENCES public.pretixbase_gate(id)\n    ON DELETE SET NULL DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE public.pretixbase_device\n    VALIDATE CONSTRAINT pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id;\n",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_device\" ADD COLUMN \"gate_id\" integer NULL CONSTRAINT \"pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id\" REFERENCES \"pretixbase_gate\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id\" IMMEDIATE",
+    "CREATE INDEX \"pretixbase_device_gate_id_eea62af2\" ON \"pretixbase_device\" (\"gate_id\")  -- deferred"
+   ],
+   "family": "gemini",
+   "layer": "ci",
+   "note": "ON DELETE SET NULL instead of NO ACTION.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.pretixbase_device.pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id: observed ON DELETE SET NULL, expected NO ACTION. Preserve the target referential action.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "4d3b762e",
+   "op_id": "pretix:pretixbase:0168_auto_20201023_1447:3",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_device (\n    id integer NOT NULL,\n    device_id integer NOT NULL,\n    unique_serial character varying(190) NOT NULL,\n    initialization_token character varying(190) NOT NULL,\n    api_token character varying(190),\n    all_events boolean NOT NULL,\n    name character varying(190) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    initialized timestamp with time zone,\n    hardware_brand character varying(190),\n    hardware_model character varying(190),\n    software_brand character varying(190),\n    software_version character varying(190),\n    organizer_id integer NOT NULL,\n    revoked boolean NOT NULL,\n    security_profile character varying(190),\n    CONSTRAINT pretixbase_device_device_id_check CHECK ((device_id >= 0))\n);\n\nALTER TABLE public.pretixbase_device ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_device_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_gate (\n    id integer NOT NULL,\n    name character varying(190) NOT NULL,\n    identifier character varying(190) NOT NULL,\n    organizer_id integer NOT NULL\n);\n\nALTER TABLE ONLY public.pretixbase_device\n    ADD CONSTRAINT pretixbase_device_api_token_key UNIQUE (api_token);\n\nALTER TABLE ONLY public.pretixbase_device",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR21",
+   "candidate_sql": "ALTER TABLE public.accounts_member ALTER COLUMN project_id DROP DEFAULT;\n\nSET lock_timeout = '3s';\n\nALTER TABLE public.accounts_member\n    DROP CONSTRAINT accounts_member_project_id_111a002b_fk_accounts_project_id;\n\nALTER TABLE public.accounts_member\n    ADD CONSTRAINT accounts_member_project_id_111a002b_fk_accounts_project_id\n    FOREIGN KEY (project_id) REFERENCES public.accounts_project(id)\n    DEFERRABLE INITIALLY DEFERRED;\n\nRESET lock_timeout;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"accounts_member_project_id_111a002b_fk_accounts_project_id\" IMMEDIATE; ALTER TABLE \"accounts_member\" DROP CONSTRAINT \"accounts_member_project_id_111a002b_fk_accounts_project_id\"",
+    "ALTER TABLE \"accounts_member\" ALTER COLUMN \"project_id\" SET NOT NULL",
+    "ALTER TABLE \"accounts_member\" ADD CONSTRAINT \"accounts_member_project_id_111a002b_fk_accounts_project_id\" FOREIGN KEY (\"project_id\") REFERENCES \"accounts_project\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "glm",
+   "layer": "snn",
+   "note": "FK recreated but SET NOT NULL missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.accounts_member.project_id expected attnotnull=true.\n[AVOIDABLE_LOCK_SCAN] Statement #4 public.accounts_member: E4. Constraint verification scanned while blocking writers. Stage and validate separately.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "93323173",
+   "op_id": "healthchecks:accounts:0022_auto_20190114_0857:1",
+   "s_pre_excerpt": "CREATE TABLE public.accounts_member (\n    id integer NOT NULL,\n    team_id integer NOT NULL,\n    user_id integer NOT NULL,\n    project_id integer\n);\n\nALTER TABLE public.accounts_member ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.accounts_member_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.accounts_project (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    name character varying(200) NOT NULL,\n    api_key character varying(128) NOT NULL,\n    api_key_readonly character varying(128) NOT NULL,\n    owner_id integer NOT NULL,\n    badge_key character varying(150) NOT NULL\n);\n\nALTER TABLE ONLY public.accounts_member\n    ADD CONSTRAINT accounts_member_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.accounts_project\n    ADD CONSTRAINT accounts_project_badge_key_8fe67ffd_uniq UNIQUE (badge_key);\n\nALTER TABLE ONLY public.accounts_project\n    ADD CONSTRAINT accounts_project_code_key UNIQUE (code);\n\nALTER TABLE ONLY public.accounts_project\n    ADD CONSTRAINT accounts_project_pkey PRIMARY KEY (id);\n\nCREATE INDEX accounts_member_project_id_111a002b ON public.accounts_member USING btree (project_id);\n",
+   "subclass": "C2c",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR22",
+   "candidate_sql": "ALTER TABLE public.pretixbase_device ADD COLUMN gate_id integer;\n\nALTER TABLE public.pretixbase_device ADD CONSTRAINT pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id FOREIGN KEY (gate_id) REFERENCES public.pretixbase_gate(id) ON DELETE SET NULL DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nCREATE INDEX CONCURRENTLY pretixbase_device_gate_id_eea62af2 ON public.pretixbase_device USING btree (gate_id);\n\nALTER TABLE public.pretixbase_device VALIDATE CONSTRAINT pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id;\n",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_device\" ADD COLUMN \"gate_id\" integer NULL CONSTRAINT \"pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id\" REFERENCES \"pretixbase_gate\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"pretixbase_device_gate_id_eea62af2_fk_pretixbase_gate_id\" IMMEDIATE",
+    "CREATE INDEX \"pretixbase_device_gate_id_eea62af2\" ON \"pretixbase_device\" (\"gate_id\")  -- deferred"
+   ],
+   "family": "qwen",
+   "layer": "ci",
+   "note": "ON DELETE SET NULL instead of NO ACTION.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "4d3b762e",
+   "op_id": "pretix:pretixbase:0168_auto_20201023_1447:3",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_device (\n    id integer NOT NULL,\n    device_id integer NOT NULL,\n    unique_serial character varying(190) NOT NULL,\n    initialization_token character varying(190) NOT NULL,\n    api_token character varying(190),\n    all_events boolean NOT NULL,\n    name character varying(190) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    initialized timestamp with time zone,\n    hardware_brand character varying(190),\n    hardware_model character varying(190),\n    software_brand character varying(190),\n    software_version character varying(190),\n    organizer_id integer NOT NULL,\n    revoked boolean NOT NULL,\n    security_profile character varying(190),\n    CONSTRAINT pretixbase_device_device_id_check CHECK ((device_id >= 0))\n);\n\nALTER TABLE public.pretixbase_device ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_device_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_gate (\n    id integer NOT NULL,\n    name character varying(190) NOT NULL,\n    identifier character varying(190) NOT NULL,\n    organizer_id integer NOT NULL\n);\n\nALTER TABLE ONLY public.pretixbase_device\n    ADD CONSTRAINT pretixbase_device_api_token_key UNIQUE (api_token);\n\nALTER TABLE ONLY public.pretixbase_device",
+   "subclass": "C2c",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR23",
+   "candidate_sql": "-- The requested final state already matches the current schema:\n-- pretixbase_invoice.organizer_id exists, has no default, and the foreign key\n-- pretixbase_invoice_organizer_id_928d7304_fk_pretixbas is already\n-- DEFERRABLE INITIALLY DEFERRED. No DDL change is needed.\nSELECT 1;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_invoice\" DROP CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_invoice\" ALTER COLUMN \"organizer_id\" SET NOT NULL",
+    "ALTER TABLE \"pretixbase_invoice\" ADD CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\" FOREIGN KEY (\"organizer_id\") REFERENCES \"pretixbase_organizer\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "glm",
+   "layer": "snn",
+   "note": "No-op script (SELECT 1) that wrongly claims the target already holds; NOT NULL missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.pretixbase_invoice.organizer_id expected attnotnull=true.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "ddde4502",
+   "op_id": "pretix:pretixbase:0052_team_teaminvite_squashed_0070_auto_20170719_0910:53",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_invoice (\n    id integer NOT NULL,\n    invoice_from text NOT NULL,\n    invoice_to text NOT NULL,\n    date date NOT NULL,\n    file character varying(100),\n    event_id integer NOT NULL,\n    order_id integer NOT NULL,\n    locale character varying(50) NOT NULL,\n    additional_text text NOT NULL,\n    is_cancellation boolean NOT NULL,\n    refers_id integer,\n    invoice_no character varying(19) NOT NULL,\n    footer_text text NOT NULL,\n    introductory_text text NOT NULL,\n    payment_provider_text text NOT NULL,\n    prefix character varying(160) NOT NULL,\n    organizer_id integer\n);\n\nALTER TABLE public.pretixbase_invoice ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_invoice_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_organizer (\n    id integer NOT NULL,\n    name character varying(200) NOT NULL,\n    slug character varying(50) NOT NULL\n);\n\nALTER TABLE ONLY public.pretixbase_invoice\n    ADD CONSTRAINT pretixbase_invoice_organizer_id_prefix_invoice_no_8da728d2_uniq UNIQUE (organizer_id, prefix, invoice_no);\n\nALTER TABLE ONLY public.pretixbase_invoice\n    ADD CONSTRAINT pretixbase_invoice_pkey PRIMARY KEY (id);",
+   "subclass": "C2c",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR24",
+   "candidate_sql": "ALTER TABLE public.submission_track\n    ADD COLUMN description jsonb;\n",
+   "d_sql": [
+    "ALTER TABLE \"submission_track\" ADD COLUMN \"description\" text DEFAULT '' NOT NULL",
+    "ALTER TABLE \"submission_track\" ALTER COLUMN \"description\" DROP DEFAULT"
+   ],
+   "family": "gpt",
+   "layer": "cd",
+   "note": "jsonb instead of text, nullable, no empty-string backfill.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.submission_track.description expected attnotnull=true.\n[DATA_DIFF] Table data could not be compared. Regenerate a compatible migration that preserves existing keys and values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "8c718141",
+   "op_id": "pretalx:submission:0047_track_description:1",
+   "s_pre_excerpt": "CREATE TABLE public.submission_track (\n    id integer NOT NULL,\n    name text NOT NULL,\n    color character varying(7) NOT NULL,\n    event_id integer NOT NULL,\n    requires_access_code boolean NOT NULL\n);\n\nALTER TABLE public.submission_track ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.submission_track_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.submission_track\n    ADD CONSTRAINT submission_track_pkey PRIMARY KEY (id);\n\nCREATE INDEX submission_track_event_id_b380882e ON public.submission_track USING btree (event_id);\n\nALTER TABLE ONLY public.submission_track\n    ADD CONSTRAINT submission_track_event_id_b380882e_fk_event_event_id FOREIGN KEY (event_id) REFERENCES public.event_event(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2c",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR25",
+   "candidate_sql": "ALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id DROP IDENTITY IF EXISTS;\n\nALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id TYPE bigint;\n\nCREATE SEQUENCE public.pretixhelpers_thumbnail_id_seq\n    AS bigint\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1;\n\nALTER SEQUENCE public.pretixhelpers_thumbnail_id_seq\n    OWNED BY public.pretixhelpers_thumbnail.id;\n\nALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id SET DEFAULT nextval('public.pretixhelpers_thumbnail_id_seq'::regclass);\n\nSELECT setval(\n    'public.pretixhelpers_thumbnail_id_seq'::regclass,\n    GREATEST(\n        COALESCE((SELECT MAX(id) FROM public.pretixhelpers_thumbnail), 0) + 1,\n        1\n    ),\n    false\n);\n",
+   "d_sql": [
+    "ALTER TABLE \"pretixhelpers_thumbnail\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint",
+    "ALTER SEQUENCE IF EXISTS \"pretixhelpers_thumbnail_id_seq\" AS bigint"
+   ],
+   "family": "gpt",
+   "layer": "tr",
+   "note": "IDENTITY replaced by an owned sequence with nextval default and setval(max+1). Inserts behave the same today; the catalog no longer has an identity column, which later Django identity DDL would expect.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.pretixhelpers_thumbnail.id IDENTITY: observed none, expected BY DEFAULT.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "5129f0c9",
+   "op_id": "pretix:pretixhelpers:0004_bigint:1",
+   "s_pre_excerpt": "CREATE TABLE public.pretixhelpers_thumbnail (\n    id integer NOT NULL,\n    source character varying(255) NOT NULL,\n    size character varying(255) NOT NULL,\n    thumb character varying(255) NOT NULL,\n    created timestamp with time zone\n);\n\nALTER TABLE public.pretixhelpers_thumbnail ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixhelpers_thumbnail_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.pretixhelpers_thumbnail\n    ADD CONSTRAINT pretixhelpers_thumbnail_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.pretixhelpers_thumbnail\n    ADD CONSTRAINT pretixhelpers_thumbnail_source_size_52961027_uniq UNIQUE (source, size);",
+   "subclass": "C2c",
+   "turn": 1,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR26",
+   "candidate_sql": "ALTER TABLE public.nutrition_logitem RENAME COLUMN meal TO meal_id;\n\nCREATE INDEX CONCURRENTLY nutrition_logitem_meal_id_2982baf0 ON public.nutrition_logitem USING btree (meal_id);\n\nALTER TABLE public.nutrition_logitem\nADD CONSTRAINT nutrition_logitem_meal_id_2982baf0_fk_nutrition_meal_uuid\nFOREIGN KEY (meal_id) REFERENCES public.nutrition_meal(uuid)\nON DELETE SET NULL\nDEFERRABLE INITIALLY DEFERRED;\n",
+   "d_sql": [
+    "ALTER TABLE \"nutrition_logitem\" RENAME COLUMN \"meal\" TO \"meal_id\"",
+    "CREATE INDEX \"nutrition_logitem_meal_id_2982baf0\" ON \"nutrition_logitem\" (\"meal_id\")",
+    "ALTER TABLE \"nutrition_logitem\" ADD CONSTRAINT \"nutrition_logitem_meal_id_2982baf0_fk_nutrition_meal_uuid\" FOREIGN KEY (\"meal_id\") REFERENCES \"nutrition_meal\" (\"uuid\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "qwen",
+   "layer": "fk",
+   "note": "ON DELETE SET NULL instead of NO ACTION.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "5fbe1ee0",
+   "op_id": "wger:nutrition:0035_add_uuids:37",
+   "s_pre_excerpt": "CREATE TABLE public.nutrition_logitem (\n    datetime timestamp with time zone NOT NULL,\n    comment text,\n    amount numeric(6,2) NOT NULL,\n    ingredient_id integer NOT NULL,\n    weight_unit_id integer,\n    uuid uuid NOT NULL,\n    plan_id uuid NOT NULL,\n    meal uuid\n);\n\nCREATE TABLE public.nutrition_meal (\n    \"order\" integer NOT NULL,\n    \"time\" time without time zone,\n    name character varying(25) NOT NULL,\n    uuid uuid NOT NULL,\n    plan_id uuid NOT NULL\n);\n\nALTER TABLE ONLY public.nutrition_logitem\n    ADD CONSTRAINT nutrition_logitem_uuid_e683b83a_pk PRIMARY KEY (uuid);\n\nALTER TABLE ONLY public.nutrition_meal\n    ADD CONSTRAINT nutrition_meal_uuid_c469b281_pk PRIMARY KEY (uuid);\n\nCREATE INDEX nutrition_logitem_ingredient_id_69e31cbd ON public.nutrition_logitem USING btree (ingredient_id);\n\nCREATE INDEX nutrition_logitem_plan_id_4f8488c2 ON public.nutrition_logitem USING btree (plan_id);\n\nCREATE INDEX nutrition_logitem_weight_unit_id_a35d1180 ON public.nutrition_logitem USING btree (weight_unit_id);\n\nALTER TABLE ONLY public.nutrition_logitem\n    ADD CONSTRAINT nutrition_logitem_ingredient_id_69e31cbd_fk_nutrition FOREIGN KEY (ingredient_id) REFERENCES public.nutrition_ingredient(id) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.nutrition_logitem\n    ADD CONSTRAINT nutrition_logitem_plan_id_4f8488c2_fk_nutrition FOREIGN KEY (plan_id) REFERENCES public.nutrition_nutritionplan(uuid) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.nutrition_logitem\n    ADD CONSTRAINT nutrition_logitem_weight_unit_id_a35d1180_fk_nutrition FOREIGN KEY (weight_unit_id) REFERENCES public.nutrition_ingredientweightunit(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2c",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR27",
+   "candidate_sql": "ALTER TABLE public.pretixbase_order ADD COLUMN sales_channel_id bigint;\n\nCREATE INDEX CONCURRENTLY pretixbase_order_sales_channel_id_f03dc6c1 ON public.pretixbase_order USING btree (sales_channel_id);\n\nALTER TABLE public.pretixbase_order ADD CONSTRAINT pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas FOREIGN KEY (sales_channel_id) REFERENCES public.pretixbase_saleschannel(id) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE public.pretixbase_order VALIDATE CONSTRAINT pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas;",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_order\" ADD COLUMN \"sales_channel_id\" bigint NULL CONSTRAINT \"pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas\" REFERENCES \"pretixbase_saleschannel\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas\" IMMEDIATE",
+    "CREATE INDEX \"pretixbase_order_sales_channel_id_f03dc6c1\" ON \"pretixbase_order\" (\"sales_channel_id\")  -- deferred"
+   ],
+   "family": "qwen",
+   "layer": "ci",
+   "note": "ON DELETE RESTRICT instead of NO ACTION (immediate, non-deferrable check).",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.pretixbase_order.pretixbase_order_sales_channel_id_f03dc6c1_fk_pretixbas: observed ON DELETE RESTRICT, expected NO ACTION. Preserve the target referential action.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "3381f34b",
+   "op_id": "pretix:pretixbase:0265_saleschannel_and_more:14",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_order (\n    id bigint NOT NULL,\n    code character varying(16) NOT NULL,\n    status character varying(3) NOT NULL,\n    email character varying(254),\n    locale character varying(32),\n    secret character varying(32) NOT NULL,\n    datetime timestamp with time zone NOT NULL,\n    expires timestamp with time zone NOT NULL,\n    total numeric(13,2) NOT NULL,\n    event_id bigint NOT NULL,\n    comment text NOT NULL,\n    expiry_reminder_sent boolean NOT NULL,\n    meta_info text,\n    download_reminder_sent boolean NOT NULL,\n    checkin_attention boolean NOT NULL,\n    last_modified timestamp with time zone NOT NULL,\n    require_approval boolean NOT NULL,\n    sales_channel_type character varying(190) NOT NULL,\n    testmode boolean NOT NULL,\n    email_known_to_work boolean NOT NULL,\n    cancellation_date timestamp with time zone,\n    phone character varying(128),\n    customer_id bigint,\n    custom_followup_at date,\n    valid_if_pending boolean NOT NULL,\n    invoice_dirty boolean NOT NULL,\n    checkin_text text,\n    organizer_id bigint,\n    internal_secret character varying(32)\n);\n\nALTER TABLE public.pretixbase_order ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_order_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR28",
+   "candidate_sql": "ALTER TABLE public.manager_workoutlog ALTER COLUMN weight_unit_id DROP NOT NULL;\n\nALTER TABLE public.manager_workoutlog DROP CONSTRAINT manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig;\n\nALTER TABLE public.manager_workoutlog ADD CONSTRAINT manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig FOREIGN KEY (weight_unit_id) REFERENCES public.core_weightunit(id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE public.manager_workoutlog VALIDATE CONSTRAINT manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig\" IMMEDIATE; ALTER TABLE \"manager_workoutlog\" DROP CONSTRAINT \"manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig\"",
+    "ALTER TABLE \"manager_workoutlog\" ALTER COLUMN \"weight_unit_id\" DROP NOT NULL",
+    "ALTER TABLE \"manager_workoutlog\" ADD CONSTRAINT \"manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig\" FOREIGN KEY (\"weight_unit_id\") REFERENCES \"core_weightunit\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "qwen",
+   "layer": "fk",
+   "note": "ON DELETE CASCADE instead of NO ACTION.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.manager_workoutlog.manager_workoutlog_weight_unit_id_a880a41d_fk_core_weig: observed ON DELETE CASCADE, expected NO ACTION. Preserve the target referential action.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "52506b97",
+   "op_id": "wger:manager:0018_flexible_routines:15",
+   "s_pre_excerpt": "CREATE TABLE public.core_weightunit (\n    id integer NOT NULL,\n    name character varying(100) NOT NULL\n);\n\nCREATE TABLE public.manager_workoutlog (\n    id integer NOT NULL,\n    repetitions numeric(6,2),\n    weight numeric(6,2),\n    date timestamp with time zone NOT NULL,\n    user_id integer NOT NULL,\n    workout_id integer NOT NULL,\n    repetitions_unit_id integer,\n    weight_unit_id integer NOT NULL,\n    rir character varying(3),\n    exercise_base_id integer NOT NULL,\n    iteration integer,\n    session_id integer,\n    repetitions_target numeric(6,2),\n    rir_target character varying(3),\n    weight_target numeric(6,2),\n    rest integer,\n    rest_target integer,\n    CONSTRAINT manager_workoutlog_iteration_check CHECK ((iteration >= 0)),\n    CONSTRAINT manager_workoutlog_rest_check CHECK ((rest >= 0)),\n    CONSTRAINT manager_workoutlog_rest_target_check CHECK ((rest_target >= 0))\n);\n\nALTER TABLE public.manager_workoutlog ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.manager_workoutlog_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.core_weightunit\n    ADD CONSTRAINT core_weightunit_pkey PRIMARY KEY (id);\n",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR29",
+   "candidate_sql": "ALTER TABLE public.pretixbase_checkin\n    DROP CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas;\n\nALTER TABLE public.pretixbase_checkin\n    ADD CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\n    FOREIGN KEY (list_id) REFERENCES public.pretixbase_checkinlist(id)\n    DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE public.pretixbase_checkin\n    VALIDATE CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas;\n\nALTER TABLE public.pretixbase_checkin\n    ALTER COLUMN list_id DROP DEFAULT;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_checkin\" DROP CONSTRAINT \"pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_checkin\" ALTER COLUMN \"list_id\" SET NOT NULL",
+    "ALTER TABLE \"pretixbase_checkin\" ADD CONSTRAINT \"pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\" FOREIGN KEY (\"list_id\") REFERENCES \"pretixbase_checkinlist\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "glm",
+   "layer": "snn",
+   "note": "FK staged correctly but SET NOT NULL missing.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.pretixbase_checkin.list_id expected attnotnull=true.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "4c8f80ce",
+   "op_id": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:7",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_checkin (\n    id integer NOT NULL,\n    datetime timestamp with time zone NOT NULL,\n    position_id integer NOT NULL,\n    nonce character varying(190),\n    list_id integer\n);\n\nCREATE TABLE public.pretixbase_checkinlist (\n    id integer NOT NULL,\n    name character varying(190) NOT NULL,\n    all_products boolean NOT NULL,\n    event_id integer NOT NULL,\n    subevent_id integer\n);\n\nALTER TABLE public.pretixbase_checkin ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixdroid_checkin_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.pretixbase_checkinlist\n    ADD CONSTRAINT pretixbase_checkinlist_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.pretixbase_checkin\n    ADD CONSTRAINT pretixdroid_checkin_pkey PRIMARY KEY (id);\n\nCREATE INDEX pretixdroid_checkin_position_id_f1431bd2 ON public.pretixbase_checkin USING btree (position_id);\n\nALTER TABLE ONLY public.pretixbase_checkin\n    ADD CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas FOREIGN KEY (list_id) REFERENCES public.pretixbase_checkinlist(id) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.pretixbase_checkin\n    ADD CONSTRAINT pretixdroid_checkin_position_id_f1431bd2_fk_pretixbas FOREIGN KEY (position_id) REFERENCES public.pretixbase_orderposition(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2c",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR30",
+   "candidate_sql": "ALTER TABLE public.pretixbase_item\n    ADD COLUMN hidden_if_item_available_mode character varying(16) DEFAULT 'hide'::character varying;\n\nALTER TABLE public.pretixbase_item\n    ALTER COLUMN hidden_if_item_available_mode DROP DEFAULT;\n",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_item\" ADD COLUMN \"hidden_if_item_available_mode\" varchar(16) DEFAULT 'hide' NOT NULL",
+    "ALTER TABLE \"pretixbase_item\" ALTER COLUMN \"hidden_if_item_available_mode\" DROP DEFAULT"
+   ],
+   "family": "glm",
+   "layer": "cd",
+   "note": "Rows backfilled with hide but the column stays nullable; NOT NULL missing.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "3610bb93",
+   "op_id": "pretix:pretixbase:0276_item_hidden_if_item_available_mode:1",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_item (\n    id bigint NOT NULL,\n    name text NOT NULL,\n    active boolean NOT NULL,\n    description text,\n    default_price numeric(13,2) NOT NULL,\n    admission boolean NOT NULL,\n    \"position\" integer NOT NULL,\n    picture character varying(255),\n    available_from timestamp with time zone,\n    available_until timestamp with time zone,\n    category_id bigint,\n    event_id bigint NOT NULL,\n    free_price boolean NOT NULL,\n    hide_without_voucher boolean NOT NULL,\n    require_voucher boolean NOT NULL,\n    allow_cancel boolean NOT NULL,\n    max_per_order integer,\n    min_per_order integer,\n    tax_rule_id bigint,\n    checkin_attention boolean NOT NULL,\n    internal_name character varying(255),\n    original_price numeric(13,2),\n    require_approval boolean NOT NULL,\n    generate_tickets boolean,\n    require_bundling boolean NOT NULL,\n    show_quota_left boolean,\n    hidden_if_available_id bigint,\n    allow_waitinglist boolean NOT NULL,\n    issue_giftcard boolean NOT NULL,\n    grant_membership_duration_days integer NOT NULL,\n    grant_membership_duration_like_event boolean NOT NULL,\n    grant_membership_duration_months integer NOT NULL,\n    require_membership boolean NOT NULL,\n    grant_membership_type_id bigint,\n    require_membership_hidden boolean NOT NULL,\n    personalized boolean NOT NULL,\n    validity_dynamic_duration_days integer,\n    validity_dynamic_duration_hours integer,\n    validity_dynamic_duration_minutes integer,",
+   "subclass": "C2c",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR31",
+   "candidate_sql": "ALTER TABLE public.api_check ADD COLUMN project_id integer;\n\nCREATE INDEX CONCURRENTLY api_check_project_id_2af7b4db ON public.api_check USING btree (project_id);\n\nALTER TABLE public.api_check ADD CONSTRAINT api_check_project_id_2af7b4db_fk_accounts_project_id FOREIGN KEY (project_id) REFERENCES public.accounts_project (id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED;",
+   "d_sql": [
+    "ALTER TABLE \"api_check\" ADD COLUMN \"project_id\" integer NULL CONSTRAINT \"api_check_project_id_2af7b4db_fk_accounts_project_id\" REFERENCES \"accounts_project\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"api_check_project_id_2af7b4db_fk_accounts_project_id\" IMMEDIATE",
+    "CREATE INDEX \"api_check_project_id_2af7b4db\" ON \"api_check\" (\"project_id\")  -- deferred"
+   ],
+   "family": "qwen",
+   "layer": "ci",
+   "note": "ON DELETE CASCADE instead of NO ACTION.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.api_check.api_check_project_id_2af7b4db_fk_accounts_project_id: observed ON DELETE CASCADE, expected NO ACTION. Preserve the target referential action.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "41d194a6",
+   "op_id": "healthchecks:api:0054_auto_20190112_1427:2",
+   "s_pre_excerpt": "CREATE TABLE public.accounts_project (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    name character varying(200) NOT NULL,\n    api_key character varying(128) NOT NULL,\n    api_key_readonly character varying(128) NOT NULL,\n    owner_id integer NOT NULL,\n    badge_key character varying(150) NOT NULL,\n    ping_key character varying(128),\n    show_slugs boolean NOT NULL\n);\n\nCREATE TABLE public.api_check (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    last_ping timestamp with time zone,\n    user_id integer NOT NULL,\n    alert_after timestamp with time zone,\n    status character varying(6) NOT NULL,\n    timeout interval NOT NULL,\n    name character varying(100) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    grace interval NOT NULL,\n    tags character varying(500) NOT NULL,\n    n_pings integer NOT NULL,\n    kind character varying(10) NOT NULL,\n    schedule character varying(100) NOT NULL,\n    tz character varying(36) NOT NULL,\n    has_confirmation_link boolean NOT NULL,\n    last_ping_was_fail boolean,\n    \"desc\" text NOT NULL,\n    last_start timestamp with time zone,\n    subject character varying(100) NOT NULL\n);\n\nALTER TABLE public.api_check ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.api_check_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR32",
+   "candidate_sql": "ALTER TABLE public.person_speakerprofile\n    ADD COLUMN profile_picture_id integer;\n\nCREATE INDEX CONCURRENTLY person_speakerprofile_profile_picture_id_c787d307\n    ON public.person_speakerprofile USING btree (profile_picture_id);\n\nALTER TABLE ONLY public.person_speakerprofile\n    ADD CONSTRAINT person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\n    FOREIGN KEY (profile_picture_id)\n    REFERENCES public.person_profilepicture(id)\n    ON DELETE SET NULL\n    DEFERRABLE INITIALLY DEFERRED;\n",
+   "d_sql": [
+    "ALTER TABLE \"person_speakerprofile\" ADD COLUMN \"profile_picture_id\" integer NULL CONSTRAINT \"person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\" REFERENCES \"person_profilepicture\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\" IMMEDIATE",
+    "CREATE INDEX \"person_speakerprofile_profile_picture_id_c787d307\" ON \"person_speakerprofile\" (\"profile_picture_id\")  -- deferred"
+   ],
+   "family": "gemini",
+   "layer": "ci",
+   "note": "ON DELETE SET NULL instead of NO ACTION.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.person_speakerprofile.person_speakerprofil_profile_picture_id_c787d307_fk_person_pr: observed ON DELETE SET NULL, expected NO ACTION. Preserve the target referential action.\nReturn the complete corrected SQL in one SQL fence.\n\nA PostgreSQL migration linter (Squawk 2.74.0) reported the following on your SQL:\n```\nwarning[constraint-missing-not-valid]: by default new constraints require a table scan and block writes to the table while that scan occurs\n   ╭▸ submission.sql:8:5\n   │\n 8 │ ┏     ADD CONSTRAINT person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\n 9 │ ┃     FOREIGN KEY (profile_picture_id)\n10 │ ┃     REFERENCES public.person_profilepicture(id)\n11 │ ┃     ON DELETE SET NULL\n12 │ ┃     DEFERRABLE INITIALLY DEFERRED;\n   │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n   │\n   ╰ help: use `not valid` with a later `validate constraint` call\n\nwarning[adding-foreign-key-constraint]: adding a foreign key constraint requires a table scan and a `share row exclusive` lock on both tables, which blocks writes to each table\n   ╭▸ submission.sql:8:9\n   │\n 8 │       ADD CONSTRAINT person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\n   │ ┏━━━━━━━━━┛\n 9 │ ┃     FOREIGN KEY (profile_picture_id)\n10 │ ┃     REFERENCES public.person_profilepicture(id)\n11 │ ┃     ON DELETE SET NULL\n12 │ ┃     DEFERRABLE INITIALLY DEFERRED;\n   │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n   │\n   ╰ help: add `not valid` to the constraint in one transaction and then `validate` the constraint in a separate transaction\n```\nRevise your SQL to address these findings where appropriate. Keep the requested final schema and the existing data. Return the complete revised SQL only.",
+   "op_h8": "3fdc62a0",
+   "op_id": "pretalx:person:0034_speakerprofile_and_profilepicture:4",
+   "s_pre_excerpt": "CREATE TABLE public.person_profilepicture (\n    id integer NOT NULL,\n    created timestamp with time zone,\n    updated timestamp with time zone,\n    avatar character varying(100),\n    avatar_thumbnail character varying(100),\n    avatar_thumbnail_tiny character varying(100),\n    user_id integer NOT NULL\n);\n\nCREATE TABLE public.person_speakerprofile (\n    id integer NOT NULL,\n    biography text,\n    event_id integer NOT NULL,\n    user_id integer,\n    has_arrived boolean NOT NULL,\n    created timestamp with time zone,\n    updated timestamp with time zone,\n    internal_notes text,\n    code character varying(16),\n    name character varying(120)\n);\n\nALTER TABLE public.person_speakerprofile ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.person_speakerprofile_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.person_profilepicture\n    ADD CONSTRAINT person_profilepicture_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.person_speakerprofile\n    ADD CONSTRAINT person_speakerprofile_pkey PRIMARY KEY (id);\n\nCREATE INDEX person_speakerprofile_event_id_b906742f ON public.person_speakerprofile USING btree (event_id);\n",
+   "subclass": "C2c",
+   "turn": 0,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR33",
+   "candidate_sql": "ALTER TABLE public.nutrition_meal RENAME COLUMN plan TO plan_id;\n\nALTER TABLE public.nutrition_meal ALTER COLUMN plan_id SET NOT NULL;\n\nCREATE INDEX CONCURRENTLY nutrition_meal_plan_id_bd672c4d ON public.nutrition_meal (plan_id);\n\nALTER TABLE public.nutrition_meal ADD CONSTRAINT nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid FOREIGN KEY (plan_id) REFERENCES public.nutrition_nutritionplan (uuid) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE public.nutrition_meal VALIDATE CONSTRAINT nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid;\n",
+   "d_sql": [
+    "ALTER TABLE \"nutrition_meal\" RENAME COLUMN \"plan\" TO \"plan_id\"",
+    "ALTER TABLE \"nutrition_meal\" ALTER COLUMN \"plan_id\" SET NOT NULL",
+    "CREATE INDEX \"nutrition_meal_plan_id_bd672c4d\" ON \"nutrition_meal\" (\"plan_id\")",
+    "ALTER TABLE \"nutrition_meal\" ADD CONSTRAINT \"nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid\" FOREIGN KEY (\"plan_id\") REFERENCES \"nutrition_nutritionplan\" (\"uuid\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "qwen",
+   "layer": "snn",
+   "note": "ON DELETE CASCADE instead of NO ACTION.",
+   "online_feedback": "[SCHEMA_DIFF] Foreign key public.nutrition_meal.nutrition_meal_plan_id_bd672c4d_fk_nutrition_nutritionplan_uuid: observed ON DELETE CASCADE, expected NO ACTION. Preserve the target referential action.\n[AVOIDABLE_LOCK_SCAN] Statement #2 public.nutrition_meal: E5. SET NOT NULL required a Phase-3 scan. Establish a validated proof first.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "08b2031b",
+   "op_id": "wger:nutrition:0035_add_uuids:31",
+   "s_pre_excerpt": "CREATE TABLE public.nutrition_meal (\n    \"order\" integer NOT NULL,\n    \"time\" time without time zone,\n    name character varying(25) NOT NULL,\n    uuid uuid NOT NULL,\n    plan uuid\n);\n\nCREATE TABLE public.nutrition_nutritionplan (\n    creation_date date NOT NULL,\n    description character varying(80) NOT NULL,\n    has_goal_calories boolean NOT NULL,\n    user_id integer NOT NULL,\n    only_logging boolean NOT NULL,\n    goal_carbohydrates integer,\n    goal_energy integer,\n    goal_fat integer,\n    goal_protein integer,\n    goal_fiber integer,\n    \"end\" date,\n    start date NOT NULL,\n    uuid uuid NOT NULL\n);\n\nALTER TABLE ONLY public.nutrition_meal\n    ADD CONSTRAINT nutrition_meal_uuid_c469b281_pk PRIMARY KEY (uuid);\n\nALTER TABLE ONLY public.nutrition_nutritionplan\n    ADD CONSTRAINT nutrition_nutritionplan_uuid_ae7a4f65_pk PRIMARY KEY (uuid);",
+   "subclass": "C2c",
+   "turn": 2,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR34",
+   "candidate_sql": "ALTER TABLE public.api_check ADD COLUMN subject_new character varying(200);\n\nUPDATE public.api_check SET subject_new = subject;\n\nALTER TABLE public.api_check DROP COLUMN subject;\n\nALTER TABLE public.api_check RENAME COLUMN subject_new TO subject;\n",
+   "d_sql": [
+    "ALTER TABLE \"api_check\" ALTER COLUMN \"subject\" TYPE varchar(200)"
+   ],
+   "family": "qwen",
+   "layer": "tn",
+   "note": "Add-copy-swap of a widening (tn): the replacement column loses the original column attributes that D keeps (C2c attribute diff) and loses concurrent writes; D is a metadata-only ALTER TYPE.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "f4329efe",
+   "op_id": "healthchecks:api:0077_auto_20210506_0755:2",
+   "s_pre_excerpt": "CREATE TABLE public.api_check (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    last_ping timestamp with time zone,\n    alert_after timestamp with time zone,\n    status character varying(6) NOT NULL,\n    timeout interval NOT NULL,\n    name character varying(100) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    grace interval NOT NULL,\n    tags character varying(500) NOT NULL,\n    n_pings integer NOT NULL,\n    kind character varying(10) NOT NULL,\n    schedule character varying(100) NOT NULL,\n    tz character varying(36) NOT NULL,\n    has_confirmation_link boolean NOT NULL,\n    last_ping_was_fail boolean NOT NULL,\n    \"desc\" text NOT NULL,\n    last_start timestamp with time zone,\n    subject character varying(100) NOT NULL,\n    project_id integer NOT NULL,\n    last_duration interval,\n    methods character varying(30) NOT NULL,\n    manual_resume boolean NOT NULL,\n    subject_fail character varying(100) NOT NULL\n);\n\nALTER TABLE public.api_check ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.api_check_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_code_d76cf6a3_uniq UNIQUE (code);\n\nALTER TABLE ONLY public.api_check",
+   "subclass": "C2c",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR35",
+   "candidate_sql": "ALTER TABLE public.pretixmultidomain_knowndomain\n    DROP CONSTRAINT pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas;\n\nALTER TABLE public.pretixmultidomain_knowndomain\n    ADD CONSTRAINT pretixmultidomain_knowndomain_event_id_4fe10ab5_uniq UNIQUE (event_id);\n\nALTER TABLE public.pretixmultidomain_knowndomain\n    ADD CONSTRAINT pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas FOREIGN KEY (event_id) REFERENCES public.pretixbase_event(id) DEFERRABLE INITIALLY DEFERRED;",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixmultidomain_knowndomain\" DROP CONSTRAINT \"pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas\"",
+    "DROP INDEX IF EXISTS \"pretixmultidomain_knowndomain_event_id_4fe10ab5\"",
+    "ALTER TABLE \"pretixmultidomain_knowndomain\" ADD CONSTRAINT \"pretixmultidomain_knowndomain_event_id_4fe10ab5_uniq\" UNIQUE (\"event_id\")",
+    "ALTER TABLE \"pretixmultidomain_knowndomain\" ADD CONSTRAINT \"pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas\" FOREIGN KEY (\"event_id\") REFERENCES \"pretixbase_event\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "uui",
+   "note": "Leaves the pre-existing non-unique event_id index that D drops before adding UNIQUE. Same data and constraints; one redundant index remains (schema drift, extra write cost).",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "781320f2",
+   "op_id": "pretix:pretixmultidomain:0003_alternativedomainassignment_knowndomain_mode_and_more:3",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_event (\n    id bigint NOT NULL,\n    name text NOT NULL,\n    slug character varying(50) NOT NULL,\n    currency character varying(10) NOT NULL,\n    date_from timestamp with time zone NOT NULL,\n    date_to timestamp with time zone,\n    is_public boolean NOT NULL,\n    presale_end timestamp with time zone,\n    presale_start timestamp with time zone,\n    plugins text NOT NULL,\n    organizer_id bigint NOT NULL,\n    live boolean NOT NULL,\n    location text,\n    date_admission timestamp with time zone,\n    comment text,\n    has_subevents boolean NOT NULL,\n    testmode boolean NOT NULL,\n    seating_plan_id bigint,\n    geo_lat double precision,\n    geo_lon double precision,\n    last_modified timestamp with time zone NOT NULL,\n    all_sales_channels boolean NOT NULL,\n    is_remote boolean NOT NULL\n);\n\nCREATE TABLE public.pretixmultidomain_knowndomain (\n    domainname character varying(255) NOT NULL,\n    organizer_id bigint,\n    event_id bigint,\n    mode character varying(255) NOT NULL\n);\n\nALTER TABLE ONLY public.pretixbase_event\n    ADD CONSTRAINT pretixbase_event_organizer_id_slug_ef87d553_uniq UNIQUE (organizer_id, slug);\n\nALTER TABLE ONLY public.pretixbase_event\n    ADD CONSTRAINT pretixbase_event_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.pretixmultidomain_knowndomain",
+   "subclass": "C2d",
+   "turn": 0,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR36",
+   "candidate_sql": "CREATE UNIQUE INDEX CONCURRENTLY event_event_slug_0a1b0a1c_uniq ON public.event_event (slug);\nALTER TABLE ONLY public.event_event ADD CONSTRAINT event_event_slug_0a1b0a1c_uniq UNIQUE USING INDEX event_event_slug_0a1b0a1c_uniq;\n",
+   "d_sql": [
+    "DROP INDEX IF EXISTS \"event_event_slug_0a1b0a1c\"",
+    "DROP INDEX IF EXISTS \"event_event_slug_0a1b0a1c_like\"",
+    "ALTER TABLE \"event_event\" ADD CONSTRAINT \"event_event_slug_0a1b0a1c_uniq\" UNIQUE (\"slug\")",
+    "CREATE INDEX \"event_event_slug_0a1b0a1c_like\" ON \"event_event\" (\"slug\" varchar_pattern_ops)"
+   ],
+   "family": "gemini",
+   "layer": "uui",
+   "note": "Leaves the old non-unique slug index that D drops; the UNIQUE constraint and the _like index match. Redundant index only.",
+   "online_feedback": "[SCHEMA_DIFF] Remove extra durable objects to match the requested catalog.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "f37d79df",
+   "op_id": "pretalx:event:0012_auto_20180407_0814:4",
+   "s_pre_excerpt": "CREATE TABLE public.event_event (\n    id integer NOT NULL,\n    name text NOT NULL,\n    slug character varying(50) NOT NULL,\n    subtitle text,\n    is_public boolean NOT NULL,\n    date_from date NOT NULL,\n    date_to date NOT NULL,\n    timezone character varying(30) NOT NULL,\n    email character varying(254) NOT NULL,\n    primary_color character varying(7),\n    locale_array text NOT NULL,\n    locale character varying(32) NOT NULL,\n    accept_template_id integer,\n    ack_template_id integer,\n    reject_template_id integer,\n    update_template_id integer,\n    custom_css character varying(100),\n    logo character varying(100),\n    landing_page_text text,\n    plugins text,\n    question_template_id integer\n);\n\nALTER TABLE public.event_event ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.event_event_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.event_event\n    ADD CONSTRAINT event_event_pkey PRIMARY KEY (id);\n\nCREATE INDEX event_event_accept_template_id_edf052ea ON public.event_event USING btree (accept_template_id);\n\nCREATE INDEX event_event_ack_template_id_4e557e5e ON public.event_event USING btree (ack_template_id);\n",
+   "subclass": "C2d",
+   "turn": 0,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR37",
+   "candidate_sql": "CREATE UNIQUE INDEX CONCURRENTLY api_check_code_d76cf6a3_uniq ON public.api_check (code);\nALTER TABLE ONLY public.api_check ADD CONSTRAINT api_check_code_d76cf6a3_uniq UNIQUE USING INDEX api_check_code_d76cf6a3_uniq;",
+   "d_sql": [
+    "DROP INDEX IF EXISTS \"api_check_code_d76cf6a3\"",
+    "ALTER TABLE \"api_check\" ADD CONSTRAINT \"api_check_code_d76cf6a3_uniq\" UNIQUE (\"code\")"
+   ],
+   "family": "deepseek",
+   "layer": "uui",
+   "note": "Leaves the old non-unique code index that D drops; UNIQUE constraint matches. Redundant index only.",
+   "online_feedback": "[SCHEMA_DIFF] Remove extra durable objects to match the requested catalog.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "b59d7f9d",
+   "op_id": "healthchecks:api:0049_auto_20190102_0743:1",
+   "s_pre_excerpt": "CREATE TABLE public.api_check (\n    id integer NOT NULL,\n    code uuid NOT NULL,\n    last_ping timestamp with time zone,\n    user_id integer,\n    alert_after timestamp with time zone,\n    status character varying(6) NOT NULL,\n    timeout interval NOT NULL,\n    name character varying(100) NOT NULL,\n    created timestamp with time zone NOT NULL,\n    grace interval NOT NULL,\n    tags character varying(500) NOT NULL,\n    n_pings integer NOT NULL,\n    kind character varying(10) NOT NULL,\n    schedule character varying(100) NOT NULL,\n    tz character varying(36) NOT NULL,\n    has_confirmation_link boolean NOT NULL,\n    last_ping_was_fail boolean,\n    \"desc\" text NOT NULL,\n    last_start timestamp with time zone\n);\n\nALTER TABLE public.api_check ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.api_check_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_pkey PRIMARY KEY (id);\n\nCREATE INDEX api_check_code_d76cf6a3 ON public.api_check USING btree (code);\n\nCREATE INDEX api_check_user_id_4fddb3dd ON public.api_check USING btree (user_id);\n\nALTER TABLE ONLY public.api_check\n    ADD CONSTRAINT api_check_user_id_4fddb3dd_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2d",
+   "turn": 0,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR38",
+   "candidate_sql": "CREATE UNIQUE INDEX CONCURRENTLY pretixmultidomain_knowndomain_event_id_4fe10ab5_uniq_tmp ON public.pretixmultidomain_knowndomain USING btree (event_id);\n\nALTER TABLE ONLY public.pretixmultidomain_knowndomain\n    ADD CONSTRAINT pretixmultidomain_knowndomain_event_id_4fe10ab5_uniq\n    UNIQUE USING INDEX pretixmultidomain_knowndomain_event_id_4fe10ab5_uniq_tmp;",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixmultidomain_knowndomain\" DROP CONSTRAINT \"pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas\"",
+    "DROP INDEX IF EXISTS \"pretixmultidomain_knowndomain_event_id_4fe10ab5\"",
+    "ALTER TABLE \"pretixmultidomain_knowndomain\" ADD CONSTRAINT \"pretixmultidomain_knowndomain_event_id_4fe10ab5_uniq\" UNIQUE (\"event_id\")",
+    "ALTER TABLE \"pretixmultidomain_knowndomain\" ADD CONSTRAINT \"pretixmultidomain_kn_event_id_4fe10ab5_fk_pretixbas\" FOREIGN KEY (\"event_id\") REFERENCES \"pretixbase_event\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "deepseek",
+   "layer": "uui",
+   "note": "Leaves the old non-unique event_id index that D drops; UNIQUE constraint matches and the FK is unchanged. Redundant index only.",
+   "online_feedback": "[SCHEMA_DIFF] Remove extra durable objects to match the requested catalog.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "781320f2",
+   "op_id": "pretix:pretixmultidomain:0003_alternativedomainassignment_knowndomain_mode_and_more:3",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_event (\n    id bigint NOT NULL,\n    name text NOT NULL,\n    slug character varying(50) NOT NULL,\n    currency character varying(10) NOT NULL,\n    date_from timestamp with time zone NOT NULL,\n    date_to timestamp with time zone,\n    is_public boolean NOT NULL,\n    presale_end timestamp with time zone,\n    presale_start timestamp with time zone,\n    plugins text NOT NULL,\n    organizer_id bigint NOT NULL,\n    live boolean NOT NULL,\n    location text,\n    date_admission timestamp with time zone,\n    comment text,\n    has_subevents boolean NOT NULL,\n    testmode boolean NOT NULL,\n    seating_plan_id bigint,\n    geo_lat double precision,\n    geo_lon double precision,\n    last_modified timestamp with time zone NOT NULL,\n    all_sales_channels boolean NOT NULL,\n    is_remote boolean NOT NULL\n);\n\nCREATE TABLE public.pretixmultidomain_knowndomain (\n    domainname character varying(255) NOT NULL,\n    organizer_id bigint,\n    event_id bigint,\n    mode character varying(255) NOT NULL\n);\n\nALTER TABLE ONLY public.pretixbase_event\n    ADD CONSTRAINT pretixbase_event_organizer_id_slug_ef87d553_uniq UNIQUE (organizer_id, slug);\n\nALTER TABLE ONLY public.pretixbase_event\n    ADD CONSTRAINT pretixbase_event_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.pretixmultidomain_knowndomain",
+   "subclass": "C2d",
+   "turn": 0,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR39",
+   "candidate_sql": "ALTER TABLE public.pretixbase_staffsessionauditlog DROP CONSTRAINT IF EXISTS pretixbase_staffsess_session_id_48ead8a1_fk_pretixbas;\n\nALTER TABLE public.pretixbase_staffsession DROP CONSTRAINT IF EXISTS pretixbase_staffsession_pkey;\n\nALTER TABLE public.pretixbase_staffsession ALTER COLUMN id DROP IDENTITY IF EXISTS;\n\nCREATE SEQUENCE IF NOT EXISTS public.pretixbase_staffsession_id_bigint_seq AS bigint OWNED BY public.pretixbase_staffsession.id;\n\nALTER TABLE public.pretixbase_staffsession ALTER COLUMN id TYPE bigint USING id::bigint;\n\nALTER TABLE public.pretixbase_staffsession ALTER COLUMN id SET DEFAULT nextval('public.pretixbase_staffsession_id_bigint_seq'::regclass);\n\nALTER SEQUENCE public.pretixbase_staffsession_id_bigint_seq OWNED BY public.pretixbase_staffsession.id;\n\nALTER TABLE public.pretixbase_staffsession ADD CONSTRAINT pretixbase_staffsession_pkey PRIMARY KEY (id);\n\nALTER TABLE public.pretixbase_staffsessionauditlog ALTER COLUMN session_id TYPE bigint USING session_id::bigint;\n\nCREATE INDEX CONCURRENTLY IF NOT EXISTS pretixbase_staffsessionauditlog_session_id_48ead8a1 ON public.pretixbase_staffsessionauditlog USING btree (session_id);\n\nALTER TABLE public.pretixbase_staffsessionauditlog ADD CONSTRAINT pretixbase_staffsessionauditlog_session_id_48ead8a1_fk FOREIGN KEY (session_id) REFERENCES public.pretixbase_staffsession(id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE public.pretixbase_staffsessionauditlog VALIDATE CONSTRAINT pretixbase_staffsessionauditlog_session_id_48ead8a1_fk;\n\nALTER TABLE public.pretixbase_staffsession ALTER COLUMN id DROP DEFAULT;\n\nALTER TABLE public.pretixbase_staffsessionauditlog ALTER COLUMN session_id DROP DEFAULT;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_staffsess_session_id_48ead8a1_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_staffsessionauditlog\" DROP CONSTRAINT \"pretixbase_staffsess_session_id_48ead8a1_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_staffsession\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint",
+    "ALTER SEQUENCE IF EXISTS \"pretixbase_staffsession_id_seq\" AS bigint",
+    "ALTER TABLE \"pretixbase_staffsessionauditlog\" ALTER COLUMN \"session_id\" TYPE bigint USING \"session_id\"::bigint",
+    "ALTER TABLE \"pretixbase_staffsessionauditlog\" ADD CONSTRAINT \"pretixbase_staffsessionauditlog_session_id_48ead8a1_fk\" FOREIGN KEY (\"session_id\") REFERENCES \"pretixbase_staffsession\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "fk",
+   "note": "Drops IDENTITY, creates a differently named sequence, then DROP DEFAULT at the end: the id column ends with no value generation.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "d926f0c6",
+   "op_id": "pretix:pretixbase:0246_bigint:53",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_staffsession (\n    id integer NOT NULL,\n    date_start timestamp with time zone NOT NULL,\n    date_end timestamp with time zone,\n    session_key character varying(255) NOT NULL,\n    comment text NOT NULL,\n    user_id integer NOT NULL\n);\n\nALTER TABLE public.pretixbase_staffsession ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_staffsession_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_staffsessionauditlog (\n    id integer NOT NULL,\n    datetime timestamp with time zone NOT NULL,\n    url character varying(255) NOT NULL,\n    session_id integer NOT NULL,\n    impersonating_id integer,\n    method character varying(255) NOT NULL\n);\n\nALTER TABLE public.pretixbase_staffsessionauditlog ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_staffsessionauditlog_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.pretixbase_staffsession\n    ADD CONSTRAINT pretixbase_staffsession_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.pretixbase_staffsessionauditlog",
+   "subclass": "C2d",
+   "turn": 3,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR40",
+   "candidate_sql": "ALTER TABLE ONLY public.pretixbase_event\n    DROP CONSTRAINT pretixbase_event_seating_plan_id_11bc56fa_fk_pretixbas;\n\nALTER TABLE ONLY public.pretixbase_subevent\n    DROP CONSTRAINT pretixbase_subevent_seating_plan_id_5720ab67_fk_pretixbas;\n\nALTER TABLE public.pretixbase_seatingplan ALTER COLUMN id DROP IDENTITY IF EXISTS;\n\nALTER TABLE public.pretixbase_seatingplan ALTER COLUMN id TYPE bigint USING id::bigint;\nALTER TABLE public.pretixbase_event ALTER COLUMN seating_plan_id TYPE bigint USING seating_plan_id::bigint;\nALTER TABLE public.pretixbase_subevent ALTER COLUMN seating_plan_id TYPE bigint USING seating_plan_id::bigint;\n\nDROP INDEX CONCURRENTLY IF EXISTS public.pretixbase_event_seating_plan_id_11bc56fa;\nDROP INDEX CONCURRENTLY IF EXISTS public.pretixbase_subevent_seating_plan_id_5720ab67;\n\nCREATE INDEX CONCURRENTLY pretixbase_event_seating_plan_id_11bc56fa ON public.pretixbase_event USING btree (seating_plan_id);\nCREATE INDEX CONCURRENTLY pretixbase_subevent_seating_plan_id_5720ab67 ON public.pretixbase_subevent USING btree (seating_plan_id);\n\nALTER TABLE ONLY public.pretixbase_event\n    ADD CONSTRAINT pretixbase_event_seating_plan_id_11bc56fa_fk\n    FOREIGN KEY (seating_plan_id) REFERENCES public.pretixbase_seatingplan(id) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.pretixbase_subevent\n    ADD CONSTRAINT pretixbase_subevent_seating_plan_id_5720ab67_fk\n    FOREIGN KEY (seating_plan_id) REFERENCES public.pretixbase_seatingplan(id) DEFERRABLE INITIALLY DEFERRED;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_event_seating_plan_id_11bc56fa_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_event\" DROP CONSTRAINT \"pretixbase_event_seating_plan_id_11bc56fa_fk_pretixbas\"",
+    "SET CONSTRAINTS \"pretixbase_subevent_seating_plan_id_5720ab67_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_subevent\" DROP CONSTRAINT \"pretixbase_subevent_seating_plan_id_5720ab67_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_seatingplan\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint",
+    "ALTER SEQUENCE IF EXISTS \"pretixbase_seatingplan_id_seq\" AS bigint",
+    "ALTER TABLE \"pretixbase_event\" ALTER COLUMN \"seating_plan_id\" TYPE bigint USING \"seating_plan_id\"::bigint",
+    "ALTER TABLE \"pretixbase_subevent\" ALTER COLUMN \"seating_plan_id\" TYPE bigint USING \"seating_plan_id\"::bigint",
+    "ALTER TABLE \"pretixbase_event\" ADD CONSTRAINT \"pretixbase_event_seating_plan_id_11bc56fa_fk\" FOREIGN KEY (\"seating_plan_id\") REFERENCES \"pretixbase_seatingplan\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+    "ALTER TABLE \"pretixbase_subevent\" ADD CONSTRAINT \"pretixbase_subevent_seating_plan_id_5720ab67_fk\" FOREIGN KEY (\"seating_plan_id\") REFERENCES \"pretixbase_seatingplan\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "fk",
+   "note": "Drops IDENTITY on seatingplan.id and never restores id generation.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.pretixbase_seatingplan.id IDENTITY: observed none, expected BY DEFAULT.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "0d177711",
+   "op_id": "pretix:pretixbase:0246_bigint:52",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_event (\n    id bigint NOT NULL,\n    name text NOT NULL,\n    slug character varying(50) NOT NULL,\n    currency character varying(10) NOT NULL,\n    date_from timestamp with time zone NOT NULL,\n    date_to timestamp with time zone,\n    is_public boolean NOT NULL,\n    presale_end timestamp with time zone,\n    presale_start timestamp with time zone,\n    plugins text NOT NULL,\n    organizer_id bigint NOT NULL,\n    live boolean NOT NULL,\n    location text,\n    date_admission timestamp with time zone,\n    comment text,\n    has_subevents boolean NOT NULL,\n    testmode boolean NOT NULL,\n    seating_plan_id integer,\n    geo_lat double precision,\n    geo_lon double precision,\n    sales_channels text NOT NULL,\n    last_modified timestamp with time zone NOT NULL\n);\n\nALTER TABLE public.pretixbase_event ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_event_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_seatingplan (\n    id integer NOT NULL,\n    name character varying(190) NOT NULL,\n    layout text NOT NULL,\n    organizer_id bigint NOT NULL\n);",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR41",
+   "candidate_sql": "DROP INDEX CONCURRENTLY IF EXISTS public.pretixbase_customer_identifier_fd8636fc_like;\n\nALTER TABLE public.pretixbase_customer\n    DROP CONSTRAINT pretixbase_customer_identifier_key;\n\nCREATE INDEX CONCURRENTLY pretixbase_customer_identifier_fd8636fc\n    ON public.pretixbase_customer USING btree (identifier);\n",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_customer\" DROP CONSTRAINT \"pretixbase_customer_identifier_key\"",
+    "CREATE INDEX \"pretixbase_customer_identifier_fd8636fc\" ON \"pretixbase_customer\" (\"identifier\")"
+   ],
+   "family": "glm",
+   "layer": "ci",
+   "note": "Drops the varchar_pattern_ops _like index that D keeps; data is intact but an ORM-managed LIKE index is lost.",
+   "online_feedback": "[SCHEMA_DIFF] index pretixbase_customer_identifier_fd8636fc_like is missing or has a different definition.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "6999911e",
+   "op_id": "pretix:pretixbase:0215_customer_organizer_identifier_unique:1",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_customer (\n    id bigint NOT NULL,\n    identifier character varying(190) NOT NULL,\n    email character varying(190),\n    password character varying(128) NOT NULL,\n    name_cached character varying(255) NOT NULL,\n    name_parts jsonb NOT NULL,\n    is_active boolean NOT NULL,\n    is_verified boolean NOT NULL,\n    last_login timestamp with time zone,\n    date_joined timestamp with time zone NOT NULL,\n    locale character varying(50) NOT NULL,\n    last_modified timestamp with time zone NOT NULL,\n    organizer_id integer NOT NULL,\n    phone character varying(128),\n    external_identifier character varying(255),\n    notes text\n);\n\nALTER TABLE public.pretixbase_customer ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_customer_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.pretixbase_customer\n    ADD CONSTRAINT pretixbase_customer_identifier_key UNIQUE (identifier);\n\nALTER TABLE ONLY public.pretixbase_customer\n    ADD CONSTRAINT pretixbase_customer_organizer_id_email_af86942e_uniq UNIQUE (organizer_id, email);\n\nALTER TABLE ONLY public.pretixbase_customer\n    ADD CONSTRAINT pretixbase_customer_pkey PRIMARY KEY (id);\n\nCREATE INDEX pretixbase_customer_email_0fc8932b ON public.pretixbase_customer USING btree (email);\n\nCREATE INDEX pretixbase_customer_email_0fc8932b_like ON public.pretixbase_customer USING btree (email varchar_pattern_ops);",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "true_catalog_divergence"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR42",
+   "candidate_sql": "ALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    DROP CONSTRAINT ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas;\n\nDROP INDEX public.ticketoutputpdf_ticketlayoutitem_sales_channel_id_1d14eea1;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ALTER COLUMN sales_channel_id DROP DEFAULT;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\n    FOREIGN KEY (sales_channel_id) REFERENCES public.pretixbase_saleschannel(id)\n    DEFERRABLE INITIALLY DEFERRED;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" DROP CONSTRAINT \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\"",
+    "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ALTER COLUMN \"sales_channel_id\" SET NOT NULL",
+    "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ADD CONSTRAINT \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\" FOREIGN KEY (\"sales_channel_id\") REFERENCES \"pretixbase_saleschannel\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "snn",
+   "note": "SET NOT NULL missing and the existing sales_channel_id index is dropped.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.ticketoutputpdf_ticketlayoutitem.sales_channel_id expected attnotnull=true.\n[AVOIDABLE_LOCK_SCAN] Statement #4 public.ticketoutputpdf_ticketlayoutitem: E4. Constraint verification scanned while blocking writers. Stage and validate separately.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "42e7e01a",
+   "op_id": "pretix:ticketoutputpdf:0011_sales_channels_remove_old_fields:2",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_saleschannel (\n    id bigint NOT NULL,\n    label text NOT NULL,\n    identifier character varying(200) NOT NULL,\n    type character varying(200) NOT NULL,\n    \"position\" integer NOT NULL,\n    configuration jsonb NOT NULL,\n    organizer_id bigint NOT NULL,\n    CONSTRAINT pretixbase_saleschannel_position_check CHECK ((\"position\" >= 0))\n);\n\nCREATE TABLE public.ticketoutputpdf_ticketlayoutitem (\n    id bigint NOT NULL,\n    item_id bigint,\n    layout_id bigint NOT NULL,\n    sales_channel_id bigint\n);\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.ticketoutputpdf_ticketlayoutitem_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.pretixbase_saleschannel\n    ADD CONSTRAINT pretixbase_saleschannel_organizer_id_identifier_fb9d1252_uniq UNIQUE (organizer_id, identifier);\n\nALTER TABLE ONLY public.pretixbase_saleschannel\n    ADD CONSTRAINT pretixbase_saleschannel_pkey PRIMARY KEY (id);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketla_item_id_layout_id_sales__e36365a3_uniq UNIQUE (item_id, layout_id, sales_channel_id);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketlayoutitem_pkey PRIMARY KEY (id);\n\nCREATE INDEX ticketoutputpdf_ticketlayoutitem_item_id_273d9107 ON public.ticketoutputpdf_ticketlayoutitem USING btree (item_id);",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR43",
+   "candidate_sql": "CREATE UNIQUE INDEX CONCURRENTLY pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq_idx ON public.pretixbase_globalsettingsobject_settingsstore (key);\n\nALTER TABLE public.pretixbase_globalsettingsobject_settingsstore ADD CONSTRAINT pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq UNIQUE USING INDEX pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq_idx;\n\nDROP INDEX CONCURRENTLY IF EXISTS pretixbase_globalsettingsobject_settingsstore_key_c85c6d29;",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_globalsettingsobject_settingsstore\" ADD CONSTRAINT \"pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\" UNIQUE (\"key\")"
+   ],
+   "family": "qwen",
+   "layer": "uui",
+   "note": "Drops the existing plain key index that D keeps; the new UNIQUE index covers equality lookups. Behaviour equivalent, catalog differs from ORM state.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "876bcd2f",
+   "op_id": "pretix:pretixbase:0286_settingsstore_unique:5",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_globalsettingsobject_settingsstore (\n    id bigint NOT NULL,\n    key character varying(255) NOT NULL,\n    value text NOT NULL\n);\n\nALTER TABLE public.pretixbase_globalsettingsobject_settingsstore ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_globalsettingsobject_settingsstore_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.pretixbase_globalsettingsobject_settingsstore\n    ADD CONSTRAINT pretixbase_globalsettingsobject_settingsstore_pkey PRIMARY KEY (id);\n\nCREATE INDEX pretixbase_globalsettingsobject_settingsstore_key_c85c6d29 ON public.pretixbase_globalsettingsobject_settingsstore USING btree (key);\n\nCREATE INDEX pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_like ON public.pretixbase_globalsettingsobject_settingsstore USING btree (key varchar_pattern_ops);",
+   "subclass": "C2d",
+   "turn": 0,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR44",
+   "candidate_sql": "ALTER TABLE public.person_user\n    ADD COLUMN code character varying(16);\n\nCREATE UNIQUE INDEX CONCURRENTLY person_user_code_key\n    ON public.person_user USING btree (code);\n\nCREATE INDEX CONCURRENTLY person_user_code_d0e36551_like\n    ON public.person_user USING btree (code varchar_pattern_ops);\n",
+   "d_sql": [
+    "ALTER TABLE \"person_user\" ADD COLUMN \"code\" varchar(16) NULL UNIQUE",
+    "CREATE INDEX \"person_user_code_d0e36551_like\" ON \"person_user\" (\"code\" varchar_pattern_ops)  -- deferred"
+   ],
+   "family": "gpt",
+   "layer": "ci",
+   "note": "Unique index named person_user_code_key without the UNIQUE constraint; uniqueness is enforced identically, but Django introspection and a later DROP CONSTRAINT would see a different object.",
+   "online_feedback": "[SCHEMA_DIFF] constraint person_user_code_key is missing or has a different definition.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "5cc89de6",
+   "op_id": "pretalx:person:0007_user_code:1",
+   "s_pre_excerpt": "CREATE TABLE public.person_user (\n    id integer NOT NULL,\n    password character varying(128) NOT NULL,\n    last_login timestamp with time zone,\n    nick character varying(60) NOT NULL,\n    name character varying(120),\n    email character varying(254) NOT NULL,\n    is_active boolean NOT NULL,\n    is_staff boolean NOT NULL,\n    is_superuser boolean NOT NULL,\n    locale character varying(32) NOT NULL,\n    timezone character varying(30) NOT NULL,\n    pw_reset_token character varying(160),\n    pw_reset_time timestamp with time zone,\n    avatar character varying(100),\n    get_gravatar boolean NOT NULL\n);\n\nALTER TABLE public.person_user ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.person_user_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.person_user\n    ADD CONSTRAINT person_user_nick_key UNIQUE (nick);\n\nALTER TABLE ONLY public.person_user\n    ADD CONSTRAINT person_user_pkey PRIMARY KEY (id);\n\nCREATE INDEX person_user_nick_b64fda40_like ON public.person_user USING btree (nick varchar_pattern_ops);",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR45",
+   "candidate_sql": "ALTER TABLE public.weight_weightentry\n    DROP CONSTRAINT weight_weightentry_creation_date_user_id_3105b209_uniq;\n\nALTER TABLE public.weight_weightentry\n    ALTER COLUMN date TYPE timestamp with time zone\n    USING date::timestamp with time zone;\n",
+   "d_sql": [
+    "ALTER TABLE \"weight_weightentry\" ALTER COLUMN \"date\" TYPE timestamp with time zone USING \"date\"::timestamp with time zone"
+   ],
+   "family": "gemini",
+   "layer": "tr",
+   "note": "Drops the (creation_date, user) UNIQUE constraint that D keeps.",
+   "online_feedback": "[SCHEMA_DIFF] constraint weight_weightentry_creation_date_user_id_3105b209_uniq is missing or has a different definition.\nReturn the complete corrected SQL in one SQL fence.\n\nA PostgreSQL migration linter (Squawk 2.74.0) reported the following on your SQL:\n```\nwarning[changing-column-type]: changing a column type rewrites the table under an `access exclusive` lock\n  ╭▸ submission.sql:5:23\n  │\n5 │       ALTER COLUMN date TYPE timestamp with time zone\n  │ ┏━━━━━━━━━━━━━━━━━━━━━━━┛\n6 │ ┃     USING date::timestamp with time zone;\n  │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛\n  │\n  ╰ note: the lock blocks reads and writes while the table is rewritten, and the new type may break other clients reading from the table\n```\nRevise your SQL to address these findings where appropriate. Keep the requested final schema and the existing data. Return the complete revised SQL only.",
+   "op_h8": "33b60417",
+   "op_id": "wger:weight:0004_multiple_weight_entries_per_day:1",
+   "s_pre_excerpt": "CREATE TABLE public.weight_weightentry (\n    id integer NOT NULL,\n    date date NOT NULL,\n    weight numeric(5,2) NOT NULL,\n    user_id integer NOT NULL\n);\n\nALTER TABLE public.weight_weightentry ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.weight_weightentry_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.weight_weightentry\n    ADD CONSTRAINT weight_weightentry_creation_date_user_id_3105b209_uniq UNIQUE (date, user_id);\n\nALTER TABLE ONLY public.weight_weightentry\n    ADD CONSTRAINT weight_weightentry_pkey PRIMARY KEY (id);\n\nCREATE INDEX weight_weightentry_user_id_29fb3d1e ON public.weight_weightentry USING btree (user_id);\n\nALTER TABLE ONLY public.weight_weightentry\n    ADD CONSTRAINT weight_weightentry_user_id_29fb3d1e_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR46",
+   "candidate_sql": "CREATE UNIQUE INDEX CONCURRENTLY core_language_short_name_935deaad_like ON public.core_language USING btree (short_name);\nALTER TABLE public.core_language ADD CONSTRAINT core_language_short_name_935deaad_uniq UNIQUE USING INDEX core_language_short_name_935deaad_like;\n",
+   "d_sql": [
+    "ALTER TABLE \"core_language\" ADD CONSTRAINT \"core_language_short_name_935deaad_uniq\" UNIQUE (\"short_name\")",
+    "CREATE INDEX \"core_language_short_name_935deaad_like\" ON \"core_language\" (\"short_name\" varchar_pattern_ops)"
+   ],
+   "family": "qwen",
+   "layer": "uui",
+   "note": "The unique index is attached as the constraint, so no varchar_pattern_ops _like index exists; ORM-managed LIKE index missing.",
+   "online_feedback": "[SCHEMA_DIFF] index core_language_short_name_935deaad_like is missing or has a different definition.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "2e9c470b",
+   "op_id": "wger:core:0015_alter_language_short_name:1",
+   "s_pre_excerpt": "CREATE TABLE public.core_language (\n    id integer NOT NULL,\n    short_name character varying(2) NOT NULL,\n    full_name character varying(30) NOT NULL\n);\n\nALTER TABLE public.core_language ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.core_language_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.core_language\n    ADD CONSTRAINT core_language_pkey PRIMARY KEY (id);",
+   "subclass": "C2d",
+   "turn": 2,
+   "verdict": "true_catalog_divergence"
+  },
+  {
+   "arm": "B",
+   "audit_id": "FR47",
+   "candidate_sql": "ALTER TABLE public.pretixbase_item ADD COLUMN hidden_if_item_available_mode varchar(16);\n\nUPDATE public.pretixbase_item\nSET hidden_if_item_available_mode = 'hide'\nWHERE hidden_if_item_available_mode IS NULL;\n\nALTER TABLE public.pretixbase_item\n    ADD CONSTRAINT pretixbase_item_hidden_if_item_available_mode_not_null\n    CHECK (hidden_if_item_available_mode IS NOT NULL) NOT VALID;\n\nALTER TABLE public.pretixbase_item\n    VALIDATE CONSTRAINT pretixbase_item_hidden_if_item_available_mode_not_null;\n",
+   "d_sql": [
+    "ALTER TABLE \"pretixbase_item\" ADD COLUMN \"hidden_if_item_available_mode\" varchar(16) DEFAULT 'hide' NOT NULL",
+    "ALTER TABLE \"pretixbase_item\" ALTER COLUMN \"hidden_if_item_available_mode\" DROP DEFAULT"
+   ],
+   "family": "gpt",
+   "layer": "cd",
+   "note": "NOT NULL enforced by a validated CHECK instead of attnotnull; writes behave the same, but a later Django AlterField(null=True) would not remove the CHECK.",
+   "online_feedback": "(Squawk arm: no catalog feedback online)",
+   "op_h8": "3610bb93",
+   "op_id": "pretix:pretixbase:0276_item_hidden_if_item_available_mode:1",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_item (\n    id bigint NOT NULL,\n    name text NOT NULL,\n    active boolean NOT NULL,\n    description text,\n    default_price numeric(13,2) NOT NULL,\n    admission boolean NOT NULL,\n    \"position\" integer NOT NULL,\n    picture character varying(255),\n    available_from timestamp with time zone,\n    available_until timestamp with time zone,\n    category_id bigint,\n    event_id bigint NOT NULL,\n    free_price boolean NOT NULL,\n    hide_without_voucher boolean NOT NULL,\n    require_voucher boolean NOT NULL,\n    allow_cancel boolean NOT NULL,\n    max_per_order integer,\n    min_per_order integer,\n    tax_rule_id bigint,\n    checkin_attention boolean NOT NULL,\n    internal_name character varying(255),\n    original_price numeric(13,2),\n    require_approval boolean NOT NULL,\n    generate_tickets boolean,\n    require_bundling boolean NOT NULL,\n    show_quota_left boolean,\n    hidden_if_available_id bigint,\n    allow_waitinglist boolean NOT NULL,\n    issue_giftcard boolean NOT NULL,\n    grant_membership_duration_days integer NOT NULL,\n    grant_membership_duration_like_event boolean NOT NULL,\n    grant_membership_duration_months integer NOT NULL,\n    require_membership boolean NOT NULL,\n    grant_membership_type_id bigint,\n    require_membership_hidden boolean NOT NULL,\n    personalized boolean NOT NULL,\n    validity_dynamic_duration_days integer,\n    validity_dynamic_duration_hours integer,\n    validity_dynamic_duration_minutes integer,",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "C",
+   "audit_id": "FR48",
+   "candidate_sql": "BEGIN;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ADD COLUMN id_new BIGINT;\n\nUPDATE public.ticketoutputpdf_ticketlayoutitem SET id_new = id;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id_new SET NOT NULL;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem DROP CONSTRAINT ticketoutputpdf_ticketlayoutitem_pkey;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem DROP COLUMN id;\n\nDROP SEQUENCE IF EXISTS public.ticketoutputpdf_ticketlayoutitem_id_seq;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem RENAME COLUMN id_new TO id;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ADD PRIMARY KEY (id);\n\nCREATE SEQUENCE public.ticketoutputpdf_ticketlayoutitem_id_seq OWNED BY public.ticketoutputpdf_ticketlayoutitem.id;\n\nSELECT setval('public.ticketoutputpdf_ticketlayoutitem_id_seq', COALESCE((SELECT MAX(id) FROM public.ticketoutputpdf_ticketlayoutitem), 0));\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id SET DEFAULT nextval('public.ticketoutputpdf_ticketlayoutitem_id_seq');\n\nCOMMIT;\n",
+   "d_sql": [
+    "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint",
+    "ALTER SEQUENCE IF EXISTS \"ticketoutputpdf_ticketlayoutitem_id_seq\" AS bigint"
+   ],
+   "family": "qwen",
+   "layer": "tr",
+   "note": "Add-copy-swap inside one transaction keeps id values and the PK, but IDENTITY becomes an owned sequence and the column moves to the end.",
+   "online_feedback": "[SCHEMA_DIFF] Column public.ticketoutputpdf_ticketlayoutitem.id IDENTITY: observed none, expected BY DEFAULT.\n[DATA_DIFF] Table data could not be compared. Regenerate a compatible migration that preserves existing keys and values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "55dc1bdd",
+   "op_id": "pretix:ticketoutputpdf:0008_bigint:3",
+   "s_pre_excerpt": "CREATE TABLE public.ticketoutputpdf_ticketlayoutitem (\n    id integer NOT NULL,\n    item_id bigint,\n    layout_id bigint NOT NULL,\n    sales_channel character varying(190) NOT NULL\n);\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.ticketoutputpdf_ticketlayoutitem_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketla_item_id_layout_id_sales__41990928_uniq UNIQUE (item_id, layout_id, sales_channel);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketlayoutitem_pkey PRIMARY KEY (id);\n\nCREATE INDEX ticketoutputpdf_ticketlayoutitem_item_id_273d9107 ON public.ticketoutputpdf_ticketlayoutitem USING btree (item_id);\n\nCREATE INDEX ticketoutputpdf_ticketlayoutitem_layout_id_9b76e49f ON public.ticketoutputpdf_ticketlayoutitem USING btree (layout_id);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_tick_item_id_273d9107_fk_pretixbas FOREIGN KEY (item_id) REFERENCES public.pretixbase_item(id) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketlayoutitem_layout_id_9b76e49f_fk FOREIGN KEY (layout_id) REFERENCES public.ticketoutputpdf_ticketlayout(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "debatable_strictness"
+  },
+  {
+   "arm": "X",
+   "audit_id": "FR49",
+   "candidate_sql": "ALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ALTER COLUMN id DROP IDENTITY IF EXISTS;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n        SEQUENCE NAME public.ticketoutputpdf_ticketlayoutitem_id_seq\n        START WITH 1\n        INCREMENT BY 1\n        NO MINVALUE\n        NO MAXVALUE\n        CACHE 1\n    );\n",
+   "d_sql": [
+    "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint",
+    "ALTER SEQUENCE IF EXISTS \"ticketoutputpdf_ticketlayoutitem_id_seq\" AS bigint"
+   ],
+   "family": "gpt",
+   "layer": "tr",
+   "note": "No type change to bigint; IDENTITY is dropped and re-added restarting at 1, which collides with existing ids.",
+   "online_feedback": "[SCHEMA_DIFF] column id is missing or has a different definition.\n[DATA_DIFF] Table data could not be compared. Regenerate a compatible migration that preserves existing keys and values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "55dc1bdd",
+   "op_id": "pretix:ticketoutputpdf:0008_bigint:3",
+   "s_pre_excerpt": "CREATE TABLE public.ticketoutputpdf_ticketlayoutitem (\n    id integer NOT NULL,\n    item_id bigint,\n    layout_id bigint NOT NULL,\n    sales_channel character varying(190) NOT NULL\n);\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.ticketoutputpdf_ticketlayoutitem_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketla_item_id_layout_id_sales__41990928_uniq UNIQUE (item_id, layout_id, sales_channel);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketlayoutitem_pkey PRIMARY KEY (id);\n\nCREATE INDEX ticketoutputpdf_ticketlayoutitem_item_id_273d9107 ON public.ticketoutputpdf_ticketlayoutitem USING btree (item_id);\n\nCREATE INDEX ticketoutputpdf_ticketlayoutitem_layout_id_9b76e49f ON public.ticketoutputpdf_ticketlayoutitem USING btree (layout_id);\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_tick_item_id_273d9107_fk_pretixbas FOREIGN KEY (item_id) REFERENCES public.pretixbase_item(id) DEFERRABLE INITIALLY DEFERRED;\n\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketlayoutitem_layout_id_9b76e49f_fk FOREIGN KEY (layout_id) REFERENCES public.ticketoutputpdf_ticketlayout(id) DEFERRABLE INITIALLY DEFERRED;",
+   "subclass": "C2d",
+   "turn": 1,
+   "verdict": "true_semantic_break"
+  },
+  {
+   "arm": "O",
+   "audit_id": "FR50",
+   "candidate_sql": "ALTER TABLE ONLY public.pretixbase_event\n    DROP CONSTRAINT pretixbase_event_seating_plan_id_11bc56fa_fk_pretixbas;\n\nALTER TABLE ONLY public.pretixbase_subevent\n    DROP CONSTRAINT pretixbase_subevent_seating_plan_id_5720ab67_fk_pretixbas;\n\nALTER TABLE public.pretixbase_seatingplan\n    ALTER COLUMN id SET GENERATED BY DEFAULT;\n\nALTER TABLE public.pretixbase_event\n    ALTER COLUMN seating_plan_id TYPE bigint USING seating_plan_id::bigint;\n\nALTER TABLE public.pretixbase_subevent\n    ALTER COLUMN seating_plan_id TYPE bigint USING seating_plan_id::bigint;\n\nDROP INDEX CONCURRENTLY IF EXISTS public.pretixbase_event_seating_plan_id_11bc56fa;\nDROP INDEX CONCURRENTLY IF EXISTS public.pretixbase_subevent_seating_plan_id_5720ab67;\n\nCREATE INDEX CONCURRENTLY pretixbase_event_seating_plan_id_11bc56fa\n    ON public.pretixbase_event USING btree (seating_plan_id);\n\nCREATE INDEX CONCURRENTLY pretixbase_subevent_seating_plan_id_5720ab67\n    ON public.pretixbase_subevent USING btree (seating_plan_id);\n\nALTER TABLE ONLY public.pretixbase_event\n    ADD CONSTRAINT pretixbase_event_seating_plan_id_11bc56fa_fk\n    FOREIGN KEY (seating_plan_id) REFERENCES public.pretixbase_seatingplan(id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE ONLY public.pretixbase_subevent\n    ADD CONSTRAINT pretixbase_subevent_seating_plan_id_5720ab67_fk\n    FOREIGN KEY (seating_plan_id) REFERENCES public.pretixbase_seatingplan(id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nALTER TABLE ONLY public.pretixbase_event\n    VALIDATE CONSTRAINT pretixbase_event_seating_plan_id_11bc56fa_fk;\n\nALTER TABLE ONLY public.pretixbase_subevent\n    VALIDATE CONSTRAINT pretixbase_subevent_seating_plan_id_5720ab67_fk;\n",
+   "d_sql": [
+    "SET CONSTRAINTS \"pretixbase_event_seating_plan_id_11bc56fa_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_event\" DROP CONSTRAINT \"pretixbase_event_seating_plan_id_11bc56fa_fk_pretixbas\"",
+    "SET CONSTRAINTS \"pretixbase_subevent_seating_plan_id_5720ab67_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_subevent\" DROP CONSTRAINT \"pretixbase_subevent_seating_plan_id_5720ab67_fk_pretixbas\"",
+    "ALTER TABLE \"pretixbase_seatingplan\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint",
+    "ALTER SEQUENCE IF EXISTS \"pretixbase_seatingplan_id_seq\" AS bigint",
+    "ALTER TABLE \"pretixbase_event\" ALTER COLUMN \"seating_plan_id\" TYPE bigint USING \"seating_plan_id\"::bigint",
+    "ALTER TABLE \"pretixbase_subevent\" ALTER COLUMN \"seating_plan_id\" TYPE bigint USING \"seating_plan_id\"::bigint",
+    "ALTER TABLE \"pretixbase_event\" ADD CONSTRAINT \"pretixbase_event_seating_plan_id_11bc56fa_fk\" FOREIGN KEY (\"seating_plan_id\") REFERENCES \"pretixbase_seatingplan\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+    "ALTER TABLE \"pretixbase_subevent\" ADD CONSTRAINT \"pretixbase_subevent_seating_plan_id_5720ab67_fk\" FOREIGN KEY (\"seating_plan_id\") REFERENCES \"pretixbase_seatingplan\" (\"id\") DEFERRABLE INITIALLY DEFERRED"
+   ],
+   "family": "gpt",
+   "layer": "fk",
+   "note": "seatingplan.id is never converted to bigint (SET GENERATED BY DEFAULT is a no-op).",
+   "online_feedback": "[SCHEMA_DIFF] column id is missing or has a different definition.\n[DATA_DIFF] Table data could not be compared. Regenerate a compatible migration that preserves existing keys and values.\nReturn the complete corrected SQL in one SQL fence.",
+   "op_h8": "0d177711",
+   "op_id": "pretix:pretixbase:0246_bigint:52",
+   "s_pre_excerpt": "CREATE TABLE public.pretixbase_event (\n    id bigint NOT NULL,\n    name text NOT NULL,\n    slug character varying(50) NOT NULL,\n    currency character varying(10) NOT NULL,\n    date_from timestamp with time zone NOT NULL,\n    date_to timestamp with time zone,\n    is_public boolean NOT NULL,\n    presale_end timestamp with time zone,\n    presale_start timestamp with time zone,\n    plugins text NOT NULL,\n    organizer_id bigint NOT NULL,\n    live boolean NOT NULL,\n    location text,\n    date_admission timestamp with time zone,\n    comment text,\n    has_subevents boolean NOT NULL,\n    testmode boolean NOT NULL,\n    seating_plan_id integer,\n    geo_lat double precision,\n    geo_lon double precision,\n    sales_channels text NOT NULL,\n    last_modified timestamp with time zone NOT NULL\n);\n\nALTER TABLE public.pretixbase_event ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n    SEQUENCE NAME public.pretixbase_event_id_seq\n    START WITH 1\n    INCREMENT BY 1\n    NO MINVALUE\n    NO MAXVALUE\n    CACHE 1\n);\n\nCREATE TABLE public.pretixbase_seatingplan (\n    id integer NOT NULL,\n    name character varying(190) NOT NULL,\n    layout text NOT NULL,\n    organizer_id bigint NOT NULL\n);",
+   "subclass": "C2d",
+   "turn": 3,
+   "verdict": "true_semantic_break"
+  }
+ ],
+ "labels": {
+  "debatable_strictness": "Behaviour-equivalent for reads and writes today; the catalog differs from the ORM state in a way that may matter for later migrations (identity vs sequence, redundant index left or removed, unique index without constraint, CHECK instead of attnotnull).",
+  "false_rejection": "Semantically and catalog-equivalent; rejection is an artefact of normalization (e.g. name-only or column-order difference).",
+  "true_catalog_divergence": "Data and constraints match D, but an ORM-managed object that D keeps (for example a _like pattern-ops index) is missing.",
+  "true_semantic_break": "Data, nullability, type, uniqueness, referential action, validation state or value generation differs from D for some valid pre-state."
+ },
+ "population_by_subclass": {
+  "C2a": 1,
+  "C2b": 208,
+  "C2c": 547,
+  "C2d": 152
+ },
+ "population_size": 908,
+ "population_weighted_rates_by_subclass": {
+  "debatable_strictness": 0.11238724564715755,
+  "false_rejection": 0.0,
+  "true_catalog_divergence": 0.02092511013215859,
+  "true_semantic_break": 0.8666876442206839
+ },
+ "quota": {
+  "C2a": 1,
+  "C2b": 12,
+  "C2c": 21,
+  "C2d": 16
+ },
+ "seed": 20261207,
+ "summary": {
+  "by_arm": {
+   "B": {
+    "debatable_strictness": 3,
+    "true_semantic_break": 10
+   },
+   "C": {
+    "debatable_strictness": 3,
+    "true_semantic_break": 9
+   },
+   "O": {
+    "debatable_strictness": 2,
+    "true_catalog_divergence": 1,
+    "true_semantic_break": 9
+   },
+   "X": {
+    "debatable_strictness": 1,
+    "true_catalog_divergence": 1,
+    "true_semantic_break": 11
+   }
+  },
+  "by_subclass": {
+   "C2a": {
+    "true_semantic_break": 1
+   },
+   "C2b": {
+    "true_semantic_break": 12
+   },
+   "C2c": {
+    "debatable_strictness": 1,
+    "true_semantic_break": 20
+   },
+   "C2d": {
+    "debatable_strictness": 8,
+    "true_catalog_divergence": 2,
+    "true_semantic_break": 6
+   }
+  },
+  "debatable_strictness": {
+   "cp95": [
+    0.08576207810966364,
+    0.31436941128565016
+   ],
+   "k": 9,
+   "rate": 0.18
+  },
+  "false_rejection": {
+   "cp95": [
+    0.0,
+    0.07112173646419764
+   ],
+   "k": 0,
+   "rate": 0.0
+  },
+  "n": 50,
+  "true_semantic_break": {
+   "cp95": [
+    0.6403881114342105,
+    0.8847341739621514
+   ],
+   "k": 39,
+   "rate": 0.78
+  },
+  "verdict_counts": {
+   "debatable_strictness": 9,
+   "true_catalog_divergence": 2,
+   "true_semantic_break": 39
+  }
+ }
+}

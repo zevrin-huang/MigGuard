@@ -1,0 +1,13 @@
+# Offline figure regeneration dependencies (Python >= 3.10).
+# Note: verify_reproducibility.py and eval_harness/audits/score_3family_audit.py
+# require only the Python standard library.
+matplotlib>=3.8
+numpy>=1.26
+PyMuPDF>=1.24
+
+# Optional dependencies referenced by live PostgreSQL / reference harness scripts
+# under src/ and eval_harness/ (see README.md §Scope of This Release):
+# psycopg[binary]>=3.1
+# psycopg2-binary>=2.9
+# pglast>=6.0
+# scipy>=1.11

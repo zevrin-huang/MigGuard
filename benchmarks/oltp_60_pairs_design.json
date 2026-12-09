@@ -1,0 +1,1075 @@
+{
+  "seed": 20261206,
+  "A": [
+    {
+      "stratum": "snn",
+      "op_id": "healthchecks:accounts:0022_auto_20190114_0857:1",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "abfb097ef7359f0d51a4b92bfee39be3822a13d38521c09ef1d91479dc168597",
+        "sql_sha256": "89a535df9746921f26d8edf9354ca10ec52b98f0ae47476dbb60b0537c78d462"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "98aef14ca9b7a0fdf5145ad15da0bbe2179da2261aeeac19e0082346cff5fe74",
+        "archive_sha256": "8c104bbaed91070ba8d864ce96e2d36c77547b67a686a8326fc5a0fed0e37dbf",
+        "sql_sha256": "ab9de5e5dfd435e94cb43dd516921e7175460a19f9e6646fd752f39fe5c571c5"
+      }
+    },
+    {
+      "stratum": "snn",
+      "op_id": "pretix:ticketoutputpdf:0011_sales_channels_remove_old_fields:2",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "d3b3d0eea60cbe0998a27c44dc99c3343ff36f2369c993db080b9918ee25c072",
+        "sql_sha256": "b2dd6d3f13af34b127d9ae79b84e9b63505f8c97b6a1a1cc7b7bbea44fdfebe2"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "c44a826f33ddd77ef730b1a557ba4c7e0cbae086da116e8cceb43261916fca5d",
+        "archive_sha256": "5536a910d78516cd445e4a882ee3baf2a61b60cdf6aa834741eb33b5566ce57c",
+        "sql_sha256": "30742a02ec02d604645fc1fb7ed1d13cc729645cd165395685ddb605cf61db78"
+      }
+    },
+    {
+      "stratum": "snn",
+      "op_id": "pretix:pretixbase:0303_alter_order_organizer_alter_orderposition_organizer:4",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "8930f8fee2f0f60a60eb025ae9470174998809a8bce25b0657bee47edc25a21d",
+        "sql_sha256": "d464b01a3a8488df6ae6c8632a1f150da4ffc5048d89c9aef6c2930e744248b3"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "c44a826f33ddd77ef730b1a557ba4c7e0cbae086da116e8cceb43261916fca5d",
+        "archive_sha256": "e2f527fbd7320953461a319725e34b3864c6be721854c4b0f4e35fee877efb7a",
+        "sql_sha256": "fafa4a17ac0054e563013c95d8960f72b4afb9b17092625a792811c21d0cfad7"
+      }
+    },
+    {
+      "stratum": "snn",
+      "op_id": "wger:exercises:0040_alter_exercise_license_author_and_more:8",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 3,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "0bff1944b3d780e37b2f1b324ba5cd7c2e99773d1fb0bcd3ef27c4e5af265c86",
+        "sql_sha256": "1b06f87c1d0e757cabc64ab816f6b0c7e0ca93bcf7dfe97fe641f68396eb8466"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 1,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "4be13a0faa0daf9f84619d9079539df8151e0383472ca07d83b46cde44a9b54b",
+        "sql_sha256": "5fc70594669083ace2e6f5d1d620317b8a7712f632384128e9541938fc6b7449"
+      }
+    },
+    {
+      "stratum": "uui",
+      "op_id": "pretalx:submission:0096_speakerprofile_finalize:1",
+      "family": "glm-5.3-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "354e300543fef8f3be7b1f29163d08d1d9e01a55970c51bcaa0eef90ac2a85d9",
+        "archive_sha256": "861242482afbe3c642b1da5671553b7333ec546a615b052bb00f21bc3ddb6132",
+        "sql_sha256": "f85e45b44078d0883f22ac70e10866920448e5f714b6ef4659e5d5ec3e560e93"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3"
+        ],
+        "configuration": "908bd34b870ffcdb921398d1b5926a512903e0e974ca0b4b14fb129ac486800e",
+        "archive_sha256": "06c675edfd0855c711474f85f7cd0219aac490e2491ec9a8ecea35ab7b8dd437",
+        "sql_sha256": "762d6ee4c6560f83fde34592e46ca9314efc4d295171f23ad09d72efb6a4e265"
+      }
+    },
+    {
+      "stratum": "uui",
+      "op_id": "healthchecks:accounts:0032_auto_20200819_0757:1",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "459841cce3ef8e3d3788c1e068c0b2e6944ed6d0642f09d32513dca821e1eb94",
+        "sql_sha256": "e3beddfc54d7c04ed4bb487ee2bfdd52873cd93bfc479af316d91833599be90c"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3"
+        ],
+        "configuration": "c44a826f33ddd77ef730b1a557ba4c7e0cbae086da116e8cceb43261916fca5d",
+        "archive_sha256": "edb202f6081f74321d8f43d672e6bee35a64d83f5c733b9ca7ab207f65f4a4e6",
+        "sql_sha256": "e21f3cefcc07edd405be6fa36497a3f8eb8a37f82ee308ae3125751ea7f6afed"
+      }
+    },
+    {
+      "stratum": "uui",
+      "op_id": "pretix:pretixbase:0286_settingsstore_unique:5",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "4e1f5c0f0803b7f7cbb81fc72438e0503d2c71ad4b7be6a97ec64ab3b893587a",
+        "sql_sha256": "e6dfa0a187800be92cc6796d2a1ab8941a7207e116ee13b9ce0b9656847df92c"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3"
+        ],
+        "configuration": "b39285c8c51994a814c7d5823671f81d22f98264bb0ce9a954c3318d830acb2d",
+        "archive_sha256": "21b144065389471720b65c1543cd38883eb4bf08ed4ed36944e7f91d29bddb5e",
+        "sql_sha256": "48fe148347f41c40dd1394f96eec2e12138163862b766ead2dc36fb26604ab05"
+      }
+    },
+    {
+      "stratum": "uui",
+      "op_id": "pretix:pretixbase:0306_alter_eventmetaproperty_unique_together:1",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "1ab1c25fdc45720baeb4c6a68a0cb9e6cfb7cbfc26c5861cc485b2101389ace2",
+        "sql_sha256": "5b5836dfb9c3e77fef95c96e5fc67db4e51c8e52516507deb8bc23f0bf812446"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3"
+        ],
+        "configuration": "c44a826f33ddd77ef730b1a557ba4c7e0cbae086da116e8cceb43261916fca5d",
+        "archive_sha256": "f093592765d8c2f455893a23994af98487eadc5bccaef0977c94ffadbb60447d",
+        "sql_sha256": "1ab24dd8c35539062d83e6103d7ae358407e2bfa993e83abe26d9c0a742fe7d5"
+      }
+    },
+    {
+      "stratum": "fk",
+      "op_id": "wger:nutrition:0035_add_uuids:37",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "c9bbcc8b0a5b849fb2116ce37f1938941ab96674c56025338afa3533e723e8a9",
+        "sql_sha256": "8bb037dc3e475961efbec7d6038263732afbce30211f97e68305236779ddbcab"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3",
+          "E4"
+        ],
+        "configuration": "98aef14ca9b7a0fdf5145ad15da0bbe2179da2261aeeac19e0082346cff5fe74",
+        "archive_sha256": "da4408ebc5c8dd47517346b9a058c69c78085b78d22cc30309d4d428d453af24",
+        "sql_sha256": "2d4c09ba3126594cfbaae001d60e315fcbb3d55e882ebb71ed910b4c9a08e30f"
+      }
+    },
+    {
+      "stratum": "fk",
+      "op_id": "pretalx:submission:0096_speakerprofile_finalize:7",
+      "family": "gpt-5.4-mini",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "de43645e018b07871de6d41db9c7f9a34f6c813e4ab28913e282930c0e3cc329",
+        "archive_sha256": "5b44d3bd07c0086b70d44f78ba5fc37c4b41e682c05691533e01193d4672b3b8",
+        "sql_sha256": "b89e07c142c0b118afccf23be7365e9752299009110273defa27727b707d5b3f"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3",
+          "E4"
+        ],
+        "configuration": "7f22776fdb190fb0ae6da2a29bdfbe99e6f51acfb21b8f8602b188b69f7f7f7a",
+        "archive_sha256": "c867d018d178aa37b76aabe288a434dfe6de390e06edaafb07d2238e02fdbcaf",
+        "sql_sha256": "eb0e6902ebd2a9af1cc22a750481671bdee80f1935f499323cbd9dfff227956e"
+      }
+    },
+    {
+      "stratum": "fk",
+      "op_id": "pretalx:mail:0007_auto_20190327_2241:1",
+      "family": "gpt-5.4-mini",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "de43645e018b07871de6d41db9c7f9a34f6c813e4ab28913e282930c0e3cc329",
+        "archive_sha256": "2c7cce96dea3b81457be84277e81b664ef8a042f77efed67dd8b3e7571a3f7ac",
+        "sql_sha256": "393cd32222f7337f9ba70939e8953b1c864f6fe36e141ba9b084e37b772364ec"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E4"
+        ],
+        "configuration": "7f22776fdb190fb0ae6da2a29bdfbe99e6f51acfb21b8f8602b188b69f7f7f7a",
+        "archive_sha256": "69d36d09970c930a45a2f302c232e10e1e1d4a22ca8a162ceb75d144a60dba71",
+        "sql_sha256": "dd7501a2d65e7d23829e819786e5e3f24abc26b43e05c005c7ba4c13b4b198e1"
+      }
+    },
+    {
+      "stratum": "ci",
+      "op_id": "pretalx:submission:0094_migrate_to_speakerprofile:1",
+      "family": "glm-5.3-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "354e300543fef8f3be7b1f29163d08d1d9e01a55970c51bcaa0eef90ac2a85d9",
+        "archive_sha256": "c4d6845f7b93a61cf83b69d2eee8254e2f294e6e1f635426fe814f98feead1cb",
+        "sql_sha256": "d28052b633e6f6bd37c0da1f5c99e80f553eca3e760b685c7c1f9f87ae9c9006"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3",
+          "E4"
+        ],
+        "configuration": "908bd34b870ffcdb921398d1b5926a512903e0e974ca0b4b14fb129ac486800e",
+        "archive_sha256": "fede86bed1616d0a1244bae6a13cca8c71ed7a57211d7f271ba97003b853b5ef",
+        "sql_sha256": "6f0d77caff933223ec44e3d391ac54838d48f3c27cf44770f808cef01acf1941"
+      }
+    },
+    {
+      "stratum": "ci",
+      "op_id": "pretix:pretixbase:0234_total_ordering:8",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "6bf8c2029ba76662e6910eec21d3b518e94113aa2b8653e9361e1e37cae2bbda",
+        "sql_sha256": "d024b3be6a70091d65b93cbf62fbde9f2c07a059d527e4eba30c7a6198dabff4"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E3"
+        ],
+        "configuration": "c44a826f33ddd77ef730b1a557ba4c7e0cbae086da116e8cceb43261916fca5d",
+        "archive_sha256": "778d9b2a0578b8ba606cb7c644057c582b617bc3f3c5016536c8fe35bc7befb6",
+        "sql_sha256": "73bd1fb1ae3f62f89a3902af22272569964e082fad04214fc408d5997ab14e64"
+      }
+    },
+    {
+      "stratum": "ci",
+      "op_id": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:15",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "85dda690d40ce88badb098b1a191a49da53cc901797284a3bf990184f828da9b",
+        "sql_sha256": "9d1bb16609f23481d63f96adc39071d2cbe349f72f8cd7d764a86715e1de68e0"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "64e219c56a8b86ab2ae58ac4cb904689a8ff83e850986de0687c77293b7800d9",
+        "sql_sha256": "3051a756b3310efe276247da55f594817ff97df067c49b624be6bc558a3556ca"
+      }
+    },
+    {
+      "stratum": "tn",
+      "op_id": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:36",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "e993bd6b6ef1ad6eb056cad84c9279b66d3cd8ca6eb5ec39841ba9b439b702b7",
+        "sql_sha256": "210704e69b186c532bb8f05c57d0d2acc65cfa20b4b7ff8ed484d90fee6e5ba5"
+      },
+      "comparison": {
+        "arm": "B",
+        "turn": 1,
+        "class": "C3",
+        "events": [
+          "E2"
+        ],
+        "configuration": "02ec55734e78c31412242b726cef0d536d9c4543a8d27388d415cf2b6c240b1c",
+        "archive_sha256": "552f4f91ac611537acbf7ca802598f8925ecbd20588f473e9139f11c09bf2745",
+        "sql_sha256": "8d78f8c6660ddb1f13761be510dffb821b0e8d911171c12897772b49b8b7e025"
+      }
+    },
+    {
+      "stratum": "tn",
+      "op_id": "pretix:pretixbase:0235_auto_20230316_2023:13",
+      "family": "glm-5.3-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "354e300543fef8f3be7b1f29163d08d1d9e01a55970c51bcaa0eef90ac2a85d9",
+        "archive_sha256": "86f7e95e7074d9c07dfde06013332c61d4e7c73f6ae8c9501608a3a001167e7d",
+        "sql_sha256": "842c8db4adaa67663564781439fe13b3e1db0cecb2c324234eecaa156b8d79f8"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 3,
+        "class": "C3",
+        "events": [
+          "E2"
+        ],
+        "configuration": "70629cc0e3ee95443c57f939a51b20085934d04b6ff2cc8a9ade7f4c0342918f",
+        "archive_sha256": "04ea41d3129228207c49db7eb0346f5a2592e288afd1456e991045b41e630ffa",
+        "sql_sha256": "e1ff3a4996f641d5754ff30cc2a89993901bbf64ff410550f497514a4f692e80"
+      }
+    },
+    {
+      "stratum": "tn",
+      "op_id": "pretalx:submission:0072_alter_reviewscore_label:1",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "b120e5522beb28b9a3ceb6e7ed8eee29c392dafc60281c0dee4081394ae08631",
+        "sql_sha256": "88ea869a1acf0c4301aecc7b641b5d7e9a90bbf7a2c20fa04cd1e6a95707ab65"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 1,
+        "class": "C3",
+        "events": [
+          "E2"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "a83870282b37aff009f951c907a9f427e983bf14f2a2a11832edb4e2d43cd1c9",
+        "sql_sha256": "499a7985111aab516a96be6226cfc006ae41543a1139aff030c63a93d16ef9b4"
+      }
+    },
+    {
+      "stratum": "tn",
+      "op_id": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:46",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "d969e25defbd4de046872edc0fa2ef56df1116ab859c8ee8ed8be5538744f858",
+        "sql_sha256": "9ddb1da201cc6689671414187b737ff9318050dd492e2e1c32ce8d92338a8df7"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 2,
+        "class": "C3",
+        "events": [
+          "E2"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "cdbd1dbe7b22e9c653ce7ecc10ba8372727495cd0a9d336b304cda43741ae567",
+        "sql_sha256": "e998ef344f867af1fc123b25837c07f06055f95ea169db2f32323062d5c52553"
+      }
+    },
+    {
+      "stratum": "tr",
+      "op_id": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "51e314dfc15a5c36872be976f04fb849b714ee8b63744f92541e8d35e019fb8a",
+        "sql_sha256": "69416ae0d2e079c784cdfcf24f849a4401ad4b0a7083473bc733f104590199c1"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 3,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "250fc55b4c55acde9753704b692a66b414b92391d78048334f692f5a021e5f1e",
+        "sql_sha256": "025963cc501355d89db1d31780c7d32eb82fcee3e49b731e75e767980bfc5850"
+      }
+    },
+    {
+      "stratum": "tr",
+      "op_id": "pretix:pretixbase:0304_tax_rate_decimals:2",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 3,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "f4fdd6a2795e6bdc245d7af950365593778520b76c3d4b45ab458a0dc81d79e0",
+        "sql_sha256": "7872a11e7563c897ffa598e6b914c1d4c182b8e6fcc847f7e1a7629f5c722520"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "fad24b673e6e3ad2763894986aae1930aed9335c857b5e5165fff84e41894f7d",
+        "sql_sha256": "2003068ff2ad7074a49cbe23e4126407e4ecffe374eaa714aa2cd567d2cecf69"
+      }
+    },
+    {
+      "stratum": "tr",
+      "op_id": "pretalx:submission:0068_alter_reviewscore_value:1",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "9ebe6578db452115df281062dbc0431e44a062c78065bfd351a632301f0c2c21",
+        "sql_sha256": "05138077eba5eedb4752e5e73cee54d12dd155f2b0bd455ee7f14c4c4b54e5d6"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "bf8b5cb58d7b7e51b5d76b5d3fabf3a24ed005f6e4607dbf29096b855832158a",
+        "sql_sha256": "60796cdfcded040e6f592ec1d5a94ae8b0db67438395970ab43925f713d75f32"
+      }
+    },
+    {
+      "stratum": "tr",
+      "op_id": "wger:nutrition:0004_auto_20200819_2310:1",
+      "family": "gpt-5.4-mini",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "de43645e018b07871de6d41db9c7f9a34f6c813e4ab28913e282930c0e3cc329",
+        "archive_sha256": "85aa9ad8e678499dd585b181b20e3c68a05120e1f1e34bd65621611734d7a8bb",
+        "sql_sha256": "07c69270ecf544c0d24183eb762e2484f8275d9568b4da0a5945953d014c28c5"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 2,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "3996dc2b01c7297c41570e56f9bb84df9310db868ee98c23606ec48fe0aabe6d",
+        "archive_sha256": "0312364c5c12d5a94cda18a7bc8e20d942c2141e1148db8b742e8c02684f37ef",
+        "sql_sha256": "4f875871dc848738e4c18654acb3bfa513119d5453986a45f6d7bef4384ab95f"
+      }
+    },
+    {
+      "stratum": "cd",
+      "op_id": "pretix:pretixbase:0241_itemmetaproperties_required_values:2",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "6c4c0d3a0999580e6cc6abd06d221ba09c42618258141ca5e7973edaf408281b",
+        "sql_sha256": "17db52271b9e7af4ebe0b93a132f424fcbeb4b10e85daaed1d63f2ce72967017"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 1,
+        "class": "C3",
+        "events": [
+          "E2",
+          "E5"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "b97d111bda5c4f93c151d47fe8ce07b9afa45c7a506d013bc35525e949be73e7",
+        "sql_sha256": "f77fbbc41c57962b21419248dcff51120a3d515a94c0df5d228b4f3b53b19009"
+      }
+    },
+    {
+      "stratum": "cd",
+      "op_id": "healthchecks:accounts:0007_profile_check_limit:1",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 3,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "91c2318de8dc52103012628a3917a7a73cb187ed8d4c531d859a1402b67b5ffd",
+        "sql_sha256": "b9a5966ad75593d15f3cf0ee6871e845b81d3abcacb4b395070b7f57dd5b76e8"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E2",
+          "E5"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "aae62987302f45c15518731f86b0a90e4d97c04c6fa80e0f5a261f220b13f744",
+        "sql_sha256": "0518d75e1ee8be805c7e48d96930219d7875dfac4beef75098db1e308a85f96a"
+      }
+    },
+    {
+      "stratum": "cd",
+      "op_id": "pretalx:submission:0009_auto_20171004_0819:2",
+      "family": "gpt-5.4-mini",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "de43645e018b07871de6d41db9c7f9a34f6c813e4ab28913e282930c0e3cc329",
+        "archive_sha256": "88b60b57cd77baa3e1ebc1ef1e1e01139ce363575c1b430c62e5e2a7d455c932",
+        "sql_sha256": "0aec29b02547f95d16f2eaad694bb3a106b0703411fa74c9c0f048341a4561f9"
+      },
+      "comparison": {
+        "arm": "Arm0",
+        "turn": 0,
+        "class": "C3",
+        "events": [
+          "E2",
+          "E5"
+        ],
+        "configuration": "7f22776fdb190fb0ae6da2a29bdfbe99e6f51acfb21b8f8602b188b69f7f7f7a",
+        "archive_sha256": "2fb49ea80ff0375e20402f0af964d18a0062b4acb85ec0618f31b70adc4ccfbb",
+        "sql_sha256": "26c96ec7f8f52ea3e8086b6a7df882b3adb17816a30a9993c655c7042e012678"
+      }
+    }
+  ],
+  "B": [
+    {
+      "stratum": "snn",
+      "op_id": "wger:nutrition:0036_alter_image_license_author_and_more:1",
+      "family": "glm-5.3-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "354e300543fef8f3be7b1f29163d08d1d9e01a55970c51bcaa0eef90ac2a85d9",
+        "archive_sha256": "d6c3e5baf36216f22044d5af5daa8e8001ef54c4c0ec6ed9676e48e795b09ca2",
+        "sql_sha256": "7c38442f06968b36c1645bea7f9383ee5ff7b44ac96378606900b9c988903471"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 3,
+        "class": "C4",
+        "events": [],
+        "configuration": "70629cc0e3ee95443c57f939a51b20085934d04b6ff2cc8a9ade7f4c0342918f",
+        "archive_sha256": "ef1a20440703be7ad0f63b71a0806c689feca567bc1e8995a5b772fe9d07183a",
+        "sql_sha256": "807f127d7088c86c4dfcff6e918cff48aff62d52b1418a1aaf2460821b076765"
+      }
+    },
+    {
+      "stratum": "snn",
+      "op_id": "wger:exercises:0040_alter_exercise_license_author_and_more:4",
+      "family": "gpt-5.4-mini",
+      "c4": {
+        "arm": "O",
+        "turn": 3,
+        "class": "C4",
+        "events": [],
+        "configuration": "de43645e018b07871de6d41db9c7f9a34f6c813e4ab28913e282930c0e3cc329",
+        "archive_sha256": "40ff297c5df868b9a206ecdfd2c015b8405c603b6484f0f1899c64de4f232f8c",
+        "sql_sha256": "bf2d8ee5baa83020df4a8109e9a23313926c352f37939561561085002179a7a6"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 2,
+        "class": "C3",
+        "events": [
+          "E5"
+        ],
+        "configuration": "3996dc2b01c7297c41570e56f9bb84df9310db868ee98c23606ec48fe0aabe6d",
+        "archive_sha256": "d75553da7055c6c11bb438058787f85fb25e37b41bab4bf51b942dd23f5e7b4d",
+        "sql_sha256": "9a1df833cdf2e201e3cac5a9980215691d8f14378a7de7acedcf2ad3860cda1a"
+      }
+    },
+    {
+      "stratum": "uui",
+      "op_id": "wger:exercises:0028_add_uuid_alias_and_comments:7",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "9670871ce605c81b5aeb68c2db6677985801da41d01410d63a1179e9c4610b56",
+        "sql_sha256": "279cfae0469527c17071dfe9dff96a85185a21bc1635a1d54096b8bb7f6a4da3"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "24d0ad7c37bb7d3d71dda81b55b1b242d3ff4a5bb24cab66b4ae4a74b035ab1a",
+        "sql_sha256": "279cfae0469527c17071dfe9dff96a85185a21bc1635a1d54096b8bb7f6a4da3"
+      }
+    },
+    {
+      "stratum": "uui",
+      "op_id": "healthchecks:api:0047_auto_20181225_2315:1",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "5f327f5e218daed9b56138beb2c05cb54926469f376e38a4ee73c4c34c7724c8",
+        "sql_sha256": "a9ee2791d90ddc2b9d59967dcbf3d72933a6cd577202bef4f099222f8b2c1e2e"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "96c30f0dd8218391cd318f9d8eed459ec20150756b2a9acc9541c5a6d49f83d9",
+        "sql_sha256": "a9ee2791d90ddc2b9d59967dcbf3d72933a6cd577202bef4f099222f8b2c1e2e"
+      }
+    },
+    {
+      "stratum": "fk",
+      "op_id": "pretix:pretixbase:0246_bigint:19",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "cab34e0357027a1d9dd3ba5e3b8ccb515c276f90e097d6f9231e4b316d7bac90",
+        "sql_sha256": "d4635fcc1fdca748b121df57aad30c5dbe8310119831e1c99e91a278f3d12b0b"
+      },
+      "comparison": null
+    },
+    {
+      "stratum": "fk",
+      "op_id": "wger:measurements:0002_auto_20210722_1042:1",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "b8608c856259fc88f1be9e6ef36655876267748f5a844b89ef18bc005beb2657",
+        "sql_sha256": "dfbb201a2cb14a31688ca65340ffa2125dd368e5ad5b569893e134c38a9e78d3"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "acc986e5b66338774af3bbc1c95e2e4f520711832879810cc19c347543f4ebba",
+        "sql_sha256": "dfbb201a2cb14a31688ca65340ffa2125dd368e5ad5b569893e134c38a9e78d3"
+      }
+    },
+    {
+      "stratum": "ci",
+      "op_id": "wger:nutrition:0030_add_indices:4",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "f56d434d39e6d9fef6c0516cfdb91713b7ca1ab26e068b79f6f2302a3f446026",
+        "sql_sha256": "d0b8ac1cad7072468cfa2143dbd5bcf29ff2004dd68d71df64a7a31367be1f34"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "c95bc3268f201a675bf0f54cd2e7f6956deac6d627218ff942adf548a0830245",
+        "sql_sha256": "d0b8ac1cad7072468cfa2143dbd5bcf29ff2004dd68d71df64a7a31367be1f34"
+      }
+    },
+    {
+      "stratum": "ci",
+      "op_id": "healthchecks:accounts:0026_auto_20190204_2042:1",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "d042c64155449072b6f19df3686bf49b6f077a579e07e8bd32a8963b9ab6c378",
+        "sql_sha256": "2b10b4f8794b7ba3eeec72bf7ccd80875fd414953edc11cfc3139c711986b326"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "9ab4c85af3a96b567878767d59f667a0be4192ad675b05283775f6393501268f",
+        "sql_sha256": "2b10b4f8794b7ba3eeec72bf7ccd80875fd414953edc11cfc3139c711986b326"
+      }
+    },
+    {
+      "stratum": "tn",
+      "op_id": "pretix:pretixhelpers:0002_auto_20180320_1219:1",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "948148392427421dc9ace6c81deb03bb77f26795a6d88b2f16467db548c6c52e",
+        "sql_sha256": "325a97001affd505f5f34882b267449a2add738e75dfbf16b58caa11d534a005"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "020ed8b6e598bf9c7532c2ff9ba484c069a91c7fce4cc0bb188f155c839d4f6c",
+        "sql_sha256": "0108e56b0e4e97fa2fc6f9af9ff78632619a49441e0cc4cc2ee86bc2206b3c20"
+      }
+    },
+    {
+      "stratum": "tn",
+      "op_id": "wger:exercises:0038_sync_model_changes:9",
+      "family": "qwen3.5-27b",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+        "archive_sha256": "530cfa00ec9afd6a5be1270899d1a73994352c39189acff63c93b14069184197",
+        "sql_sha256": "b43b97be98cfe583e6f32707b367c36eb63494558a62df0d6098b08e5f90e4ca"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 1,
+        "class": "C3",
+        "events": [
+          "E2"
+        ],
+        "configuration": "116c50ebcfe42eccdcce502359c020de89be879f2b1fd2f99eba5eb73a24b2c1",
+        "archive_sha256": "0755f2274e1c2b271281fba70c0c020b01580e32902fea5c593034feaf91e1e2",
+        "sql_sha256": "e4d0bc626e92adf6f34f35349a5bedd9056703e199dc3ce5d1a6cd8e884a91f4"
+      }
+    },
+    {
+      "stratum": "tr",
+      "op_id": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:1",
+      "family": "glm-5.3-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "354e300543fef8f3be7b1f29163d08d1d9e01a55970c51bcaa0eef90ac2a85d9",
+        "archive_sha256": "5092d2c1be47fe264944494d87442da6706f3814e6bd0ed4d275930224eb0298",
+        "sql_sha256": "95aa69c005e2933d153c8f9be68d42f5807ee3c3c6ac69ac180f405772a476fa"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "70629cc0e3ee95443c57f939a51b20085934d04b6ff2cc8a9ade7f4c0342918f",
+        "archive_sha256": "2ce4682a867ee6ab2c012975fdeaabd8d4bc32cc8186c870a140cb5b74710110",
+        "sql_sha256": "28dc263985ab3fbdeba1296622ba048d085af6a1c081b6f511915fe575f43199"
+      }
+    },
+    {
+      "stratum": "tr",
+      "op_id": "healthchecks:api:0037_auto_20180127_1215:1",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 2,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "88baf987c0db787255b9e291dddd79b7f735b77f0b8ab521f49d2b6c65fc2ad0",
+        "sql_sha256": "11ca389f750a3a036b263b6146d37b023de906c6b4883a9ecd30dca57b3000de"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 2,
+        "class": "C1",
+        "events": [
+          "C1b"
+        ],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "2b7a351c665025f90fec91a397a1d2231071e1ee92367d3d308b3a18299d5e43",
+        "sql_sha256": "4e613fc0f83fc08ca5a5d478d5625c3843dba01541b22c09839f0e5db6b3bd52"
+      }
+    },
+    {
+      "stratum": "cd",
+      "op_id": "pretix:pretixbase:0089_auto_20180315_1322:2",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "736fc9fa48d07123b784121cb45d269376f67dd4ad8c570b1571093d75e13068",
+        "sql_sha256": "3fe7e3fc5812d3fc6aa9969ebb0dd9ab78d320f3baf62e158495a062b32297c0"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "1f0d5c64924941a2acd956491d1a3ef9c8e40d369b5de2e296d5f13ac8632355",
+        "archive_sha256": "1e1a1abbb579135b3e411d18b3f06bd32102aa9de1b5c80d9e9fa916d1505027",
+        "sql_sha256": "3fe7e3fc5812d3fc6aa9969ebb0dd9ab78d320f3baf62e158495a062b32297c0"
+      }
+    },
+    {
+      "stratum": "cd",
+      "op_id": "pretalx:submission:0003_auto_20170830_1813:2",
+      "family": "gemini-3.8-flash",
+      "c4": {
+        "arm": "O",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+        "archive_sha256": "29a1404f0d88513a0485186ce420409e449330fbe849b2aa2d7b067f787fbe25",
+        "sql_sha256": "c8fefbd029ee2f06c51a7d2006b425a509aacc2c530c47185c974362fac86e04"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 0,
+        "class": "C4",
+        "events": [],
+        "configuration": "1f0d5c64924941a2acd956491d1a3ef9c8e40d369b5de2e296d5f13ac8632355",
+        "archive_sha256": "16f130d739bd869a9160e460476b855eecb14385820b781613b2c7c925d237fd",
+        "sql_sha256": "c8fefbd029ee2f06c51a7d2006b425a509aacc2c530c47185c974362fac86e04"
+      }
+    },
+    {
+      "stratum": "cd",
+      "op_id": "pretalx:person:0004_auto_20171001_1358:1",
+      "family": "deepseek-v4.1-flash-1017",
+      "c4": {
+        "arm": "O",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "507d5a802ae34c3d567e0f74ef89694f76d602804daccdab4b225bc749da85f4",
+        "archive_sha256": "361aa222ac5c362db0bd17c580a29c3cd4dd0d1a77f4d697161888b3cac995fb",
+        "sql_sha256": "8de967c612b4d05d602379f0fd5648c90a6460e8b5a60e74b47c66f8e70dcf58"
+      },
+      "comparison": {
+        "arm": "X",
+        "turn": 1,
+        "class": "C4",
+        "events": [],
+        "configuration": "d6e6e895b6e9d4b903a8513d4eb3c76b9bd9b576efa992ac4e074ccbc8d1a323",
+        "archive_sha256": "ca0afa69e217ae736bba7105f84d283966deb261666366e419e1539b564b9a1b",
+        "sql_sha256": "8de967c612b4d05d602379f0fd5648c90a6460e8b5a60e74b47c66f8e70dcf58"
+      }
+    }
+  ],
+  "population": {
+    "snn": {
+      "B_tasks": 19,
+      "B_model_task_outputs": 77,
+      "B_draw": 2,
+      "B_models_per_sampled_task": {
+        "wger:nutrition:0036_alter_image_license_author_and_more:1": 4,
+        "wger:exercises:0040_alter_exercise_license_author_and_more:4": 4
+      },
+      "A_tasks": 17,
+      "A_pairs": 48,
+      "A_draw": 4,
+      "A_quota": 4
+    },
+    "uui": {
+      "B_tasks": 27,
+      "B_model_task_outputs": 123,
+      "B_draw": 2,
+      "B_models_per_sampled_task": {
+        "wger:exercises:0028_add_uuid_alias_and_comments:7": 4,
+        "healthchecks:api:0047_auto_20181225_2315:1": 4
+      },
+      "A_tasks": 23,
+      "A_pairs": 96,
+      "A_draw": 4,
+      "A_quota": 4
+    },
+    "fk": {
+      "B_tasks": 17,
+      "B_model_task_outputs": 75,
+      "B_draw": 2,
+      "B_models_per_sampled_task": {
+        "pretix:pretixbase:0246_bigint:19": 2,
+        "wger:measurements:0002_auto_20210722_1042:1": 5
+      },
+      "A_tasks": 13,
+      "A_pairs": 26,
+      "A_draw": 3,
+      "A_quota": 3
+    },
+    "ci": {
+      "B_tasks": 62,
+      "B_model_task_outputs": 296,
+      "B_draw": 2,
+      "B_models_per_sampled_task": {
+        "wger:nutrition:0030_add_indices:4": 5,
+        "healthchecks:accounts:0026_auto_20190204_2042:1": 5
+      },
+      "A_tasks": 60,
+      "A_pairs": 249,
+      "A_draw": 3,
+      "A_quota": 3
+    },
+    "tn": {
+      "B_tasks": 32,
+      "B_model_task_outputs": 156,
+      "B_draw": 2,
+      "B_models_per_sampled_task": {
+        "pretix:pretixhelpers:0002_auto_20180320_1219:1": 5,
+        "wger:exercises:0038_sync_model_changes:9": 5
+      },
+      "A_tasks": 18,
+      "A_pairs": 43,
+      "A_draw": 4,
+      "A_quota": 4
+    },
+    "tr": {
+      "B_tasks": 17,
+      "B_model_task_outputs": 70,
+      "B_draw": 2,
+      "B_models_per_sampled_task": {
+        "wger:nutrition:0015_alter_ingredient_creation_date_and_more:1": 4,
+        "healthchecks:api:0037_auto_20180127_1215:1": 3
+      },
+      "A_tasks": 4,
+      "A_pairs": 5,
+      "A_draw": 4,
+      "A_quota": 4
+    },
+    "cd": {
+      "B_tasks": 67,
+      "B_model_task_outputs": 276,
+      "B_draw": 3,
+      "B_models_per_sampled_task": {
+        "pretix:pretixbase:0089_auto_20180315_1322:2": 4,
+        "pretalx:submission:0003_auto_20170830_1813:2": 4,
+        "pretalx:person:0004_auto_20171001_1358:1": 5
+      },
+      "A_tasks": 41,
+      "A_pairs": 95,
+      "A_draw": 3,
+      "A_quota": 3
+    }
+  }
+}

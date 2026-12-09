@@ -1,0 +1,67 @@
+{
+  "parser": "v6.17",
+  "repositories": {
+    "healthchecks": {
+      "operations": 253,
+      "eligible": 91,
+      "schema_editor_operations": 175,
+      "parse_errors": 0,
+      "custom_operations": 26,
+      "statement_witnesses": {
+        "constant_default": 57,
+        "concurrent_index": 16,
+        "staged_not_null": 16,
+        "unique_using_index": 5,
+        "staged_fk": 8
+      }
+    },
+    "pretalx": {
+      "operations": 477,
+      "eligible": 144,
+      "schema_editor_operations": 319,
+      "parse_errors": 0,
+      "custom_operations": 42,
+      "statement_witnesses": {
+        "constant_default": 90,
+        "unique_using_index": 18,
+        "concurrent_index": 27,
+        "staged_fk": 10,
+        "staged_not_null": 8
+      }
+    },
+    "wger": {
+      "operations": 763,
+      "eligible": 208,
+      "schema_editor_operations": 575,
+      "parse_errors": 0,
+      "custom_operations": 63,
+      "statement_witnesses": {
+        "constant_default": 105,
+        "staged_not_null": 29,
+        "unique_using_index": 20,
+        "concurrent_index": 56,
+        "staged_fk": 31,
+        "staged_check": 1
+      }
+    },
+    "pretix": {
+      "operations": 1189,
+      "eligible": 342,
+      "schema_editor_operations": 935,
+      "parse_errors": 0,
+      "custom_operations": 90,
+      "statement_witnesses": {
+        "constant_default": 191,
+        "concurrent_index": 89,
+        "unique_using_index": 23,
+        "staged_fk": 208,
+        "staged_check": 2,
+        "staged_not_null": 10
+      }
+    }
+  },
+  "operations": 2682,
+  "eligible": 785,
+  "eligible_fraction": 0.29269202087994034,
+  "passed": true
+}

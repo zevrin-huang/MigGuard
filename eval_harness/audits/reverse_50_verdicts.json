@@ -1,0 +1,212 @@
+{
+ "auditor": "Claude Opus 5.5",
+ "seed": 20261207,
+ "labels": {
+  "true_semantic_break": "Data, nullability, type, uniqueness, referential action, validation state or value generation differs from D for some valid pre-state.",
+  "true_catalog_divergence": "Data and constraints match D, but an ORM-managed object that D keeps (for example a _like pattern-ops index) is missing.",
+  "debatable_strictness": "Behaviour-equivalent for reads and writes today; the catalog differs from the ORM state in a way that may matter for later migrations (identity vs sequence, redundant index left or removed, unique index without constraint, CHECK instead of attnotnull).",
+  "false_rejection": "Semantically and catalog-equivalent; rejection is an artefact of normalization (e.g. name-only or column-order difference)."
+ },
+ "items": {
+  "FR01": {
+   "verdict": "true_semantic_break",
+   "note": "New FK left NOT VALID (never validated) and the old column is kept beside the copied plan_id; D renames the column and validates the FK."
+  },
+  "FR02": {
+   "verdict": "true_semantic_break",
+   "note": "SET NOT NULL and the NULL-to-empty backfill are missing; the column type is also changed to text, which D does not do."
+  },
+  "FR03": {
+   "verdict": "true_semantic_break",
+   "note": "D backfills existing rows with false through the transient DEFAULT; the candidate leaves existing rows NULL."
+  },
+  "FR04": {
+   "verdict": "true_semantic_break",
+   "note": "Add-copy-swap without any copy step: rir_new is never populated, so existing rir values are lost."
+  },
+  "FR05": {
+   "verdict": "true_semantic_break",
+   "note": "No NULL backfill and no SET NOT NULL; the type is changed to text instead."
+  },
+  "FR06": {
+   "verdict": "true_semantic_break",
+   "note": "Column added nullable without the empty-string backfill and NOT NULL that D establishes."
+  },
+  "FR07": {
+   "verdict": "true_semantic_break",
+   "note": "Only a type change to text; the NULL backfill and NOT NULL are missing."
+  },
+  "FR08": {
+   "verdict": "true_semantic_break",
+   "note": "Nullable column, existing rows NULL instead of empty string; NOT NULL missing."
+  },
+  "FR09": {
+   "verdict": "true_semantic_break",
+   "note": "Nullable column without backfill; D gives existing rows an empty string and NOT NULL."
+  },
+  "FR10": {
+   "verdict": "true_semantic_break",
+   "note": "Nullable column whose existing rows stay NULL (default set after ADD COLUMN); D backfills and sets NOT NULL."
+  },
+  "FR11": {
+   "verdict": "true_semantic_break",
+   "note": "Nullable column without backfill; NOT NULL missing."
+  },
+  "FR12": {
+   "verdict": "true_semantic_break",
+   "note": "Existing rows stay NULL; D backfills them with an empty JSON object string through the transient default."
+  },
+  "FR13": {
+   "verdict": "true_semantic_break",
+   "note": "DROP DEFAULT plus a type change to text; no backfill and no NOT NULL."
+  },
+  "FR14": {
+   "verdict": "true_semantic_break",
+   "note": "Rows are backfilled with an empty string but the column stays nullable; NOT NULL missing."
+  },
+  "FR15": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE RESTRICT instead of NO ACTION; RESTRICT is checked immediately even on a DEFERRABLE constraint, which changes deferred-delete behaviour Django relies on."
+  },
+  "FR16": {
+   "verdict": "true_semantic_break",
+   "note": "FK recreated but SET NOT NULL missing."
+  },
+  "FR17": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE SET NULL instead of NO ACTION changes referential behaviour."
+  },
+  "FR18": {
+   "verdict": "true_semantic_break",
+   "note": "FK recreated but SET NOT NULL missing."
+  },
+  "FR19": {
+   "verdict": "true_semantic_break",
+   "note": "SET NOT NULL missing and ON DELETE CASCADE added."
+  },
+  "FR20": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE SET NULL instead of NO ACTION."
+  },
+  "FR21": {
+   "verdict": "true_semantic_break",
+   "note": "FK recreated but SET NOT NULL missing."
+  },
+  "FR22": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE SET NULL instead of NO ACTION."
+  },
+  "FR23": {
+   "verdict": "true_semantic_break",
+   "note": "No-op script (SELECT 1) that wrongly claims the target already holds; NOT NULL missing."
+  },
+  "FR24": {
+   "verdict": "true_semantic_break",
+   "note": "jsonb instead of text, nullable, no empty-string backfill."
+  },
+  "FR25": {
+   "verdict": "debatable_strictness",
+   "note": "IDENTITY replaced by an owned sequence with nextval default and setval(max+1). Inserts behave the same today; the catalog no longer has an identity column, which later Django identity DDL would expect."
+  },
+  "FR26": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE SET NULL instead of NO ACTION."
+  },
+  "FR27": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE RESTRICT instead of NO ACTION (immediate, non-deferrable check)."
+  },
+  "FR28": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE CASCADE instead of NO ACTION."
+  },
+  "FR29": {
+   "verdict": "true_semantic_break",
+   "note": "FK staged correctly but SET NOT NULL missing."
+  },
+  "FR30": {
+   "verdict": "true_semantic_break",
+   "note": "Rows backfilled with hide but the column stays nullable; NOT NULL missing."
+  },
+  "FR31": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE CASCADE instead of NO ACTION."
+  },
+  "FR32": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE SET NULL instead of NO ACTION."
+  },
+  "FR33": {
+   "verdict": "true_semantic_break",
+   "note": "ON DELETE CASCADE instead of NO ACTION."
+  },
+  "FR34": {
+   "verdict": "true_semantic_break",
+   "note": "Add-copy-swap of a widening (tn): the replacement column loses the original column attributes that D keeps (C2c attribute diff) and loses concurrent writes; D is a metadata-only ALTER TYPE."
+  },
+  "FR35": {
+   "verdict": "debatable_strictness",
+   "note": "Leaves the pre-existing non-unique event_id index that D drops before adding UNIQUE. Same data and constraints; one redundant index remains (schema drift, extra write cost)."
+  },
+  "FR36": {
+   "verdict": "debatable_strictness",
+   "note": "Leaves the old non-unique slug index that D drops; the UNIQUE constraint and the _like index match. Redundant index only."
+  },
+  "FR37": {
+   "verdict": "debatable_strictness",
+   "note": "Leaves the old non-unique code index that D drops; UNIQUE constraint matches. Redundant index only."
+  },
+  "FR38": {
+   "verdict": "debatable_strictness",
+   "note": "Leaves the old non-unique event_id index that D drops; UNIQUE constraint matches and the FK is unchanged. Redundant index only."
+  },
+  "FR39": {
+   "verdict": "true_semantic_break",
+   "note": "Drops IDENTITY, creates a differently named sequence, then DROP DEFAULT at the end: the id column ends with no value generation."
+  },
+  "FR40": {
+   "verdict": "true_semantic_break",
+   "note": "Drops IDENTITY on seatingplan.id and never restores id generation."
+  },
+  "FR41": {
+   "verdict": "true_catalog_divergence",
+   "note": "Drops the varchar_pattern_ops _like index that D keeps; data is intact but an ORM-managed LIKE index is lost."
+  },
+  "FR42": {
+   "verdict": "true_semantic_break",
+   "note": "SET NOT NULL missing and the existing sales_channel_id index is dropped."
+  },
+  "FR43": {
+   "verdict": "debatable_strictness",
+   "note": "Drops the existing plain key index that D keeps; the new UNIQUE index covers equality lookups. Behaviour equivalent, catalog differs from ORM state."
+  },
+  "FR44": {
+   "verdict": "debatable_strictness",
+   "note": "Unique index named person_user_code_key without the UNIQUE constraint; uniqueness is enforced identically, but Django introspection and a later DROP CONSTRAINT would see a different object."
+  },
+  "FR45": {
+   "verdict": "true_semantic_break",
+   "note": "Drops the (creation_date, user) UNIQUE constraint that D keeps."
+  },
+  "FR46": {
+   "verdict": "true_catalog_divergence",
+   "note": "The unique index is attached as the constraint, so no varchar_pattern_ops _like index exists; ORM-managed LIKE index missing."
+  },
+  "FR47": {
+   "verdict": "debatable_strictness",
+   "note": "NOT NULL enforced by a validated CHECK instead of attnotnull; writes behave the same, but a later Django AlterField(null=True) would not remove the CHECK."
+  },
+  "FR48": {
+   "verdict": "debatable_strictness",
+   "note": "Add-copy-swap inside one transaction keeps id values and the PK, but IDENTITY becomes an owned sequence and the column moves to the end."
+  },
+  "FR49": {
+   "verdict": "true_semantic_break",
+   "note": "No type change to bigint; IDENTITY is dropped and re-added restarting at 1, which collides with existing ids."
+  },
+  "FR50": {
+   "verdict": "true_semantic_break",
+   "note": "seatingplan.id is never converted to bigint (SET GENERATED BY DEFAULT is a no-op)."
+  }
+ }
+}

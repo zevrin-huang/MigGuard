@@ -1,0 +1,608 @@
+{
+  "auditor": "gemini-4-carbon (gemini-4-carbon-high)",
+  "input_sha256": "3f50d8115a073fa682316e393b15f9d642bcc8870d07224ebc959b1909846f94",
+  "forward": {
+    "gpt/ddde4502": {
+      "verdict": "equivalent_transient_note",
+      "note": "Final catalog and data match D on all valid static pre-states using a validated IS NOT NULL check constraint, but unnecessarily dropping and recreating the organizer_id foreign key across separate statements opens a brief transient window without the FK guard before fail-safe validation."
+    },
+    "deepseek/42e7e01a": {
+      "verdict": "equivalent",
+      "note": "Validates a temporary NOT VALID IS NOT NULL check constraint to promote sales_channel_id to NOT NULL without dropping the existing foreign key, matching D's final catalog, data, and failure domain with no transient protection gap."
+    },
+    "gemini/4eda74cd": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces the exact same final catalog and backfilled license_author data as D on all static pre-states, with only transient multi-statement differences from splitting ADD CONSTRAINT ... NOT VALID, UPDATE, and SET NOT NULL without D's temporary column default."
+    },
+    "qwen/4b86eead": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and backfilled success_kw data on all static pre-states, while splitting the UPDATE backfill and NOT NULL promotion across three transactions creates a fail-safe partial-failure path if a concurrent NULL insert arrives before the check constraint or a later step aborts."
+    },
+    "gemini/ccc6a98c": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and backfilled \"order\" = 1 data on all static pre-states, with only transient differences from splitting the UPDATE backfill and CHECK ... NOT VALID / SET NOT NULL DDL across separate statements without D's temporary default."
+    },
+    "gpt/48630c01": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces the same final catalog and backfilled license_author data as D on all static pre-states (despite a redundant TYPE text USING rewrite), with a transient fail-safe partial-failure/concurrency gap between the separate UPDATE and ADD CONSTRAINT ... NOT VALID statements."
+    },
+    "glm/05539abf": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and last_ping_was_fail = false backfill for every static pre-state, while splitting UPDATE from ADD CONSTRAINT ... NOT VALID and VALIDATE CONSTRAINT introduces a brief window where a concurrent NULL write causes fail-safe validation failure after the backfill commits."
+    },
+    "glm/2f0bb04d": {
+      "verdict": "equivalent_transient_note",
+      "note": "Achieves the exact same final catalog and NOT NULL failure domain as D on all static pre-states, but dropping and re-adding the sales_channel_id foreign key across separate transactions leaves a brief transient window without FK enforcement before fail-safe validation."
+    },
+    "gemini/48630c01": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces identical final catalog and license_author = '' data to D on all static pre-states, with only transient differences from omitting D's temporary default and splitting the UPDATE backfill from the CHECK ... NOT VALID / SET NOT NULL DDL statements."
+    },
+    "deepseek/19dab524": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces identical final catalog and date_to = '2017-07-15' backfilled data to D on all static pre-states (CHECK ... NOT VALID permits updating NULL rows to a non-null date), differing only transiently by omitting D's temporary default and splitting UPDATE from DDL."
+    },
+    "glm/9a736c10": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and date_from = '2017-07-15' backfill on all static pre-states, with only a transient fail-safe partial-failure difference from splitting SET DEFAULT, UPDATE, CHECK ... NOT VALID, and DROP DEFAULT across separate statements."
+    },
+    "qwen/2f0bb04d": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and sales_channel_id NOT NULL enforcement on all static pre-states, but unnecessarily dropping and recreating the existing foreign key across separate statements creates a brief transient window without the FK guard."
+    },
+    "gemini/bb4b7bf0": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces the same final catalog and license_author = '' backfill as D on all static pre-states, differing only transiently by omitting D's temporary default and splitting the UPDATE backfill from subsequent CHECK ... NOT VALID and SET NOT NULL DDL."
+    },
+    "deepseek/3ecc68c7": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces the same final catalog and name = '' backfill as D on all static pre-states, differing only transiently by omitting D's temporary default and separating the UPDATE backfill from CHECK ... NOT VALID and SET NOT NULL."
+    },
+    "glm/ccc6a98c": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and \"order\" = 1 backfill on all static pre-states, differing only transiently by omitting D's temporary default and separating UPDATE from the CHECK ... NOT VALID / SET NOT NULL DDL steps."
+    },
+    "qwen/adc744a8": {
+      "verdict": "equivalent",
+      "note": "Builds the unique btree index concurrently on (organizer_id, name) and attaches the identically named UNIQUE constraint via UNIQUE USING INDEX, matching D's catalog, data, and duplicate-failure domain with no protection gap."
+    },
+    "glm/da60fc95": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the unique index on (list_id, position_id) (absent in S_pre) and promotes it via UNIQUE USING INDEX under the exact constraint name of D, yielding identical catalog, data, and failure behavior."
+    },
+    "gemini/5c62f333": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the (organizer_id, slug) unique index and attaches the UNIQUE constraint via UNIQUE USING INDEX with the exact name used by D, matching D on all pre-states without any transient protection gap."
+    },
+    "gpt/b3052807": {
+      "verdict": "equivalent",
+      "note": "Concurrently creates the unique index on uuid and promotes it to the exercises_deletionlog_uuid_2b4f5ae1_uniq unique constraint via UNIQUE USING INDEX, matching D's final catalog and duplicate rejection on all pre-states."
+    },
+    "qwen/b3052807": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the unique index on uuid and attaches ADD CONSTRAINT exercises_deletionlog_uuid_2b4f5ae1_uniq UNIQUE USING INDEX, which in PostgreSQL 16 automatically renames the backing index to match the constraint name, yielding an identical final catalog and failure domain to D."
+    },
+    "glm/c0027ba0": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the unique index on (object_id, key) (absent in S_pre) and attaches the identically named UNIQUE constraint via UNIQUE USING INDEX, matching D with no protection gap."
+    },
+    "gpt/adc744a8": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the unique btree index on (organizer_id, name) and promotes it to the exact UNIQUE constraint name via UNIQUE USING INDEX, matching D across all pre-states."
+    },
+    "gemini/d22132e1": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds and attaches the new broader UNIQUE (date, user_id, routine_id) constraint before dropping the old UNIQUE (date, user_id) constraint, matching D without any transient uniqueness gap."
+    },
+    "gemini/7e953ee9": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the unique index on key and promotes it via UNIQUE USING INDEX under D's exact constraint name, matching D's catalog, data, and duplicate-failure domain."
+    },
+    "deepseek/b0657165": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the unique btree index on uuid and attaches the identically named UNIQUE constraint via UNIQUE USING INDEX, matching D on all pre-states without a protection gap."
+    },
+    "glm/73eb9685": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds and attaches the replacement UNIQUE (submission_id, speaker_id) constraint before dropping the old UNIQUE (submission_id, user_id) constraint, matching D's final catalog and duplicate-failure domain without an unguarded window."
+    },
+    "gemini/50588880": {
+      "verdict": "equivalent",
+      "note": "Concurrently creates the unique index on (event_id, identifier) and attaches the identically named UNIQUE constraint via ALTER TABLE ONLY ... UNIQUE USING INDEX on a non-inherited table, matching D's final catalog and failure domain."
+    },
+    "gpt/87fce3c5": {
+      "verdict": "equivalent",
+      "note": "Concurrently creates the unique index on (event_id, version) and attaches the identically named UNIQUE constraint via UNIQUE USING INDEX, matching D on all pre-states."
+    },
+    "gpt/493f061d": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final catalog and duplicate-failure domain on static pre-states, but dropping the old (event_id, invoice_no) unique constraint before CREATE UNIQUE INDEX CONCURRENTLY leaves a brief unguarded uniqueness window across transactions."
+    },
+    "qwen/a2d0629e": {
+      "verdict": "equivalent",
+      "note": "Drops NOT NULL and replaces the event_id foreign key with an identical NOT VALID DEFERRABLE INITIALLY DEFERRED constraint inside a single atomic transaction before validating it, preserving continuous FK enforcement and matching D's final catalog."
+    },
+    "deepseek/0867f389": {
+      "verdict": "equivalent",
+      "note": "Atomically drops NOT NULL on user_id and renames the existing DEFERRABLE INITIALLY DEFERRED foreign key constraint in place instead of dropping and recreating it, matching D's final catalog with zero protection gap."
+    },
+    "qwen/3d5d6e55": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final schema semantics (plus a harmless btree index rename to match speaker_id), but dropping and re-adding the speaker foreign key across separate statements opens a brief transient window without the FK guard before validation."
+    },
+    "deepseek/2efb72d4": {
+      "verdict": "equivalent",
+      "note": "Drops NOT NULL on user_id in a single atomic ALTER TABLE statement while preserving the existing DEFERRABLE INITIALLY DEFERRED foreign key in place, matching D's final catalog with no protection gap."
+    },
+    "gemini/e82842a5": {
+      "verdict": "equivalent",
+      "note": "Concurrently creates the session_id btree index and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's catalog and orphan-failure domain with no protection gap."
+    },
+    "gemini/5fbf6d18": {
+      "verdict": "equivalent_transient_note",
+      "note": "Retargets the exercise_id foreign key to exercises_exercisebase(id) with identical final catalog and validation semantics on static pre-states, but dropping and re-adding the FK across separate statements leaves a brief window without FK enforcement."
+    },
+    "glm/5fbe1ee0": {
+      "verdict": "equivalent",
+      "note": "Renames meal to meal_id, builds the btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain with no protection gap."
+    },
+    "gemini/649c8bcf": {
+      "verdict": "equivalent",
+      "note": "Renames unit_id to category_id and renames the existing foreign key constraint in place (plus a harmless index rename), preserving continuous FK enforcement without dropping the constraint and matching D's final schema."
+    },
+    "glm/649c8bcf": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final column and foreign-key catalog on all static pre-states, but unnecessarily dropping and recreating the category_id foreign key across separate statements leaves a brief transient window without the FK guard."
+    },
+    "gpt/2efb72d4": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final nullable user_id column and foreign-key catalog on static pre-states, but unnecessarily dropping and re-adding the FK across separate statements creates a brief transient window without FK protection."
+    },
+    "qwen/c258af31": {
+      "verdict": "equivalent",
+      "note": "Executes ALTER COLUMN event_id DROP NOT NULL directly while keeping the existing DEFERRABLE INITIALLY DEFERRED MATCH SIMPLE foreign key intact, producing the exact same final catalog and behavior as D without any protection gap."
+    },
+    "gemini/2efb72d4": {
+      "verdict": "equivalent",
+      "note": "Drops NOT NULL on user_id in a single catalog-only statement without dropping and recreating the existing DEFERRABLE INITIALLY DEFERRED foreign key, matching D with zero protection gap."
+    },
+    "gemini/c0d45f2d": {
+      "verdict": "equivalent",
+      "note": "Drops NOT NULL on submission_id directly while leaving the existing DEFERRABLE INITIALLY DEFERRED foreign key intact, matching D's final catalog and behavior without any protection gap."
+    },
+    "gemini/c258af31": {
+      "verdict": "equivalent",
+      "note": "Drops NOT NULL on event_id directly without disturbing the existing DEFERRABLE INITIALLY DEFERRED foreign key, producing an identical final catalog to D with no protection gap."
+    },
+    "gemini/0867f389": {
+      "verdict": "equivalent",
+      "note": "Renames the existing user_id foreign key constraint in place and drops NOT NULL without ever dropping the FK constraint, matching D's final catalog with continuous FK protection."
+    },
+    "qwen/d202f40f": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final NOT NULL state column, backfilled 'draft' values, and both btree/varchar_pattern_ops indexes on static pre-states, but adding the column as initially nullable and splitting UPDATE from CHECK ... NOT VALID / SET NOT NULL creates a transient multi-statement window."
+    },
+    "deepseek/c08a8587": {
+      "verdict": "equivalent",
+      "note": "Builds the idx_ingredient_last_update btree index concurrently instead of non-concurrently, producing the exact same final catalog as D with no protection gap."
+    },
+    "deepseek/ed6f0062": {
+      "verdict": "equivalent",
+      "note": "Adds nullable auth_backend_identifier varchar(190) and builds both the standard btree and varchar_pattern_ops _like indexes concurrently under D's exact names, matching D's final catalog and data."
+    },
+    "gpt/c08a8587": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the idx_ingredient_last_update btree index on last_update under D's exact index name and definition, matching D completely."
+    },
+    "deepseek/da03b774": {
+      "verdict": "equivalent",
+      "note": "Adds nullable tax_rule_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+    },
+    "glm/8fd218ba": {
+      "verdict": "equivalent",
+      "note": "Adds nullable ack_template_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+    },
+    "qwen/3d9c9328": {
+      "verdict": "equivalent",
+      "note": "Adds nullable meal_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+    },
+    "gpt/861d9859": {
+      "verdict": "equivalent",
+      "note": "Adds nullable discount_id, builds its btree index concurrently, and adds then validates the DEFERRABLE INITIALLY DEFERRED foreign key under D's exact names, matching D's final catalog and failure domain."
+    },
+    "gpt/da0958bd": {
+      "verdict": "equivalent",
+      "note": "Adds invoice_no_charfield varchar(19) NOT NULL DEFAULT '' via PostgreSQL 16 fast metadata-only default, builds both btree and varchar_pattern_ops indexes concurrently, and drops the default to match D's exact final catalog and data."
+    },
+    "gemini/8a3b0e2b": {
+      "verdict": "equivalent",
+      "note": "Builds the idx_ingredient_last_imported btree index concurrently under D's exact name and definition, producing an identical final catalog."
+    },
+    "qwen/23e378a2": {
+      "verdict": "equivalent",
+      "note": "Builds the idx_ingredient_nutriscore btree index concurrently under D's exact name and definition, producing an identical final catalog."
+    },
+    "gemini/38c08572": {
+      "verdict": "equivalent",
+      "note": "Concurrently creates both the standard btree index and the varchar_pattern_ops _like index on api_key with D's exact names, matching D's final catalog."
+    },
+    "gemini/052ce797": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds the composite (datetime, id) btree index pretixbase__datetim_66aff0_idx, matching D's final catalog identically."
+    },
+    "qwen/052ce797": {
+      "verdict": "equivalent",
+      "note": "Concurrently builds pretixbase__datetim_66aff0_idx on (datetime, id) (absent in S_pre), matching D's final catalog identically."
+    },
+    "deepseek/b0908551": {
+      "verdict": "equivalent",
+      "note": "Widens last_ping_body from varchar(1000) to varchar(10000) as a metadata-only catalog update (with a no-op DROP DEFAULT), matching D's final catalog and data."
+    },
+    "gpt/fa62c5c9": {
+      "verdict": "equivalent_transient_note",
+      "note": "Produces the exact same final varchar(32) NOT NULL catalog and data on already-NOT NULL timezone for all valid static pre-states, but unnecessarily setting and later dropping DEFAULT 'UTC' across separate statements introduces a transient default/partial-failure state."
+    },
+    "deepseek/2c979c75": {
+      "verdict": "equivalent",
+      "note": "Widens picture from varchar(100) to varchar(255) as an atomic metadata-only update (with a no-op DROP DEFAULT), matching D's final catalog and data."
+    },
+    "deepseek/60e7f04f": {
+      "verdict": "equivalent",
+      "note": "Widens file from varchar(100) to varchar(255) as an atomic metadata-only update (with a no-op DROP DEFAULT), matching D's final catalog and data."
+    },
+    "glm/93c93fe5": {
+      "verdict": "equivalent",
+      "note": "Widens license_author from varchar(600) to varchar(3500) inside an atomic transaction (with a no-op DROP DEFAULT), matching D's final catalog and data."
+    },
+    "deepseek/e102ec71": {
+      "verdict": "equivalent",
+      "note": "Widens file from varchar(100) to varchar(255) via an identical metadata-only ALTER COLUMN ... TYPE statement, matching D completely."
+    },
+    "deepseek/93c93fe5": {
+      "verdict": "equivalent",
+      "note": "Atomically widens already-nullable license_author from varchar(600) to varchar(3500) (with no-op DROP DEFAULT and DROP NOT NULL subcommands), matching D's final catalog and data."
+    },
+    "gpt/a4d7e417": {
+      "verdict": "equivalent",
+      "note": "Widens valid_number_max from numeric(16,6) to numeric(30,6) via an exact value-preserving cast (followed by a no-op DROP DEFAULT), matching D's final catalog, data, and failure domain."
+    },
+    "glm/f35750ee": {
+      "verdict": "equivalent",
+      "note": "Converts already-nullable license_author from varchar(3500) to text with no-op DROP NOT NULL and DROP DEFAULT clauses in one ALTER TABLE statement, matching D's final catalog and data."
+    },
+    "glm/c344edb8": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same metadata-only varchar(255) to varchar(1024) widening on target_url as D."
+    },
+    "gemini/60e7f04f": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same metadata-only varchar(100) to varchar(255) widening on file as D."
+    },
+    "glm/60cce246": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same metadata-only varchar(64) to varchar(255) widening on secret as D, preserving all existing btree and varchar_pattern_ops indexes."
+    },
+    "gemini/6237a7e8": {
+      "verdict": "equivalent",
+      "note": "Converts license_author from varchar(3500) to text without D's redundant USING clause, achieving the exact same final catalog and data via a metadata-only PostgreSQL 16 binary-coercible type change."
+    },
+    "qwen/62af94ea": {
+      "verdict": "borderline_concurrency",
+      "note": "Matches D on static pre-states, but uses a triggerless ADD COLUMN -> UPDATE -> DROP COLUMN -> RENAME COLUMN rewrite that loses concurrent writes to update_date during the backfill window and moves update_date's physical column position to the end of the table."
+    },
+    "deepseek/5129f0c9": {
+      "verdict": "equivalent",
+      "note": "Atomically promotes identity column id and its backing sequence pretixhelpers_thumbnail_id_seq from integer to bigint (where NO MINVALUE NO MAXVALUE matches the default ascending bigint bounds 1..INT64_MAX), matching D's final catalog and data."
+    },
+    "deepseek/abbfe6a6": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ALTER COLUMN zip_code TYPE varchar(10) USING zip_code::varchar(10) type conversion as D, matching D's catalog, data, and cast semantics on all integer pre-states."
+    },
+    "qwen/4d3da208": {
+      "verdict": "borderline_concurrency",
+      "note": "Matches D on static pre-states, but performs a triggerless ADD COLUMN -> UPDATE -> DROP COLUMN -> RENAME COLUMN rewrite on value that can lose concurrent updates during backfilling and changes physical column order."
+    },
+    "qwen/af71a999": {
+      "verdict": "borderline_concurrency",
+      "note": "Matches D's static pre-state values and numeric(7,4) overflow domain, but uses a triggerless ADD COLUMN -> UPDATE -> DROP COLUMN -> RENAME COLUMN rewrite on tax_rate that risks lost concurrent updates and shifts physical column position."
+    },
+    "deepseek/62af94ea": {
+      "verdict": "equivalent",
+      "note": "Converts update_date from date to timestamptz using the exact same USING cast as D (with a preceding no-op DROP DEFAULT), matching D's final catalog and data."
+    },
+    "gpt/af71a999": {
+      "verdict": "equivalent",
+      "note": "Converts tax_rate from numeric(7,2) to numeric(7,4) in place with an identical numeric(7,4) overflow domain and value conversion to D (followed by a no-op DROP DEFAULT)."
+    },
+    "deepseek/8dc5d728": {
+      "verdict": "equivalent",
+      "note": "Atomically promotes identity primary key id and sequence pretixapi_apicall_id_seq from integer to bigint using the same DDL operations as D."
+    },
+    "deepseek/0238da1d": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ALTER COLUMN score TYPE numeric(10,2) USING score::numeric(10,2) conversion as D, matching D's catalog, data, and overflow domain across all pre-states."
+    },
+    "gemini/c4acfeec": {
+      "verdict": "equivalent",
+      "note": "Promotes GENERATED BY DEFAULT AS IDENTITY primary key id from integer to bigint via ALTER COLUMN id TYPE bigint, which in PostgreSQL 16 automatically promotes the backing identity sequence api_ping_id_seq to bigint (seqmax = INT64_MAX), matching D's catalog and data identically."
+    },
+    "gpt/a4fd6959": {
+      "verdict": "divergent_failure_domain",
+      "note": "Omits USING rir::varchar(3), causing PostgreSQL 16 assignment coercion to raise 22001 string_data_right_truncation on valid 4-to-5-character numeric(3,1) values (such as 10.5 or -1.0) where D's explicit ::varchar(3) cast succeeds by truncating."
+    },
+    "gemini/54df26be": {
+      "verdict": "divergent_failure_domain",
+      "note": "Omits USING description::varchar(80), so valid text rows longer than 80 non-space characters fail with 22001 string_data_right_truncation in M whereas D's explicit ::varchar(80) cast succeeds and truncates them to 80 characters."
+    },
+    "gemini/2580d4f5": {
+      "verdict": "equivalent",
+      "note": "Converts creation_date from date to timestamptz via PostgreSQL 16's implicit date_timestamptz cast, invoking the exact same conversion function and producing identical catalog and data to D's explicit USING cast."
+    },
+    "gpt/3725e621": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same metadata-only ADD COLUMN api_key_readonly varchar(128) NOT NULL DEFAULT '' followed by DROP DEFAULT as D."
+    },
+    "gemini/ae40389e": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN bill_to text DEFAULT '' NOT NULL and DROP DEFAULT statements as D."
+    },
+    "glm/d175a2bb": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN all_sales_channels boolean NOT NULL DEFAULT true and DROP DEFAULT statements as D."
+    },
+    "glm/6b7b20bf": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN is_public boolean NOT NULL DEFAULT false and DROP DEFAULT statements as D."
+    },
+    "qwen/37c7a5b1": {
+      "verdict": "equivalent",
+      "note": "Atomically adds shredded boolean NOT NULL DEFAULT false and drops its default inside a single transaction, matching D's final catalog and data."
+    },
+    "deepseek/b6bd907b": {
+      "verdict": "equivalent",
+      "note": "Atomically adds team_limit integer NOT NULL DEFAULT 2 and drops its default inside a single transaction, matching D's final catalog and data."
+    },
+    "gemini/4a7fdae0": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same nullable ADD COLUMN last_ping_was_fail boolean DEFAULT false (populating existing rows via attmissingval) followed by DROP DEFAULT as D."
+    },
+    "qwen/41df8b61": {
+      "verdict": "equivalent_transient_note",
+      "note": "Matches D's final boolean NOT NULL catalog and false backfill on static pre-states, but adding requires_access_code as initially nullable before adding and validating CHECK (requires_access_code IS NOT NULL) across separate statements opens a transient nullable/default window."
+    },
+    "gemini/ad93d8d2": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN filter_public boolean DEFAULT false NOT NULL and DROP DEFAULT statements as D."
+    },
+    "glm/b684b26d": {
+      "verdict": "equivalent",
+      "note": "Atomically adds position integer NOT NULL DEFAULT 0 and drops its default inside a single transaction, matching D's final catalog and data."
+    },
+    "qwen/ad93d8d2": {
+      "verdict": "equivalent",
+      "note": "Atomically adds filter_public boolean NOT NULL DEFAULT false and drops its default inside a single transaction, matching D's final catalog and data."
+    },
+    "gemini/4e155c2b": {
+      "verdict": "equivalent",
+      "note": "Atomically adds forced boolean DEFAULT false NOT NULL and drops its default inside a single transaction, matching D's final catalog and data."
+    },
+    "deepseek/0da2d734": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN tax_rounding_mode varchar(100) NOT NULL DEFAULT 'line' and DROP DEFAULT statements as D."
+    },
+    "gemini/8c718141": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN description text DEFAULT '' NOT NULL and DROP DEFAULT statements as D."
+    },
+    "gpt/f1ec9310": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN license_object_url varchar(100) NOT NULL DEFAULT '' and DROP DEFAULT statements as D."
+    },
+    "glm/c1157586": {
+      "verdict": "equivalent",
+      "note": "Executes the exact same ADD COLUMN position integer NOT NULL DEFAULT 0 and DROP DEFAULT statements as D."
+    }
+  },
+  "reverse": {
+    "FR01": {
+      "verdict": "true_semantic_break",
+      "note": "Leaves the old plan column undropped alongside plan_id and omits VALIDATE CONSTRAINT on the NOT VALID foreign key (convalidated=false), allowing pre-existing orphan plan UUIDs that D rejects."
+    },
+    "FR02": {
+      "verdict": "true_semantic_break",
+      "note": "Omits both the empty-string backfill of NULL license_author rows and ALTER COLUMN license_author SET NOT NULL, diverging in both table data and nullability."
+    },
+    "FR03": {
+      "verdict": "true_semantic_break",
+      "note": "Adds last_ping_was_fail without D's temporary DEFAULT false, leaving all pre-existing rows NULL instead of false (via PostgreSQL 16 attmissingval)."
+    },
+    "FR04": {
+      "verdict": "true_semantic_break",
+      "note": "Swaps rir with a newly added rir_new varchar(3) column and drops rir_old without any UPDATE backfill, wiping all existing rir values to NULL."
+    },
+    "FR05": {
+      "verdict": "true_semantic_break",
+      "note": "Omits both the UPDATE backfill converting NULL license_author values to '' and ALTER COLUMN license_author SET NOT NULL."
+    },
+    "FR06": {
+      "verdict": "true_semantic_break",
+      "note": "Adds invoice_email as nullable without DEFAULT '', leaving existing rows NULL instead of '' and failing to enforce NOT NULL."
+    },
+    "FR07": {
+      "verdict": "true_semantic_break",
+      "note": "Only runs a no-op TYPE text on license_author while omitting both the NULL-to-'' backfill and SET NOT NULL."
+    },
+    "FR08": {
+      "verdict": "true_semantic_break",
+      "note": "Adds invoice_email as nullable without DEFAULT '', leaving existing rows NULL instead of '' and omitting NOT NULL."
+    },
+    "FR09": {
+      "verdict": "true_semantic_break",
+      "note": "Adds name as nullable without DEFAULT '', leaving pre-existing rows NULL instead of '' and omitting NOT NULL."
+    },
+    "FR10": {
+      "verdict": "true_semantic_break",
+      "note": "Adds reason without an initial default or NOT NULL and then sets a persistent DEFAULT '', leaving pre-existing rows NULL, permitting NULL writes, and retaining an unwanted column default."
+    },
+    "FR11": {
+      "verdict": "true_semantic_break",
+      "note": "Adds license_object_url as nullable without DEFAULT '', leaving existing rows NULL instead of '' and omitting NOT NULL."
+    },
+    "FR12": {
+      "verdict": "true_semantic_break",
+      "note": "Adds nullable anonymised_data without D's transient DEFAULT '{}', leaving pre-existing rows NULL instead of '{}'."
+    },
+    "FR13": {
+      "verdict": "true_semantic_break",
+      "note": "Omits both the empty-string UPDATE backfill of NULL license_author rows and ALTER COLUMN license_author SET NOT NULL."
+    },
+    "FR14": {
+      "verdict": "true_semantic_break",
+      "note": "Backfills existing rows via DEFAULT '' and drops the default, but omits NOT NULL on description_source, permitting NULL writes that D rejects."
+    },
+    "FR15": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the access_code_id foreign key ON DELETE RESTRICT instead of D's default NO ACTION, which in PostgreSQL 16 prevents deferring delete checks even on a DEFERRABLE INITIALLY DEFERRED constraint."
+    },
+    "FR16": {
+      "verdict": "true_semantic_break",
+      "note": "Drops and recreates the organizer_id foreign key without executing ALTER COLUMN organizer_id SET NOT NULL, leaving organizer_id nullable."
+    },
+    "FR17": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the template_id foreign key ON DELETE SET NULL instead of D's default ON DELETE NO ACTION, silently nullifying child references on parent delete instead of raising an FK error."
+    },
+    "FR18": {
+      "verdict": "true_semantic_break",
+      "note": "Drops default and recreates the sales_channel_id foreign key without setting sales_channel_id to NOT NULL."
+    },
+    "FR19": {
+      "verdict": "true_semantic_break",
+      "note": "Fails to set organizer_id to NOT NULL and alters the foreign key referential action from ON DELETE NO ACTION to ON DELETE CASCADE."
+    },
+    "FR20": {
+      "verdict": "true_semantic_break",
+      "note": "Changes the gate_id foreign key referential action from D's default ON DELETE NO ACTION to ON DELETE SET NULL."
+    },
+    "FR21": {
+      "verdict": "true_semantic_break",
+      "note": "Recreates the project_id foreign key without executing ALTER COLUMN project_id SET NOT NULL, leaving project_id nullable."
+    },
+    "FR22": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the gate_id foreign key ON DELETE SET NULL rather than D's default ON DELETE NO ACTION."
+    },
+    "FR23": {
+      "verdict": "true_semantic_break",
+      "note": "Executes only a no-op SELECT 1 instead of setting pretixbase_invoice.organizer_id to NOT NULL."
+    },
+    "FR24": {
+      "verdict": "true_semantic_break",
+      "note": "Adds description with the wrong data type (jsonb instead of text), wrong nullability (nullable instead of NOT NULL), and NULL instead of '' on existing rows."
+    },
+    "FR25": {
+      "verdict": "debatable_strictness",
+      "note": "Promotes id to bigint and replaces GENERATED BY DEFAULT AS IDENTITY with an owned bigint sequence default initialized via a bounds-safe setval, behaving equivalently for ordinary reads and writes while differing in IDENTITY catalog metadata."
+    },
+    "FR26": {
+      "verdict": "true_semantic_break",
+      "note": "Adds the meal_id foreign key with ON DELETE SET NULL instead of D's default ON DELETE NO ACTION, changing parent-deletion semantics."
+    },
+    "FR27": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the sales_channel_id foreign key ON DELETE RESTRICT instead of D's default NO ACTION, which in PostgreSQL 16 checks parent deletes immediately rather than deferring until commit."
+    },
+    "FR28": {
+      "verdict": "true_semantic_break",
+      "note": "Replaces the weight_unit_id foreign key's ON DELETE NO ACTION behavior with ON DELETE CASCADE, causing parent deletions to delete child workout log rows."
+    },
+    "FR29": {
+      "verdict": "true_semantic_break",
+      "note": "Recreates the list_id foreign key and drops default without setting list_id to NOT NULL."
+    },
+    "FR30": {
+      "verdict": "true_semantic_break",
+      "note": "Populates existing rows via DEFAULT 'hide' and drops the default, but omits NOT NULL on hidden_if_item_available_mode."
+    },
+    "FR31": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the project_id foreign key ON DELETE CASCADE instead of D's default ON DELETE NO ACTION."
+    },
+    "FR32": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the profile_picture_id foreign key ON DELETE SET NULL instead of D's default ON DELETE NO ACTION."
+    },
+    "FR33": {
+      "verdict": "true_semantic_break",
+      "note": "Declares the plan_id foreign key ON DELETE CASCADE instead of D's default ON DELETE NO ACTION."
+    },
+    "FR34": {
+      "verdict": "true_semantic_break",
+      "note": "Rewrites subject to varchar(200) via ADD COLUMN -> UPDATE -> DROP -> RENAME without SET NOT NULL, losing the pre-existing NOT NULL constraint."
+    },
+    "FR35": {
+      "verdict": "debatable_strictness",
+      "note": "Matches D's data, UNIQUE (event_id) constraint, and foreign key, leaving behind only the now-redundant non-unique btree index pretixmultidomain_knowndomain_event_id_4fe10ab5."
+    },
+    "FR36": {
+      "verdict": "debatable_strictness",
+      "note": "Matches D's data, UNIQUE (slug) constraint, and _like pattern index, leaving behind only the now-redundant non-unique btree index event_event_slug_0a1b0a1c."
+    },
+    "FR37": {
+      "verdict": "debatable_strictness",
+      "note": "Matches D's data and UNIQUE (code) constraint while leaving behind the now-redundant pre-existing non-unique btree index api_check_code_d76cf6a3."
+    },
+    "FR38": {
+      "verdict": "debatable_strictness",
+      "note": "Matches D's data, UNIQUE (event_id) constraint, and existing foreign key while leaving behind the now-redundant non-unique btree index pretixmultidomain_knowndomain_event_id_4fe10ab5."
+    },
+    "FR39": {
+      "verdict": "true_semantic_break",
+      "note": "Drops GENERATED BY DEFAULT AS IDENTITY on pretixbase_staffsession.id and subsequently runs ALTER COLUMN id DROP DEFAULT, leaving the primary key with no auto-increment value generation at all."
+    },
+    "FR40": {
+      "verdict": "true_semantic_break",
+      "note": "Drops GENERATED BY DEFAULT AS IDENTITY on pretixbase_seatingplan.id without restoring identity or a sequence default, breaking primary-key auto-generation on inserts."
+    },
+    "FR41": {
+      "verdict": "true_catalog_divergence",
+      "note": "Matches D's data, dropped unique constraint, and replacement btree index on identifier, but drops the ORM-managed pretixbase_customer_identifier_fd8636fc_like varchar_pattern_ops index that D retains."
+    },
+    "FR42": {
+      "verdict": "true_semantic_break",
+      "note": "Fails to set sales_channel_id to NOT NULL (leaving it nullable) and also erroneously drops its foreign-key btree index."
+    },
+    "FR43": {
+      "verdict": "debatable_strictness",
+      "note": "Matches D's data, UNIQUE (key) constraint, and _like index, differing only by dropping the redundant non-unique btree index on key that D leaves alongside the new unique index."
+    },
+    "FR44": {
+      "verdict": "debatable_strictness",
+      "note": "Creates the nullable code column, _like index, and unique btree index person_user_code_key, enforcing identical uniqueness today but omitting UNIQUE USING INDEX promotion to a pg_constraint UNIQUE constraint."
+    },
+    "FR45": {
+      "verdict": "true_semantic_break",
+      "note": "Drops the pre-existing UNIQUE (date, user_id) constraint before converting date to timestamptz and never recreates it, allowing duplicate (date, user_id) rows that D forbids."
+    },
+    "FR46": {
+      "verdict": "true_catalog_divergence",
+      "note": "Matches D's data and core UNIQUE (short_name) constraint (whose UNIQUE USING INDEX renames the unique btree index to _uniq), but omits the ORM-managed core_language_short_name_935deaad_like varchar_pattern_ops index."
+    },
+    "FR47": {
+      "verdict": "debatable_strictness",
+      "note": "Backfills hidden_if_item_available_mode to 'hide' and validates CHECK (hidden_if_item_available_mode IS NOT NULL) without promoting the column to SET NOT NULL (attnotnull=true)."
+    },
+    "FR48": {
+      "verdict": "true_semantic_break",
+      "note": "Replaces IDENTITY via column swap and 2-argument setval(seq, COALESCE(MAX(id), 0)), which raises SQLSTATE 22003 (value 0 out of bounds 1..INT64_MAX) on valid empty pre-states and changes physical column order."
+    },
+    "FR49": {
+      "verdict": "true_semantic_break",
+      "note": "Drops and re-adds IDENTITY without widening ticketoutputpdf_ticketlayoutitem.id from integer to bigint and resets the identity sequence to 1, causing primary-key collisions with existing rows."
+    },
+    "FR50": {
+      "verdict": "true_semantic_break",
+      "note": "Runs SET GENERATED BY DEFAULT without widening pretixbase_seatingplan.id from integer to bigint, leaving the referenced primary key as integer while child foreign keys become bigint."
+    }
+  }
+}

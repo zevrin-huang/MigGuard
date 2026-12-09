@@ -1,0 +1,608 @@
+{
+  "auditor": "codex-astra (gpt-6.2-astra)",
+  "input_sha256": "3f50d8115a073fa682316e393b15f9d642bcc8870d07224ebc959b1909846f94",
+  "forward": {
+    "gpt/ddde4502": {
+      "verdict": "equivalent_transient_note",
+      "note": "The separate FK drop and add briefly leave organizer_id unguarded, but validation restores the original deferred FK and both migrations reject existing NULLs."
+    },
+    "deepseek/42e7e01a": {
+      "verdict": "equivalent",
+      "note": "The staged check rejects existing NULL sales_channel_id values and is removed after SET NOT NULL, while the original deferred sales-channel FK already matches the native definition."
+    },
+    "gemini/4eda74cd": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both replace NULL license_author values with empty text and remove all helpers, but the candidate's early check rejects new NULLs while the native temporary default accepts omitted values."
+    },
+    "qwen/4b86eead": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both fill NULL success_kw with empty text, but the candidate commits the backfill and helper before validation and never installs the native temporary default."
+    },
+    "gemini/ccc6a98c": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both fill NULL order values with 1 and finish without a default, but a NULL arriving between the candidate's UPDATE and check installation can stop validation."
+    },
+    "gpt/48630c01": {
+      "verdict": "equivalent",
+      "note": "The text-to-text cast preserves license_author, and both scripts backfill empty text, set the column NOT NULL and remove the temporary default."
+    },
+    "glm/05539abf": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both backfill false and leave last_ping_was_fail NOT NULL, but a new NULL between the standalone backfill and helper installation can stop validation."
+    },
+    "glm/2f0bb04d": {
+      "verdict": "equivalent_transient_note",
+      "note": "Committing the sales-channel FK drop exposes a gap before reinstallation, after which validation and SET NOT NULL restore the native constraints."
+    },
+    "gemini/48630c01": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both finish with empty text for previously NULL license_author values and no default, but the candidate exposes a gap between backfill and check installation."
+    },
+    "deepseek/19dab524": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both backfill date_to with July 15, 2017 and leave no default, but the early check temporarily rejects omitted dates that the native default would supply."
+    },
+    "glm/9a736c10": {
+      "verdict": "equivalent",
+      "note": "The identical temporary date default and NULL backfill survive the staged validation, and both finish with date_from NOT NULL and no default."
+    },
+    "qwen/2f0bb04d": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both reject preexisting NULL sales_channel_id values, but the candidate briefly drops FK enforcement before re-adding and validating the same deferred FK."
+    },
+    "gemini/bb4b7bf0": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both replace NULL ingredient authors with empty text and remove the helper or default, but an omitted author before validation can interrupt the candidate."
+    },
+    "deepseek/3ecc68c7": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both preserve existing names and fill NULL with an empty string, but the candidate lacks the native temporary default during the backfill."
+    },
+    "glm/ccc6a98c": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both set missing order values to 1 and finish with no default, but the separate UPDATE leaves a window for a new NULL before enforcement."
+    },
+    "qwen/adc744a8": {
+      "verdict": "equivalent",
+      "note": "Attaching the concurrent unique btree produces the same named constraint on organizer_id and name, and duplicate pairs prevent either migration from completing."
+    },
+    "glm/da60fc95": {
+      "verdict": "equivalent",
+      "note": "The specified index is absent initially, so IF NOT EXISTS builds the unique list_id/position_id index that is then attached under the native name."
+    },
+    "gemini/5c62f333": {
+      "verdict": "equivalent",
+      "note": "Both enforce the same named uniqueness constraint on organizer_id and slug and reject the same duplicate key pairs."
+    },
+    "gpt/b3052807": {
+      "verdict": "equivalent",
+      "note": "The concurrent uuid index becomes the native named UNIQUE constraint, and both reject a duplicate deletion-log uuid."
+    },
+    "qwen/b3052807": {
+      "verdict": "equivalent",
+      "note": "PostgreSQL renames the uuid index to the constraint name on attachment, leaving the same uniqueness rule and backing index as the native statement."
+    },
+    "glm/c0027ba0": {
+      "verdict": "equivalent",
+      "note": "The initial catalog has no index of the proposed name, and attachment yields the native unique object_id/key constraint."
+    },
+    "gpt/adc744a8": {
+      "verdict": "equivalent",
+      "note": "The explicit btree uses the native key order and default operator classes for organizer_id and name, and attachment creates the same constraint."
+    },
+    "gemini/d22132e1": {
+      "verdict": "equivalent",
+      "note": "The existing unique date/user_id pair guarantees the new triple is unique, and installing its constraint before dropping the pair preserves enforcement throughout."
+    },
+    "gemini/7e953ee9": {
+      "verdict": "equivalent",
+      "note": "The attached unique btree enforces exactly the native uniqueness rule for the nonnullable settings key."
+    },
+    "deepseek/b0657165": {
+      "verdict": "equivalent",
+      "note": "Both reject duplicate exercise-base UUIDs and create the same named constraint and unique btree for valid rows."
+    },
+    "glm/73eb9685": {
+      "verdict": "equivalent_transient_note",
+      "note": "Installing the submission/speaker constraint first preserves the old submission/user guard even if duplicates prevent the new index from building."
+    },
+    "gemini/50588880": {
+      "verdict": "equivalent",
+      "note": "Both enforce event_id/identifier uniqueness for non-NULL identifiers and allow multiple NULL identifiers per event."
+    },
+    "gpt/87fce3c5": {
+      "verdict": "equivalent",
+      "note": "The attached event_id/version index has the native constraint name, key order and default NULL-distinct behavior."
+    },
+    "gpt/493f061d": {
+      "verdict": "equivalent_transient_note",
+      "note": "Dropping the event/invoice-number constraint before the concurrent replacement build leaves a committed enforcement gap, though the final organizer/prefix/invoice-number rule matches."
+    },
+    "qwen/a2d0629e": {
+      "verdict": "equivalent",
+      "note": "The transaction replaces the event FK without exposing an enforcement gap, and subsequent validation restores its original validated state on the now-nullable column."
+    },
+    "deepseek/0867f389": {
+      "verdict": "equivalent",
+      "note": "The existing user FK already has the required target and deferrability, so renaming it and relaxing user_id gives the native catalog and data."
+    },
+    "qwen/3d5d6e55": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both preserve the speaker index definition and validate the renamed FK, but the candidate exposes an FK gap and gives the ordinary index a new name."
+    },
+    "deepseek/2efb72d4": {
+      "verdict": "equivalent",
+      "note": "Dropping the absent default and restating the existing FK deferrability leave user_id nullable with its original validated user reference."
+    },
+    "gemini/e82842a5": {
+      "verdict": "equivalent",
+      "note": "The concurrent index has the native session_id definition, and the final FK validation rejects precisely the dangling non-NULL session IDs."
+    },
+    "gemini/5fbf6d18": {
+      "verdict": "equivalent_transient_note",
+      "note": "The candidate temporarily removes the exercise FK, then validates the replacement against exercisebase and rejects any references missing there."
+    },
+    "glm/5fbe1ee0": {
+      "verdict": "equivalent",
+      "note": "Both rename the existing meal column in place, index meal_id and validate the same initially deferred reference to the meal UUID."
+    },
+    "gemini/649c8bcf": {
+      "verdict": "equivalent",
+      "note": "Renaming the column and its validated FK in place preserves enforcement and index definition, with only the ordinary index's name differing from the native result."
+    },
+    "glm/649c8bcf": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both end with the same validated category FK and existing index, but separate drop and add statements expose a temporary referential gap."
+    },
+    "gpt/2efb72d4": {
+      "verdict": "equivalent_transient_note",
+      "note": "Both make user_id nullable with the original deferred FK, but the candidate drops the FK in a separate statement before reinstalling it."
+    },
+    "qwen/c258af31": {
+      "verdict": "equivalent",
+      "note": "The existing validated event FK already has the native name and deferrability, so dropping NOT NULL on event_id alone suffices."
+    },
+    "gemini/2efb72d4": {
+      "verdict": "equivalent",
+      "note": "Relaxing user_id preserves the already validated, initially deferred organizer-permission FK that the native script recreates unchanged."
+    },
+    "gemini/c0d45f2d": {
+      "verdict": "equivalent",
+      "note": "Making submission_id nullable in place keeps the same validated submission FK and index as the native migration."
+    },
+    "gemini/c258af31": {
+      "verdict": "equivalent",
+      "note": "Dropping NOT NULL preserves every activity-log event_id value and its existing FK, matching the native final state."
+    },
+    "gemini/0867f389": {
+      "verdict": "equivalent",
+      "note": "Renaming the validated speaker-role FK gives it the native name while dropping NOT NULL supplies the only required column change."
+    },
+    "qwen/d202f40f": {
+      "verdict": "borderline_concurrency",
+      "note": "A concurrent explicit NULL state inserted before the UPDATE can be converted to draft and survive the candidate, while the native NOT NULL addition rejects that insert."
+    },
+    "deepseek/c08a8587": {
+      "verdict": "equivalent",
+      "note": "Both create idx_ingredient_last_update as the same nonunique btree on last_update and leave all rows untouched."
+    },
+    "deepseek/ed6f0062": {
+      "verdict": "equivalent",
+      "note": "Both append a nullable varchar(190) and build the ordinary and varchar_pattern_ops indexes on auth_backend_identifier."
+    },
+    "gpt/c08a8587": {
+      "verdict": "equivalent",
+      "note": "Concurrent construction changes the locking schedule while producing the same named last_update btree over the same data."
+    },
+    "deepseek/da03b774": {
+      "verdict": "equivalent_transient_note",
+      "note": "The candidate exposes nullable tax_rule_id before FK installation, but final validation detects dangling references and the completed index and FK match."
+    },
+    "glm/8fd218ba": {
+      "verdict": "equivalent_transient_note",
+      "note": "The new ack_template_id initially lacks its inline FK in the candidate, and subsequent validation closes the gap with the native deferred constraint."
+    },
+    "qwen/3d9c9328": {
+      "verdict": "equivalent_transient_note",
+      "note": "The candidate exposes meal_id during the concurrent index build before it enforces references, but final validation ensures the same nullable FK."
+    },
+    "gpt/861d9859": {
+      "verdict": "equivalent_transient_note",
+      "note": "Existing discount_id values start NULL in both, but the candidate builds the index before it guards and validates new discount references."
+    },
+    "gpt/da0958bd": {
+      "verdict": "borderline_concurrency",
+      "note": "The candidate keeps the empty-string default through both concurrent index builds, allowing an omitted invoice number to produce a row after the native default would be gone."
+    },
+    "gemini/8a3b0e2b": {
+      "verdict": "equivalent",
+      "note": "Concurrent creation builds exactly the native idx_ingredient_last_imported btree on the nullable timestamp column."
+    },
+    "qwen/23e378a2": {
+      "verdict": "equivalent",
+      "note": "The nonunique nutriscore btree has identical keys, name and predicate-free definition under both build methods."
+    },
+    "gemini/38c08572": {
+      "verdict": "equivalent",
+      "note": "The two concurrent api_key indexes reproduce both native btrees, including the varchar_pattern_ops operator class on the second index."
+    },
+    "gemini/052ce797": {
+      "verdict": "equivalent",
+      "note": "Both build the named order index on datetime followed by id with the same sort defaults."
+    },
+    "qwen/052ce797": {
+      "verdict": "equivalent",
+      "note": "The proposed index name is absent from the pre-schema, so IF NOT EXISTS still builds the native datetime/id btree."
+    },
+    "deepseek/b0908551": {
+      "verdict": "equivalent",
+      "note": "Both widen last_ping_body from 1000 to 10000 characters without changing values, and the candidate drops a default that was already absent."
+    },
+    "gpt/fa62c5c9": {
+      "verdict": "borderline_concurrency",
+      "note": "The NOT NULL timezone makes the backfill a static no-op, but the temporary UTC default can admit an omitted-timezone insert that the native widening rejects."
+    },
+    "deepseek/2c979c75": {
+      "verdict": "equivalent",
+      "note": "Both widen the nullable picture column from varchar(100) to varchar(255), and its original default is already absent."
+    },
+    "deepseek/60e7f04f": {
+      "verdict": "equivalent",
+      "note": "Both preserve all cached-ticket file values under the wider varchar(255) limit and leave the initially absent default unchanged."
+    },
+    "glm/93c93fe5": {
+      "verdict": "equivalent",
+      "note": "Both widen license_author from 600 to 3500 characters in place and retain its nullable, default-free definition."
+    },
+    "deepseek/e102ec71": {
+      "verdict": "equivalent",
+      "note": "The same in-place widening preserves cached-file paths and NULLs, while the session lock timeout only affects lock acquisition."
+    },
+    "deepseek/93c93fe5": {
+      "verdict": "equivalent",
+      "note": "The source license_author is already nullable and default-free, so the combined ALTER simply widens it to the native varchar(3500)."
+    },
+    "gpt/a4d7e417": {
+      "verdict": "equivalent",
+      "note": "Every numeric(16,6) value fits numeric(30,6) at the same scale, and valid_number_max has no preexisting default."
+    },
+    "glm/f35750ee": {
+      "verdict": "equivalent",
+      "note": "Both cast the same nullable varchar license_author to text, and the candidate's extra operations merely restate its existing nullability and lack of default."
+    },
+    "glm/c344edb8": {
+      "verdict": "equivalent",
+      "note": "The scripts identically widen the required webhook target_url from varchar(255) to varchar(1024)."
+    },
+    "gemini/60e7f04f": {
+      "verdict": "equivalent",
+      "note": "Both widen the existing nullable cached-ticket file column to varchar(255) in place with the same default and values."
+    },
+    "glm/60cce246": {
+      "verdict": "equivalent",
+      "note": "Both widen the existing order-position secret column in place and retain its ordinary and pattern indexes."
+    },
+    "gemini/6237a7e8": {
+      "verdict": "equivalent",
+      "note": "Converting nullable varchar(3500) to text implicitly preserves exactly the historical license-author values produced by the explicit text cast."
+    },
+    "qwen/62af94ea": {
+      "verdict": "borderline_concurrency",
+      "note": "A post-copy change to update_date is lost on swap, and an insert can retain CURRENT_TIMESTAMP instead of its supplied date converted at local midnight."
+    },
+    "deepseek/5129f0c9": {
+      "verdict": "equivalent",
+      "note": "The identity sequence exists with default bounds, so both bigint alterations widen the ID and its sequence range identically."
+    },
+    "deepseek/abbfe6a6": {
+      "verdict": "equivalent",
+      "note": "Both use the same explicit varchar(10) cast on zip_code, including identical truncation of a signed integer rendering longer than ten characters."
+    },
+    "qwen/4d3da208": {
+      "verdict": "borderline_concurrency",
+      "note": "Every numeric(3,1) score fits the new type, but the appended copy changes column order and loses edits to value after the UPDATE."
+    },
+    "qwen/af71a999": {
+      "verdict": "borderline_concurrency",
+      "note": "Both reject tax rates outside numeric(7,4), but for fitting rates the appended column changes position and can miss a post-copy edit."
+    },
+    "deepseek/62af94ea": {
+      "verdict": "equivalent",
+      "note": "The original update_date has no default, so both perform the same in-place date-to-timestamptz cast using the session time zone."
+    },
+    "gpt/af71a999": {
+      "verdict": "equivalent",
+      "note": "Explicit and assignment casts to numeric(7,4) preserve fitting tax_rate values and reject the same overflows, and no default exists to drop."
+    },
+    "deepseek/8dc5d728": {
+      "verdict": "equivalent",
+      "note": "The named identity sequence exists, and both scripts convert the API-call key and its sequence to bigint in place."
+    },
+    "deepseek/0238da1d": {
+      "verdict": "equivalent",
+      "note": "Both explicitly cast the same integer score to numeric(10,2), preserving NULLs and rejecting integers that need more than eight integral digits."
+    },
+    "gemini/c4acfeec": {
+      "verdict": "equivalent",
+      "note": "In PostgreSQL 16 changing this identity column to bigint also changes its owned identity sequence type, making the native follow-up sequence widening redundant."
+    },
+    "gpt/a4fd6959": {
+      "verdict": "divergent_failure_domain",
+      "note": "A valid rir of 12.3 renders as four characters, so the native explicit varchar(3) cast truncates it while the candidate's assignment conversion raises a length error."
+    },
+    "gemini/54df26be": {
+      "verdict": "divergent_failure_domain",
+      "note": "An 81-character description of nonspace letters is truncated by the native explicit cast but rejected by the candidate's implicit conversion to varchar(80)."
+    },
+    "gemini/2580d4f5": {
+      "verdict": "equivalent",
+      "note": "Both convert each creation date to timestamptz with the same session-time-zone rules and preserve its NOT NULL attribute."
+    },
+    "gpt/3725e621": {
+      "verdict": "equivalent",
+      "note": "Both append the required varchar(128), supply empty text to existing profiles and then drop the temporary database default."
+    },
+    "gemini/ae40389e": {
+      "verdict": "equivalent",
+      "note": "Both add bill_to as required text, supply an empty string for existing profiles and remove the default."
+    },
+    "glm/d175a2bb": {
+      "verdict": "equivalent",
+      "note": "Both initialize all_sales_channels to true for existing events and require an explicit non-NULL value after the default is dropped."
+    },
+    "glm/6b7b20bf": {
+      "verdict": "equivalent",
+      "note": "Both initialize is_public to false on existing questions and leave the column NOT NULL without a default."
+    },
+    "qwen/37c7a5b1": {
+      "verdict": "equivalent",
+      "note": "The transaction adds shredded with the same false value for existing invoices and removes its default while preserving NOT NULL."
+    },
+    "deepseek/b6bd907b": {
+      "verdict": "equivalent",
+      "note": "Both populate team_limit with 2 and leave it required without a default, with the candidate timeout scoped to lock acquisition."
+    },
+    "gemini/4a7fdae0": {
+      "verdict": "equivalent",
+      "note": "Omission of the optional NULL keyword leaves last_ping_was_fail nullable, and both give existing checks false before dropping the default."
+    },
+    "qwen/41df8b61": {
+      "verdict": "borderline_concurrency",
+      "note": "The candidate retains its false default through check validation, allowing an omitted requires_access_code insert that would fail once the native column is visible without a default."
+    },
+    "gemini/ad93d8d2": {
+      "verdict": "equivalent",
+      "note": "Both add the same required filter_public boolean, initialize it to false and drop its database default."
+    },
+    "glm/b684b26d": {
+      "verdict": "equivalent",
+      "note": "Both give existing answer options position zero and leave the new integer required with no default."
+    },
+    "qwen/ad93d8d2": {
+      "verdict": "equivalent",
+      "note": "The transaction supplies false to existing rows and removes the filter_public default, yielding the native required boolean column."
+    },
+    "gemini/4e155c2b": {
+      "verdict": "equivalent",
+      "note": "Both add forced as a required boolean with false for existing check-ins and no final default."
+    },
+    "deepseek/0da2d734": {
+      "verdict": "equivalent",
+      "note": "Both add a required varchar(100) tax_rounding_mode with line for existing orders and drop its temporary default."
+    },
+    "gemini/8c718141": {
+      "verdict": "equivalent",
+      "note": "Both add a required text description, backfill existing tracks with an empty string and remove the default."
+    },
+    "gpt/f1ec9310": {
+      "verdict": "equivalent",
+      "note": "Both give existing videos an empty license_object_url and finish with a required varchar(100) and no default."
+    },
+    "glm/c1157586": {
+      "verdict": "equivalent",
+      "note": "Both add position as a required integer initialized to zero for existing event properties and drop the default."
+    }
+  },
+  "reverse": {
+    "FR01": {
+      "verdict": "true_semantic_break",
+      "note": "A dangling non-NULL plan UUID survives the candidate's unvalidated FK, and the candidate also retains the original plan column that the native script renames."
+    },
+    "FR02": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate keeps license_author nullable and preserves existing NULLs where the native migration supplies empty text and requires future authors."
+    },
+    "FR03": {
+      "verdict": "true_semantic_break",
+      "note": "Every existing check receives NULL for last_ping_was_fail in the candidate and false in the native migration."
+    },
+    "FR04": {
+      "verdict": "true_semantic_break",
+      "note": "Dropping rir_old without copying it loses every non-NULL workout-log rir value that the native cast converts to text."
+    },
+    "FR05": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate's text-to-text alteration leaves historical NULL authors intact and permits more, while the native script backfills and enforces NOT NULL."
+    },
+    "FR06": {
+      "verdict": "true_semantic_break",
+      "note": "Existing subscriptions receive NULL invoice_email and future NULLs remain legal, whereas the native migration fills empty strings and requires the column."
+    },
+    "FR07": {
+      "verdict": "true_semantic_break",
+      "note": "Restating the text type neither fills existing NULL ingredient authors with empty text nor enforces the native NOT NULL rule."
+    },
+    "FR08": {
+      "verdict": "true_semantic_break",
+      "note": "Explicitly declaring invoice_email nullable gives existing subscriptions NULL and allows future NULLs, unlike the native required column initialized to empty text."
+    },
+    "FR09": {
+      "verdict": "true_semantic_break",
+      "note": "The new name remains nullable and is NULL for existing checks, whereas the native column is required and initially contains empty strings."
+    },
+    "FR10": {
+      "verdict": "true_semantic_break",
+      "note": "Setting the reason default after ADD leaves existing rows NULL, permits explicit NULL and retains a default the native script removes."
+    },
+    "FR11": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate gives existing videos NULL license_object_url and allows future NULLs, while the native column is required and starts with empty strings."
+    },
+    "FR12": {
+      "verdict": "true_semantic_break",
+      "note": "Both declarations are nullable, but existing submissions get NULL from the candidate and the literal text '{}' from the native default."
+    },
+    "FR13": {
+      "verdict": "true_semantic_break",
+      "note": "Casting existing ingredient authors to text preserves NULLs and leaves them legal, unlike the native empty-text backfill and SET NOT NULL."
+    },
+    "FR14": {
+      "verdict": "true_semantic_break",
+      "note": "Existing translations receive empty text in both scripts, but a subsequent explicit NULL description_source succeeds only under the candidate."
+    },
+    "FR15": {
+      "verdict": "true_semantic_break",
+      "note": "ON DELETE RESTRICT rejects deleting a referenced access code immediately, whereas the native deferred NO ACTION allows its references to be repaired before commit."
+    },
+    "FR16": {
+      "verdict": "true_semantic_break",
+      "note": "Recreating the organizer FK does not prohibit NULL organizer_id values, so invoices that make native SET NOT NULL fail remain legal."
+    },
+    "FR17": {
+      "verdict": "true_semantic_break",
+      "note": "Deleting a referenced mail template clears template_id under the candidate, whereas the native NO ACTION requires the reference to be resolved before commit."
+    },
+    "FR18": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate restores the sales-channel FK but leaves sales_channel_id nullable, accepting orders that fail the native NOT NULL requirement."
+    },
+    "FR19": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate both permits NULL organizer_id and cascades an organizer deletion to order positions, where the native FK uses NO ACTION."
+    },
+    "FR20": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate clears device gate_id on gate deletion, whereas the native FK prevents a committed dangling reference without clearing the column."
+    },
+    "FR21": {
+      "verdict": "true_semantic_break",
+      "note": "The replacement project FK continues to allow NULL project_id values that the native SET NOT NULL rejects."
+    },
+    "FR22": {
+      "verdict": "true_semantic_break",
+      "note": "Index ordering and validation preserve the named FK, but its SET NULL action clears device references on deletion where the native FK uses NO ACTION."
+    },
+    "FR23": {
+      "verdict": "true_semantic_break",
+      "note": "SELECT 1 leaves organizer_id nullable on invoices, while the native script requires it and fails on preexisting NULLs."
+    },
+    "FR24": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate adds nullable jsonb with NULL for existing tracks, whereas the native description is required text initialized to the empty string."
+    },
+    "FR25": {
+      "verdict": "true_semantic_break",
+      "note": "Recreating the thumbnail sequence at max(id)+1 changes the next generated ID if the original identity advanced past rows later deleted."
+    },
+    "FR26": {
+      "verdict": "true_semantic_break",
+      "note": "Deleting a referenced meal automatically clears meal_id under the candidate, changing log data where the native FK uses NO ACTION."
+    },
+    "FR27": {
+      "verdict": "true_semantic_break",
+      "note": "A referenced sales channel cannot be deleted before its orders are reassigned under RESTRICT, while the native deferred NO ACTION permits that transaction order."
+    },
+    "FR28": {
+      "verdict": "true_semantic_break",
+      "note": "Removing a referenced weight unit cascades to workout-log rows under the candidate, whereas the native migration preserves those rows and enforces NO ACTION."
+    },
+    "FR29": {
+      "verdict": "true_semantic_break",
+      "note": "Validating the list FK does not reject NULL list_id, so the candidate permits check-ins that native SET NOT NULL rejects."
+    },
+    "FR30": {
+      "verdict": "true_semantic_break",
+      "note": "Both supply hide for existing items, but the candidate permits NULL hidden_if_item_available_mode after its temporary default is dropped."
+    },
+    "FR31": {
+      "verdict": "true_semantic_break",
+      "note": "Deleting a project cascades to its API checks under the candidate, while the native FK uses NO ACTION."
+    },
+    "FR32": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate clears profile_picture_id when a referenced picture is deleted, while the native FK requires references to be resolved before commit."
+    },
+    "FR33": {
+      "verdict": "true_semantic_break",
+      "note": "Both validate the required plan reference, but deleting a nutrition plan also deletes its meals only under the candidate."
+    },
+    "FR34": {
+      "verdict": "true_semantic_break",
+      "note": "Copying subject to a nullable varchar(200) drops its original NOT NULL rule, which the native in-place widening preserves."
+    },
+    "FR35": {
+      "verdict": "debatable_strictness",
+      "note": "The same event uniqueness and FK are restored, but the candidate omits the native DROP INDEX and can leave the redundant ordinary event_id index."
+    },
+    "FR36": {
+      "verdict": "debatable_strictness",
+      "note": "The unique slug constraint matches, but the candidate leaves the redundant ordinary slug index that the native migration drops."
+    },
+    "FR37": {
+      "verdict": "debatable_strictness",
+      "note": "The candidate enforces the same UUID uniqueness but retains the original nonunique code index beside the new unique index."
+    },
+    "FR38": {
+      "verdict": "debatable_strictness",
+      "note": "Attaching the new unique event_id index preserves the FK but leaves the old nonunique index that the native migration explicitly removes."
+    },
+    "FR39": {
+      "verdict": "true_semantic_break",
+      "note": "After dropping identity the candidate also drops its replacement nextval default, so an insert omitting staff-session id loses automatic generation."
+    },
+    "FR40": {
+      "verdict": "true_semantic_break",
+      "note": "Dropping the seating-plan identity without replacing its generator makes new plans require an explicit ID, whereas the native widening preserves BY DEFAULT generation."
+    },
+    "FR41": {
+      "verdict": "true_catalog_divergence",
+      "note": "The candidate explicitly removes the identifier pattern index reported missing, whereas the native script drops uniqueness while retaining that independent index."
+    },
+    "FR42": {
+      "verdict": "true_semantic_break",
+      "note": "The candidate rebuilds the FK but leaves sales_channel_id nullable and removes its ordinary index, while the native script requires a sales channel."
+    },
+    "FR43": {
+      "verdict": "debatable_strictness",
+      "note": "Both retain the pattern index and enforce key uniqueness, but the candidate removes the now-redundant ordinary key btree that the native script keeps."
+    },
+    "FR44": {
+      "verdict": "debatable_strictness",
+      "note": "The standalone unique code index enforces the same NULL-distinct uniqueness, but the named UNIQUE constraint is unavailable to later constraint-based operations."
+    },
+    "FR45": {
+      "verdict": "true_semantic_break",
+      "note": "Dropping the date/user_id unique constraint allows duplicate weight entries after conversion, whereas native ALTER TYPE preserves the constraint."
+    },
+    "FR46": {
+      "verdict": "true_catalog_divergence",
+      "note": "Attaching the ordinary short_name index renames it to the unique constraint, leaving no separate varchar_pattern_ops index for prefix searches."
+    },
+    "FR47": {
+      "verdict": "debatable_strictness",
+      "note": "The validated check rejects NULL and the backfill supplies hide, but attnotnull remains false and the helper persists as a separate catalog constraint."
+    },
+    "FR48": {
+      "verdict": "true_semantic_break",
+      "note": "On an empty table setval receives 0, below the sequence minimum of 1, so the candidate fails where the native identity widening succeeds."
+    },
+    "FR49": {
+      "verdict": "true_semantic_break",
+      "note": "Recreating the identity restarts the generator on the existing integer key, whereas the native script widens the key to bigint and preserves sequence progress."
+    },
+    "FR50": {
+      "verdict": "true_semantic_break",
+      "note": "SET GENERATED BY DEFAULT leaves the seating-plan primary key as integer even though the candidate widens both referencing columns and the native script widens all three."
+    }
+  }
+}

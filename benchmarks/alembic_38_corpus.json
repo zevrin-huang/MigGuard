@@ -1,0 +1,634 @@
+{
+  "funnel": [
+    {
+      "bootstrap_commands": 11,
+      "candidate_layers": {
+        "cd": 12,
+        "ci": 33,
+        "fk": 3,
+        "snn": 4,
+        "type": 9,
+        "uui": 2
+      },
+      "classified_candidates": 63,
+      "commit": "c4ee72f0c912b8ca477eeb08e44e930358e8d4ec",
+      "dispositions": {
+        "layer_quota": 4,
+        "no_logical_catalog_change": 5,
+        "selected": 14,
+        "selected_revision_already_represented": 9,
+        "target_absent_at_revision_start": 31
+      },
+      "git_url": "https://github.com/mlflow/mlflow.git",
+      "repo": "mlflow/mlflow",
+      "revisions_replayed": 40,
+      "statement_types": {
+        "AlterTableStmt": 39,
+        "CreateStmt": 29,
+        "IndexStmt": 34,
+        "InsertStmt": 1,
+        "SelectStmt": 104,
+        "UpdateStmt": 39
+      },
+      "tag": "v3.5.1"
+    },
+    {
+      "bootstrap_commands": 0,
+      "candidate_layers": {
+        "cd": 83,
+        "ci": 164,
+        "fk": 24,
+        "snn": 10,
+        "uui": 26
+      },
+      "classified_candidates": 307,
+      "commit": "c80e444246c8805f1dfb684267e0d88dbfcc8d38",
+      "dispositions": {
+        "layer_quota": 2,
+        "no_logical_catalog_change": 1,
+        "selected": 24,
+        "selected_revision_already_represented": 84,
+        "source_or_total_quota": 186,
+        "target_absent_at_revision_start": 10
+      },
+      "git_url": "https://github.com/PrefectHQ/prefect.git",
+      "repo": "PrefectHQ/prefect",
+      "revisions_replayed": 106,
+      "statement_types": {
+        "AlterEnumStmt": 3,
+        "AlterTableStmt": 166,
+        "CreateEnumStmt": 5,
+        "CreateExtensionStmt": 2,
+        "CreateStmt": 42,
+        "DeleteStmt": 8,
+        "DropStmt": 40,
+        "IndexStmt": 188,
+        "InsertStmt": 4,
+        "RenameStmt": 15,
+        "SelectStmt": 300,
+        "UpdateStmt": 125
+      },
+      "tag": "3.4.0"
+    }
+  ],
+  "groups": {
+    "PrefectHQ/prefect": {
+      "concurrent_indexes": 6,
+      "event_negative": 11,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 6,
+        "E4": 3,
+        "E5": 4,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 6,
+        "E4": 3,
+        "E5": 4,
+        "E6": 0
+      },
+      "n": 24,
+      "retained_locks_unavailable": 6,
+      "retained_writer_conflicting_lock": 18,
+      "squawk_any_alert": 24,
+      "squawk_availability_alert": 13,
+      "writer_blocking_work": 13
+    },
+    "PrefectHQ/prefect/cd": {
+      "concurrent_indexes": 0,
+      "event_negative": 5,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 5,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 5,
+      "squawk_any_alert": 5,
+      "squawk_availability_alert": 0,
+      "writer_blocking_work": 0
+    },
+    "PrefectHQ/prefect/ci": {
+      "concurrent_indexes": 5,
+      "event_negative": 5,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 3,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 3,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 8,
+      "retained_locks_unavailable": 5,
+      "retained_writer_conflicting_lock": 3,
+      "squawk_any_alert": 8,
+      "squawk_availability_alert": 3,
+      "writer_blocking_work": 3
+    },
+    "PrefectHQ/prefect/fk": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 3,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 3,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 3,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 3,
+      "squawk_any_alert": 3,
+      "squawk_availability_alert": 3,
+      "writer_blocking_work": 3
+    },
+    "PrefectHQ/prefect/snn": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 4,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 4,
+        "E6": 0
+      },
+      "n": 4,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 4,
+      "squawk_any_alert": 4,
+      "squawk_availability_alert": 4,
+      "writer_blocking_work": 4
+    },
+    "PrefectHQ/prefect/uui": {
+      "concurrent_indexes": 1,
+      "event_negative": 1,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 3,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 3,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 4,
+      "retained_locks_unavailable": 1,
+      "retained_writer_conflicting_lock": 3,
+      "squawk_any_alert": 4,
+      "squawk_availability_alert": 3,
+      "writer_blocking_work": 3
+    },
+    "all": {
+      "concurrent_indexes": 6,
+      "event_negative": 21,
+      "f2obs_event_counts": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 8,
+        "E4": 5,
+        "E5": 4,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 8,
+        "E4": 5,
+        "E5": 4,
+        "E6": 0
+      },
+      "n": 38,
+      "retained_locks_unavailable": 6,
+      "retained_writer_conflicting_lock": 32,
+      "squawk_any_alert": 38,
+      "squawk_availability_alert": 22,
+      "writer_blocking_work": 17
+    },
+    "cd": {
+      "concurrent_indexes": 0,
+      "event_negative": 10,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 10,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 10,
+      "squawk_any_alert": 10,
+      "squawk_availability_alert": 0,
+      "writer_blocking_work": 0
+    },
+    "ci": {
+      "concurrent_indexes": 5,
+      "event_negative": 5,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 4,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 4,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 9,
+      "retained_locks_unavailable": 5,
+      "retained_writer_conflicting_lock": 4,
+      "squawk_any_alert": 9,
+      "squawk_availability_alert": 4,
+      "writer_blocking_work": 4
+    },
+    "fk": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 5,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 5,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 5,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 5,
+      "squawk_any_alert": 5,
+      "squawk_availability_alert": 5,
+      "writer_blocking_work": 5
+    },
+    "mlflow/mlflow": {
+      "concurrent_indexes": 0,
+      "event_negative": 10,
+      "f2obs_event_counts": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 2,
+        "E4": 2,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 2,
+        "E4": 2,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 14,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 14,
+      "squawk_any_alert": 14,
+      "squawk_availability_alert": 9,
+      "writer_blocking_work": 4
+    },
+    "mlflow/mlflow/cd": {
+      "concurrent_indexes": 0,
+      "event_negative": 5,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 5,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 5,
+      "squawk_any_alert": 5,
+      "squawk_availability_alert": 0,
+      "writer_blocking_work": 0
+    },
+    "mlflow/mlflow/ci": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 1,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 1,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 1,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 1,
+      "squawk_any_alert": 1,
+      "squawk_availability_alert": 1,
+      "writer_blocking_work": 1
+    },
+    "mlflow/mlflow/fk": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 2,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 2,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 2,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 2,
+      "squawk_any_alert": 2,
+      "squawk_availability_alert": 2,
+      "writer_blocking_work": 2
+    },
+    "mlflow/mlflow/tn": {
+      "concurrent_indexes": 0,
+      "event_negative": 5,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 5,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 5,
+      "squawk_any_alert": 5,
+      "squawk_availability_alert": 5,
+      "writer_blocking_work": 0
+    },
+    "mlflow/mlflow/tr": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 1,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 1,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 1,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 1,
+      "squawk_any_alert": 1,
+      "squawk_availability_alert": 1,
+      "writer_blocking_work": 1
+    },
+    "risk_layers": {
+      "concurrent_indexes": 6,
+      "event_negative": 6,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 7,
+        "E4": 5,
+        "E5": 4,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 7,
+        "E4": 5,
+        "E5": 4,
+        "E6": 0
+      },
+      "n": 22,
+      "retained_locks_unavailable": 6,
+      "retained_writer_conflicting_lock": 16,
+      "squawk_any_alert": 22,
+      "squawk_availability_alert": 16,
+      "writer_blocking_work": 16
+    },
+    "snn": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 4,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 4,
+        "E6": 0
+      },
+      "n": 4,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 4,
+      "squawk_any_alert": 4,
+      "squawk_availability_alert": 4,
+      "writer_blocking_work": 4
+    },
+    "tn": {
+      "concurrent_indexes": 0,
+      "event_negative": 5,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 5,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 5,
+      "squawk_any_alert": 5,
+      "squawk_availability_alert": 5,
+      "writer_blocking_work": 0
+    },
+    "tr": {
+      "concurrent_indexes": 0,
+      "event_negative": 0,
+      "f2obs_event_counts": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 1,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 1,
+        "E2": 0,
+        "E3": 1,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 1,
+      "retained_locks_unavailable": 0,
+      "retained_writer_conflicting_lock": 1,
+      "squawk_any_alert": 1,
+      "squawk_availability_alert": 1,
+      "writer_blocking_work": 1
+    },
+    "uui": {
+      "concurrent_indexes": 1,
+      "event_negative": 1,
+      "f2obs_event_counts": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 3,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "f2obs_tasks_with_event": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 3,
+        "E4": 0,
+        "E5": 0,
+        "E6": 0
+      },
+      "n": 4,
+      "retained_locks_unavailable": 1,
+      "retained_writer_conflicting_lock": 3,
+      "squawk_any_alert": 4,
+      "squawk_availability_alert": 3,
+      "writer_blocking_work": 3
+    }
+  },
+  "n": 38,
+  "target_seed_rows": 8,
+  "tool_sha256": {
+    "frozen_observations_py": "4f7d0568ec80b330b26698542e56dd90dc0e947136a85c9955bf148c30eb680a",
+    "observe_postgres": "e0765573b232b61b29eafb3653fb595d0aa191f658735652368bb57ab035aeca",
+    "squawk": "62e2df12169cfdc77bb5f151261cdce419db9b72c49816d6fbcc421314bf1083",
+    "stock_postgres": "302fa1f05283855561120651e1478cff345a22cb14dd1791e522ca1cbd3e11ce"
+  },
+  "tool_versions": {
+    "postgres": "16.15",
+    "squawk": "2.74.0"
+  }
+}
