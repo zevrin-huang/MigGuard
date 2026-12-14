@@ -1,0 +1,24 @@
+{
+  "release": "v1.0-pvldb20",
+  "filename": "migguard_v1_trajectories_9980.tar.gz",
+  "bytes": 1586253,
+  "sha256": "e7f76fcb4482c5ab1073ae7e16fd895b214a585722efade4c5a746ef7f2e5716",
+  "jsonl_sha256": "70d92edf2d326d87c705cc139c35e1fcbb42f5df14229d7c1209c5917d884d17",
+  "n": 9980,
+  "by_framework": {
+    "alembic": 1140,
+    "django": 8840
+  },
+  "by_arm": {
+    "default": 1490,
+    "zero_dt_prompt": 1490,
+    "catalog_only": 1490,
+    "catalog_squawk": 1490,
+    "migguard_repair": 1490,
+    "squawk_k3": 1490,
+    "zero_dt_protocol": 1040
+  },
+  "turns": 13381,
+  "terminal_errors": 2,
+  "note": "One record per registered cell. Replay errors retain terminal verdicts with no stored attempts. best_by_budget scores the incumbent, not necessarily the current candidate."
+}

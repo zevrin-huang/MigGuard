@@ -1,0 +1,2 @@
+pglast==6.17
+psycopg2-binary==2.9.13

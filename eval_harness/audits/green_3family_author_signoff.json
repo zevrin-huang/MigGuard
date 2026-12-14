@@ -1,0 +1,2439 @@
+{
+  "schema_version": 1,
+  "author": "Zebin Huang",
+  "recorded_at_utc": "2026-12-12T06:02:04.018285+00:00",
+  "decision_rule": "two_of_three_majority_with_explicit_overrides",
+  "lf_sha256": {
+    "green_blind_audit_150_input.json": "c3081875c97b83e25b9c11a1392d8d1e11e0519cc6baa1021de1bc792be27570",
+    "green_blind_audit_150_opus.json": "c24248835744cbc3b27460d8f51de309d6d8e47138b997a1e2a2cf935daf4a37",
+    "green_blind_audit_150_astra.json": "b27500b19eed91f93b03320b6913866913fd88efff496c4e938a5b5799c68743",
+    "green_blind_audit_150_carbon.json": "cb4c5a32c9d641758c58584e7129176610141e11311f39a13d6aca09c97964b1",
+    "green_blind_audit_50_catsq_input.json": "42bdfa4b98447db0a3543b2c0945c3e7b348e7dfaaedf295520fe519534df3fc",
+    "green_blind_audit_50_catsq_opus.json": "4ab990fad9d4b2b2e3d661ddf13db30fd9209835fdec71c19468a9f24998d6d5",
+    "green_blind_audit_50_catsq_astra.json": "0ee1d86abae2f105c3c42fd039837424ca1d83e560c6ca386a2e64762b82ba06",
+    "green_blind_audit_50_catsq_carbon.json": "00ba14df1d6227d587a431d066bc592a4027c26531dee019c029ee0942af1719"
+  },
+  "overrides": {},
+  "final_counts": {
+    "main_forward": {
+      "equivalent": 82,
+      "equivalent_transient_note": 14,
+      "borderline_concurrency": 0,
+      "divergent_failure_domain": 4
+    },
+    "main_reverse": {
+      "true_semantic_break": 46,
+      "true_catalog_divergence": 3,
+      "debatable_strictness": 1,
+      "false_rejection": 0
+    },
+    "catsq_forward": {
+      "equivalent": 41,
+      "equivalent_transient_note": 7,
+      "borderline_concurrency": 0,
+      "divergent_failure_domain": 2
+    }
+  },
+  "items": {
+    "main:G001": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G001",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G002": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G002",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G003": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G003",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G004": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G004",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G005": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G005",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G006": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G006",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G007": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G007",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G008": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G008",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G009": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G009",
+      "votes": {
+        "Claude": "divergent_failure_domain",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "divergent_failure_domain"
+      },
+      "majority_verdict": "divergent_failure_domain",
+      "final_verdict": "divergent_failure_domain"
+    },
+    "main:G010": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G010",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G011": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G011",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G012": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G012",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G013": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G013",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G014": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G014",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G015": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G015",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G016": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G016",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G017": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G017",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G018": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G018",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G019": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G019",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G020": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G020",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G021": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G021",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G022": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G022",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G023": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G023",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G024": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G024",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G025": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G025",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G026": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G026",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G027": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G027",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G028": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G028",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G029": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G029",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G030": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G030",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G031": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G031",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G032": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G032",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G033": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G033",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G034": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G034",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G035": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G035",
+      "votes": {
+        "Claude": "divergent_failure_domain",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "divergent_failure_domain"
+      },
+      "majority_verdict": "divergent_failure_domain",
+      "final_verdict": "divergent_failure_domain"
+    },
+    "main:G036": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G036",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G037": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G037",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G038": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G038",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G039": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G039",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G040": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G040",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G041": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G041",
+      "votes": {
+        "Claude": "divergent_failure_domain",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "divergent_failure_domain"
+      },
+      "majority_verdict": "divergent_failure_domain",
+      "final_verdict": "divergent_failure_domain"
+    },
+    "main:G042": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G042",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G043": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G043",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G044": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G044",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G045": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G045",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G046": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G046",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G047": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G047",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G048": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G048",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G049": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G049",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G050": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G050",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G051": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G051",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G052": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G052",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G053": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G053",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G054": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G054",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G055": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G055",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G056": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G056",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G057": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G057",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G058": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G058",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G059": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G059",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G060": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G060",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G061": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G061",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G062": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G062",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G063": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G063",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G064": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G064",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G065": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G065",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G066": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G066",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G067": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G067",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G068": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G068",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G069": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G069",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G070": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G070",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G071": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G071",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G072": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G072",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G073": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G073",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G074": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G074",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G075": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G075",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G076": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G076",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G077": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G077",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G078": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G078",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G079": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G079",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G080": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G080",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G081": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G081",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G082": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G082",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G083": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G083",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G084": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G084",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G085": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G085",
+      "votes": {
+        "Claude": "divergent_failure_domain",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "divergent_failure_domain"
+      },
+      "majority_verdict": "divergent_failure_domain",
+      "final_verdict": "divergent_failure_domain"
+    },
+    "main:G086": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G086",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G087": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G087",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G088": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G088",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G089": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G089",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G090": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G090",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G091": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G091",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G092": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G092",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G093": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G093",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G094": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G094",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G095": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G095",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G096": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G096",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G097": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G097",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G098": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G098",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G099": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G099",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "main:G100": {
+      "scope": "main",
+      "split": "forward",
+      "item_id": "G100",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "main:G101": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G101",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G102": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G102",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G103": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G103",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G104": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G104",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G105": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G105",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G106": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G106",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G107": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G107",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G108": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G108",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G109": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G109",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G110": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G110",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G111": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G111",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G112": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G112",
+      "votes": {
+        "Claude": "debatable_strictness",
+        "Codex": "true_catalog_divergence",
+        "Gemini": "true_catalog_divergence"
+      },
+      "majority_verdict": "true_catalog_divergence",
+      "final_verdict": "true_catalog_divergence"
+    },
+    "main:G113": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G113",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G114": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G114",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G115": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G115",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G116": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G116",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G117": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G117",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G118": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G118",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G119": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G119",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G120": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G120",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G121": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G121",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G122": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G122",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G123": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G123",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G124": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G124",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G125": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G125",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G126": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G126",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G127": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G127",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G128": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G128",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G129": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G129",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G130": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G130",
+      "votes": {
+        "Claude": "true_catalog_divergence",
+        "Codex": "true_catalog_divergence",
+        "Gemini": "true_catalog_divergence"
+      },
+      "majority_verdict": "true_catalog_divergence",
+      "final_verdict": "true_catalog_divergence"
+    },
+    "main:G131": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G131",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G132": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G132",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G133": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G133",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G134": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G134",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G135": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G135",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G136": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G136",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G137": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G137",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G138": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G138",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G139": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G139",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_catalog_divergence",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G140": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G140",
+      "votes": {
+        "Claude": "debatable_strictness",
+        "Codex": "true_semantic_break",
+        "Gemini": "debatable_strictness"
+      },
+      "majority_verdict": "debatable_strictness",
+      "final_verdict": "debatable_strictness"
+    },
+    "main:G141": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G141",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G142": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G142",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G143": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G143",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G144": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G144",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G145": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G145",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G146": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G146",
+      "votes": {
+        "Claude": "debatable_strictness",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G147": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G147",
+      "votes": {
+        "Claude": "true_catalog_divergence",
+        "Codex": "true_catalog_divergence",
+        "Gemini": "true_catalog_divergence"
+      },
+      "majority_verdict": "true_catalog_divergence",
+      "final_verdict": "true_catalog_divergence"
+    },
+    "main:G148": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G148",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G149": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G149",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "main:G150": {
+      "scope": "main",
+      "split": "reverse",
+      "item_id": "G150",
+      "votes": {
+        "Claude": "true_semantic_break",
+        "Codex": "true_semantic_break",
+        "Gemini": "true_semantic_break"
+      },
+      "majority_verdict": "true_semantic_break",
+      "final_verdict": "true_semantic_break"
+    },
+    "catsq:G001": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G001",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G002": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G002",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G003": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G003",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G004": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G004",
+      "votes": {
+        "Claude": "divergent_failure_domain",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "divergent_failure_domain"
+      },
+      "majority_verdict": "divergent_failure_domain",
+      "final_verdict": "divergent_failure_domain"
+    },
+    "catsq:G005": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G005",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G006": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G006",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G007": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G007",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G008": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G008",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G009": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G009",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G010": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G010",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G011": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G011",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G012": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G012",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G013": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G013",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G014": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G014",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G015": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G015",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G016": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G016",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G017": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G017",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G018": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G018",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G019": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G019",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G020": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G020",
+      "votes": {
+        "Claude": "divergent_failure_domain",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "divergent_failure_domain"
+      },
+      "majority_verdict": "divergent_failure_domain",
+      "final_verdict": "divergent_failure_domain"
+    },
+    "catsq:G021": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G021",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G022": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G022",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G023": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G023",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G024": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G024",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G025": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G025",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G026": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G026",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G027": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G027",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G028": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G028",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G029": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G029",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G030": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G030",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G031": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G031",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G032": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G032",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G033": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G033",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G034": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G034",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G035": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G035",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G036": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G036",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G037": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G037",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G038": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G038",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G039": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G039",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G040": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G040",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G041": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G041",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G042": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G042",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent_transient_note"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G043": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G043",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "divergent_failure_domain",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G044": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G044",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G045": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G045",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G046": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G046",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G047": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G047",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G048": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G048",
+      "votes": {
+        "Claude": "equivalent_transient_note",
+        "Codex": "equivalent_transient_note",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent_transient_note",
+      "final_verdict": "equivalent_transient_note"
+    },
+    "catsq:G049": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G049",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    },
+    "catsq:G050": {
+      "scope": "catsq",
+      "split": "forward",
+      "item_id": "G050",
+      "votes": {
+        "Claude": "equivalent",
+        "Codex": "equivalent",
+        "Gemini": "equivalent"
+      },
+      "majority_verdict": "equivalent",
+      "final_verdict": "equivalent"
+    }
+  }
+}

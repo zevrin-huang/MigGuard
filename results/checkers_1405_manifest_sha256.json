@@ -1,0 +1,74 @@
+{
+  "release": "v1.0-pvldb20",
+  "filename": "migguard_v1_checkers_1405_manifest.tar.gz",
+  "bytes": 19377950,
+  "sha256": "612ea30ddb460c289fbcdb8f4b706c1220d79edb6286ff1fb4e546148086b59f",
+  "jsonl_sha256": "dfa54cdf562290951e4d39f687a8a27af5b96450bb501fcca05b89e946f2bf97",
+  "checker_options_sha256": "44c8625467b5ee60ab1be0e4a4f0f599483dd0a51675650049aa8f54cbac3159",
+  "n": 1405,
+  "by_cohort": {
+    "canonical": 776,
+    "stress": 629
+  },
+  "by_class": {
+    "C1": 6,
+    "C2": 92,
+    "C3": 437,
+    "C4": 870
+  },
+  "by_framework": {
+    "alembic": 107,
+    "django": 1298
+  },
+  "by_layer": {
+    "cd": 359,
+    "ci": 235,
+    "fk": 104,
+    "snn": 162,
+    "tn": 345,
+    "tr": 87,
+    "uui": 113
+  },
+  "by_suite": {
+    "alembic_76": 76,
+    "django_day1_120": 120,
+    "django_holdout_520": 520,
+    "g1_60": 60,
+    "llm_and_hard_cases": 629
+  },
+  "by_cohort_class": {
+    "canonical": {
+      "C1": 4,
+      "C2": 6,
+      "C3": 213,
+      "C4": 553
+    },
+    "stress": {
+      "C1": 2,
+      "C2": 86,
+      "C3": 224,
+      "C4": 317
+    }
+  },
+  "by_cohort_layer": {
+    "canonical": {
+      "cd": 191,
+      "ci": 174,
+      "fk": 80,
+      "snn": 81,
+      "tn": 107,
+      "tr": 46,
+      "uui": 97
+    },
+    "stress": {
+      "cd": 168,
+      "ci": 61,
+      "fk": 24,
+      "snn": 81,
+      "tn": 238,
+      "tr": 41,
+      "uui": 16
+    }
+  },
+  "note": "Figure 4 uses all 1,405 inputs. The silent C2 denominator is 92 (6 canonical and 86 stress). Each setup includes its seed data."
+}
