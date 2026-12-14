@@ -1,0 +1,608 @@
+{
+  "input_sha256": "c3081875c97b83e25b9c11a1392d8d1e11e0519cc6baa1021de1bc792be27570",
+  "auditor": "Codex",
+  "forward": {
+    "G001": {
+      "verdict": "equivalent",
+      "rationale": "Both forms give existing activity rows false and leave is_orga_action required with no default."
+    },
+    "G002": {
+      "verdict": "equivalent",
+      "rationale": "Both add requires_access_code as a required boolean, initialize it to false and remove the default."
+    },
+    "G003": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Both widen the identity and its sequence to bigint, but the candidate can abort after two seconds waiting for a lock that the native DDL would wait to acquire."
+    },
+    "G004": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize position to zero and retain NOT NULL after removing the integer default."
+    },
+    "G005": {
+      "verdict": "equivalent",
+      "rationale": "Both give existing rows filter_public = false and require a value on subsequent inserts."
+    },
+    "G006": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent build checks uniqueness on (organizer_id, slug) before the index is attached as the same unique constraint."
+    },
+    "G007": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize source to 'user' and leave a required varchar(10) with no default."
+    },
+    "G008": {
+      "verdict": "equivalent",
+      "rationale": "Both widen original_price from numeric(7,2) to numeric(13,2) with the same scale and conversion."
+    },
+    "G009": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "For numeric(3,1) value 12.3, the native explicit varchar(3) cast truncates to '12.'. The candidate produces text '12.3', which fails assignment to varchar(3)."
+    },
+    "G010": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize get_gravatar to false and leave it required with no default."
+    },
+    "G011": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrently built unique btree on (user_id, submission_id) becomes the backing index of the same unique constraint."
+    },
+    "G012": {
+      "verdict": "equivalent",
+      "rationale": "Both add the same required boolean with an initial false value and then remove its default."
+    },
+    "G013": {
+      "verdict": "equivalent",
+      "rationale": "Both widen license_author from varchar(60) to varchar(200) in place."
+    },
+    "G014": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate briefly exposes meal_id before installing the FK, then validates the same initially deferred reference and builds the same btree."
+    },
+    "G015": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The varchar-to-text conversion matches, but a lock wait longer than five seconds can abort the candidate while the native ALTER could succeed."
+    },
+    "G016": {
+      "verdict": "equivalent",
+      "rationale": "Both populate required with false and remove the default while retaining NOT NULL."
+    },
+    "G017": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize benefit_ignore_voucher_discounted to false and leave it required with no default."
+    },
+    "G018": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The old uniqueness rule remains active during the concurrent build, then the candidate attaches the unique (submission_id, speaker_id) index and removes the old rule."
+    },
+    "G019": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both replace null names with empty strings and finish with a required column and no default. The candidate validates and removes a temporary check."
+    },
+    "G020": {
+      "verdict": "equivalent",
+      "rationale": "Renaming unit_id preserves the existing deferred FK to core_repetitionunit and its index. The additional object renames are normalized."
+    },
+    "G021": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Renaming the column preserves the initially deferred FK, but NOWAIT fails immediately on a conflicting lock where the native DDL could wait and succeed."
+    },
+    "G022": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate stages the nullable access_code_id, builds its btree and validates the initially deferred FK to submission_submitteraccesscode."
+    },
+    "G023": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The final ack_template_id column, btree and validated initially deferred FK match after a temporary interval before FK installation."
+    },
+    "G024": {
+      "verdict": "equivalent",
+      "rationale": "The starting license_author is nullable with no default, so the additional DROP clauses preserve its attributes and the conversion to text matches."
+    },
+    "G025": {
+      "verdict": "equivalent",
+      "rationale": "Both convert the existing varchar license_author to unrestricted text without changing its values."
+    },
+    "G026": {
+      "verdict": "equivalent",
+      "rationale": "Both populate filter_default_fail with false and leave a required boolean without a default."
+    },
+    "G027": {
+      "verdict": "equivalent",
+      "rationale": "Both give existing workouts is_template = false and remove the default while retaining NOT NULL."
+    },
+    "G028": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The required varchar(19) is initialized to the empty string in both forms. The candidate builds the same ordinary and varchar_pattern_ops indexes concurrently."
+    },
+    "G029": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both replace null authors with empty strings and finish with NOT NULL and no default. The candidate validates and drops its temporary check."
+    },
+    "G030": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize existing rows to false and leave last_ping_was_fail nullable with no default."
+    },
+    "G031": {
+      "verdict": "equivalent",
+      "rationale": "The starting license_object_url is required and has no default, so reasserting those attributes after widening to varchar(200) preserves the native result."
+    },
+    "G032": {
+      "verdict": "equivalent",
+      "rationale": "Both widen the same varchar(60) license_author column to varchar(200)."
+    },
+    "G033": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize team_limit to 2, preserve NOT NULL and remove the default."
+    },
+    "G034": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The staged migration builds the access_code_id btree and validates the same initially deferred reference after adding the nullable column."
+    },
+    "G035": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Dropping and recreating the identity restarts its sequence at 1. The native widening preserves sequence progress, so subsequent generated IDs can differ or collide."
+    },
+    "G036": {
+      "verdict": "equivalent",
+      "rationale": "Both add a required varchar(100) slug, initialize existing rows to the empty string and drop the default."
+    },
+    "G037": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The replacement FK is temporarily unvalidated, then validation restores the same deferred NO ACTION reference on the now-nullable event_id."
+    },
+    "G038": {
+      "verdict": "equivalent",
+      "rationale": "Both widen the required target_url from varchar(255) to varchar(1024) in place."
+    },
+    "G039": {
+      "verdict": "equivalent",
+      "rationale": "Converting license_author from varchar(3500) to text uses the same value conversion with or without the explicit text cast."
+    },
+    "G040": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate installs the deferred session FK before building the btree and validates existing references afterward. The same UUID keys and index remain."
+    },
+    "G041": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Recreating the staff-session identity at 1 loses sequence progress and risks a primary-key collision after migration. Native DDL widens the existing sequence in place."
+    },
+    "G042": {
+      "verdict": "equivalent",
+      "rationale": "Both coerce tax_rate to numeric(7,4), including overflow for values requiring more than three integer digits."
+    },
+    "G043": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent build yields the same unique btree with the same three keys and external_id IS NOT NULL predicate."
+    },
+    "G044": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The temporary validated check proves list_id is nonnull before SET NOT NULL. The original initially deferred FK stays in place."
+    },
+    "G045": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize all_sales_channels to true and leave a required boolean without a default."
+    },
+    "G046": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both fill existing unit_id values with 1 and require parent ID 1 when settings exist. The candidate commits the column before checking that dependency, then validates the deferred FK and supplies the same btree."
+    },
+    "G047": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize active to true and leave the column required with no default."
+    },
+    "G048": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate stages the btree and FK after adding nullable seat_id. Validation finishes with the same initially deferred NO ACTION reference."
+    },
+    "G049": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The final speaker FK and index match, but the session-level five-second lock timeout adds a failure condition during migration and persists afterward."
+    },
+    "G050": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Both widen the gift-card keys and restore the two deferred references and indexes, but NOWAIT can abort on contention where native DDL would wait."
+    },
+    "G051": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize description to the empty string and remove its default while retaining NOT NULL."
+    },
+    "G052": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate retains the existing varchar_pattern_ops index, attaches a concurrent unique slug index and removes the superseded ordinary btree."
+    },
+    "G053": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Validating and dropping the temporary check leaves sales_channel_id required and preserves the existing initially deferred FK."
+    },
+    "G054": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both replace null filter_subject values with false and end with NOT NULL and no default. The candidate temporarily uses a check to establish non-nullability."
+    },
+    "G055": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize is_reviewer to false and leave a required boolean with no default."
+    },
+    "G056": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize question_required to 'optional' and retain varchar(14) NOT NULL after dropping the default."
+    },
+    "G057": {
+      "verdict": "equivalent",
+      "rationale": "Both give existing score categories is_independent = false and leave the column required without a default."
+    },
+    "G058": {
+      "verdict": "equivalent",
+      "rationale": "Both widen target_url from varchar(255) to varchar(1024) and preserve NOT NULL."
+    },
+    "G059": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize question_required to 'optional' and remove its default while retaining varchar(14) NOT NULL."
+    },
+    "G060": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The concurrent build requires the old date/user uniqueness constraint to have been dropped in a prior transaction. A duplicate nonnull triple can commit in that gap and make the build fail, whereas the native constraint change can run atomically."
+    },
+    "G061": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The nullable project_id and its btree are installed before the candidate validates the same initially deferred FK to accounts_project."
+    },
+    "G062": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize description_source to empty text and leave it required without a default."
+    },
+    "G063": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate builds both unique btrees concurrently before attaching them. Their event/code and event/user key order and null handling match the native constraints."
+    },
+    "G064": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize is_public to false and drop the default while retaining NOT NULL."
+    },
+    "G065": {
+      "verdict": "equivalent",
+      "rationale": "Renaming repetition_unit_id carries its values, btree and initially deferred FK to the new column name. Renaming the existing FK and index changes only normalized names."
+    },
+    "G066": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate adds the nullable integer discount_id and its btree in stages, then validates the same initially deferred discount FK."
+    },
+    "G067": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The staged update_template_id FK ultimately references mail_mailtemplate with the native deferrability, validation status and btree."
+    },
+    "G068": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "With btree_gin in the starting schema, both build a GIN index on alias using the same default operator class. The candidate builds it concurrently."
+    },
+    "G069": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate validates a temporary nonnull check and the replacement FK. The final list_id is required and references the same parent with deferred NO ACTION semantics."
+    },
+    "G070": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both fill existing settings with unit_id = 1 and require a matching parent for those rows. The candidate creates the column and index before checking existing references, so a validation failure occurs later."
+    },
+    "G071": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate builds the update_template_id btree before adding and validating the same initially deferred FK to mail_mailtemplate."
+    },
+    "G072": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The stronger date/user uniqueness rule remains until the three-key unique index is ready. Attaching it and dropping the old constraint yields the native keys and null handling."
+    },
+    "G073": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize name to the empty string, then leave varchar(100) NOT NULL with no default."
+    },
+    "G074": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The nullable exercise_base_id, btree and validated deferred reference to exercises_exercisebase match after staged installation."
+    },
+    "G075": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize error to the empty string and drop the default while retaining varchar(200) NOT NULL."
+    },
+    "G076": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrently built unique (user_id, project_id) btree is attached as the native two-column unique constraint."
+    },
+    "G077": {
+      "verdict": "equivalent",
+      "rationale": "Both widen the required variant from varchar(14) to varchar(15) in place."
+    },
+    "G078": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Both explicitly cast rir to varchar(3), including identical truncation. The candidate adds a two-second lock timeout that can abort an otherwise successful migration."
+    },
+    "G079": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both build an ordinary btree on nutriscore with the same key and uniqueness. The candidate builds it concurrently."
+    },
+    "G080": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize tags to the empty string and leave varchar(500) NOT NULL without a default."
+    },
+    "G081": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The nullable project_id, btree and validated initially deferred FK match. Explicit ON DELETE NO ACTION is PostgreSQL's default."
+    },
+    "G082": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both replace null date_to values with 2017-07-15 and remove the default after enforcing NOT NULL. The candidate repeats the backfill after installing its temporary check."
+    },
+    "G083": {
+      "verdict": "equivalent",
+      "rationale": "The starting license_author is nullable with no default, so its conversion to text and both final attributes match."
+    },
+    "G084": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The staged review_id btree and FK finish with the same nullable integer and validated initially deferred reference to submission_review."
+    },
+    "G085": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Dropping the bank-transaction identity and recreating it at 1 loses sequence progress. Native widening preserves the next generated value."
+    },
+    "G086": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent index enforces the same (event_id, identifier) uniqueness and NULL treatment before becoming the constraint's backing index."
+    },
+    "G087": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate stages nullable seating_plan_id and its btree, then validates the same initially deferred reference to pretixbase_seatingplan."
+    },
+    "G088": {
+      "verdict": "equivalent",
+      "rationale": "The existing deferred FK and btree follow the unit_id rename. Renaming those objects and dropping an absent default preserve the native result."
+    },
+    "G089": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both initialize dynamic_type to 'NONE' and leave varchar(20) NOT NULL with no default. Concurrent builds supply both the ordinary and varchar_pattern_ops indexes."
+    },
+    "G090": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize allow_multiple_entries to false and leave a required boolean without a default."
+    },
+    "G091": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The named index is absent initially, so IF NOT EXISTS builds the same partial btree on processed with predicate processed IS NULL, using a concurrent build."
+    },
+    "G092": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent build produces the same nonunique btree on the UUID code column."
+    },
+    "G093": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The candidate can finish its unique index and then time out after one second waiting to attach the constraint. Native DDL has no such deadline."
+    },
+    "G094": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The FK is initially installed as nondeferrable, then validated and changed to DEFERRABLE INITIALLY DEFERRED. The final nullable raw_subevent_id and its btree match."
+    },
+    "G095": {
+      "verdict": "equivalent",
+      "rationale": "The original varchar(50) is nullable with no default. Widening to varchar(60) and restating those attributes preserves the native result."
+    },
+    "G096": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The two concurrent builds reproduce the native ordinary and varchar_pattern_ops btrees on api_key."
+    },
+    "G097": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent unique index is attached as the same (event_id, identifier) constraint with PostgreSQL's default distinct-null behavior."
+    },
+    "G098": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate attaches the unique token index as a constraint and builds the separate varchar_pattern_ops index concurrently, preserving both native indexes."
+    },
+    "G099": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both backfill null filter_body values with false and finish with NOT NULL and no default. The candidate validates and drops its temporary check."
+    },
+    "G100": {
+      "verdict": "equivalent",
+      "rationale": "Both widen the required target_url from varchar(255) to varchar(1024) in place."
+    }
+  },
+  "reverse": {
+    "G101": {
+      "verdict": "true_semantic_break",
+      "rationale": "Both child property_id columns remain integer and cannot reference new bigint IDs outside the integer range. Recreating the parent identity also resets its sequence."
+    },
+    "G102": {
+      "verdict": "true_semantic_break",
+      "rationale": "ON DELETE CASCADE deletes workout logs when their session is deleted. The native NO ACTION FK requires those references to be resolved."
+    },
+    "G103": {
+      "verdict": "true_semantic_break",
+      "rationale": "RESTRICT checks the parent delete immediately, while the native deferred NO ACTION permits repairing the reference later in the transaction."
+    },
+    "G104": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate leaves license_author nullable and preserves existing nulls. Native DDL fills them with empty strings and enforces NOT NULL."
+    },
+    "G105": {
+      "verdict": "true_semantic_break",
+      "rationale": "The new FK points to the correct exercise base, but CASCADE deletes image rows on a parent delete that native NO ACTION would check."
+    },
+    "G106": {
+      "verdict": "true_semantic_break",
+      "rationale": "Both indexes are present, but the candidate omits SET NOT NULL. PostgreSQL's ordinary unique constraint permits multiple null badge keys."
+    },
+    "G107": {
+      "verdict": "true_semantic_break",
+      "rationale": "The native index creation preserves code as uuid NOT NULL. The candidate explicitly permits null codes."
+    },
+    "G108": {
+      "verdict": "true_semantic_break",
+      "rationale": "Both initialize ping_log_limit to 100, but the candidate leaves it nullable and permits future null values."
+    },
+    "G109": {
+      "verdict": "true_semantic_break",
+      "rationale": "Dropping the default leaves existing null license_author values intact and permits future ones. Native SQL backfills and enforces NOT NULL."
+    },
+    "G110": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate leaves organizer_id nullable and cascades organizer deletions to order positions. Native SQL requires an organizer and uses deferred NO ACTION."
+    },
+    "G111": {
+      "verdict": "true_semantic_break",
+      "rationale": "The RESTRICT delete action immediately blocks deletion of a referenced event. Native deferred NO ACTION allows the reference to be resolved before commit."
+    },
+    "G112": {
+      "verdict": "true_catalog_divergence",
+      "rationale": "A standalone unique UUID index enforces uniqueness but lacks the native UNIQUE constraint and its catalog dependency, so ALTER TABLE DROP CONSTRAINT cannot manage it."
+    },
+    "G113": {
+      "verdict": "true_semantic_break",
+      "rationale": "The renamed UUID plan_id remains nullable. FK validation accepts nulls that native SET NOT NULL rejects."
+    },
+    "G114": {
+      "verdict": "true_semantic_break",
+      "rationale": "Dropping the identity removes automatic ID generation. Native widening preserves it, so an insert omitting id can still succeed."
+    },
+    "G115": {
+      "verdict": "true_semantic_break",
+      "rationale": "The final FK is deferred but retains ON DELETE CASCADE, allowing customer deletion to remove invoice addresses."
+    },
+    "G116": {
+      "verdict": "true_semantic_break",
+      "rationale": "Deleting a referenced mail template can delete the referencing event under CASCADE. Native NO ACTION protects the event reference."
+    },
+    "G117": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate initializes existing internal_reference values to NULL and allows future nulls. Native SQL initializes empty text and requires a value."
+    },
+    "G118": {
+      "verdict": "true_semantic_break",
+      "rationale": "Existing checks receive NULL for manual_resume in the candidate and false in the native migration, despite matching final nullability and default."
+    },
+    "G119": {
+      "verdict": "true_semantic_break",
+      "rationale": "ON DELETE CASCADE can delete meals with their nutrition plan. Native SQL requires references to be resolved under deferred NO ACTION."
+    },
+    "G120": {
+      "verdict": "true_semantic_break",
+      "rationale": "Deleting a gate clears gate_id on referencing devices. Native NO ACTION requires the reference to be resolved before the deferred check."
+    },
+    "G121": {
+      "verdict": "true_semantic_break",
+      "rationale": "The single backfill copies at most 500000 keys, so additional rows fail nonnull validation. Even on smaller tables the candidate drops identity generation permanently."
+    },
+    "G122": {
+      "verdict": "true_semantic_break",
+      "rationale": "The nullable column matches, but RESTRICT blocks parent deletion immediately where native deferred NO ACTION permits a later repair."
+    },
+    "G123": {
+      "verdict": "true_semantic_break",
+      "rationale": "Sequence ownership alone does not generate values. The candidate drops the identity and default, leaving inserts that omit the required id without a value."
+    },
+    "G124": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate widens id but removes its identity and default, so omitted IDs cease to be generated."
+    },
+    "G125": {
+      "verdict": "true_semantic_break",
+      "rationale": "subject_fail starts as NOT NULL. Native widening preserves that constraint while the candidate explicitly drops it."
+    },
+    "G126": {
+      "verdict": "true_semantic_break",
+      "rationale": "Dropping a default leaves organizer_id nullable. Native SET NOT NULL rejects existing nulls and prevents future ones."
+    },
+    "G127": {
+      "verdict": "true_semantic_break",
+      "rationale": "The widened ping ID loses its identity generator, so ordinary inserts that omit id can fail after the candidate migration."
+    },
+    "G128": {
+      "verdict": "true_semantic_break",
+      "rationale": "On a nonempty table the candidate leaves last_ping_was_fail NULL in existing rows, while the native temporary default supplies false."
+    },
+    "G129": {
+      "verdict": "true_semantic_break",
+      "rationale": "Both property_id references retain integer width, so they cannot represent all native bigint IDs. Recreating the parent identity also loses sequence progress."
+    },
+    "G130": {
+      "verdict": "true_catalog_divergence",
+      "rationale": "The starting schema already has the pattern index, which survives. The candidate also retains the old ordinary slug index that native SQL removes."
+    },
+    "G131": {
+      "verdict": "true_semantic_break",
+      "rationale": "RESTRICT immediately blocks referenced event deletions that native NO ACTION could defer. The candidate also retains the original nonunique event_id index."
+    },
+    "G132": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate cascades variation deletions to exercises, while native NO ACTION requires the references to be resolved."
+    },
+    "G133": {
+      "verdict": "true_semantic_break",
+      "rationale": "Existing checks receive NULL names and future rows may retain them. Native SQL initializes empty strings and requires name."
+    },
+    "G134": {
+      "verdict": "true_semantic_break",
+      "rationale": "Existing rows receive true in both cases, but the candidate leaves contains_personal_data nullable."
+    },
+    "G135": {
+      "verdict": "true_semantic_break",
+      "rationale": "Native SQL retains unrestricted text. The candidate imposes varchar(3500), which rejects overlength author text during migration or on later writes."
+    },
+    "G136": {
+      "verdict": "true_semantic_break",
+      "rationale": "Existing exercise videos get NULL URLs and new nulls remain legal. Native SQL initializes the empty string and enforces NOT NULL."
+    },
+    "G137": {
+      "verdict": "true_semantic_break",
+      "rationale": "The original unique identifier constraint survives alongside the new btree, so duplicates permitted after the native migration are still rejected."
+    },
+    "G138": {
+      "verdict": "true_semantic_break",
+      "rationale": "Deleting an accounts_project row can delete its checks under CASCADE. The native FK uses deferred NO ACTION."
+    },
+    "G139": {
+      "verdict": "true_catalog_divergence",
+      "rationale": "The unique index adds sales_channel_type to the native three keys. Rows with the same nonnull native key can coexist if their channel types differ."
+    },
+    "G140": {
+      "verdict": "true_semantic_break",
+      "rationale": "The copy into varchar(200) fits all starting values, but an author edit committed after the copy can disappear when the old column is dropped. No synchronization spans copy and swap."
+    },
+    "G141": {
+      "verdict": "true_semantic_break",
+      "rationale": "The widened apicall ID loses the identity and sequence that supply values for inserts omitting id."
+    },
+    "G142": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate widens id and removes the identity, so inserts that rely on generated ping IDs lose their generator."
+    },
+    "G143": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate adds and then drops the gift-card identity. Restoring the child FKs and indexes leaves new gift cards without native ID generation."
+    },
+    "G144": {
+      "verdict": "true_semantic_break",
+      "rationale": "Existing users receive false in both migrations, but the candidate leaves get_gravatar nullable."
+    },
+    "G145": {
+      "verdict": "true_semantic_break",
+      "rationale": "For numeric(3,1) value 1.0, the native cast produces '1.0' while the CASE writes '1'. Its text fallback can also fail on strings that the native explicit varchar cast truncates."
+    },
+    "G146": {
+      "verdict": "true_semantic_break",
+      "rationale": "Resetting the identity from max(id) loses sequence progress after deletions or unused allocations. A populated table whose maximum is zero or negative also makes setval fail at the sequence minimum of 1."
+    },
+    "G147": {
+      "verdict": "true_catalog_divergence",
+      "rationale": "The native default GIN operator class comes from btree_gin, while the candidate requests gin_trgm_ops. These index different operators on alias."
+    },
+    "G148": {
+      "verdict": "true_semantic_break",
+      "rationale": "The candidate creates nullable error values for existing notifications. Native SQL supplies empty strings and enforces NOT NULL."
+    },
+    "G149": {
+      "verdict": "true_semantic_break",
+      "rationale": "The replacement timestamp column loses the original NOT NULL, and writes between the reconciliation UPDATE and exclusive DDL can escape the copy."
+    },
+    "G150": {
+      "verdict": "true_semantic_break",
+      "rationale": "RESTRICT checks speaker deletion immediately, whereas native deferred NO ACTION permits repairing speaker references before commit."
+    }
+  }
+}

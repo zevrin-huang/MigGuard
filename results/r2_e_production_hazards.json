@@ -1,0 +1,4076 @@
+{
+  "loss_rows": 300000,
+  "atomic_rows": 1000000,
+  "loss": [
+    {
+      "audit_id": "4d3da208",
+      "pair": {
+        "stratum": "tr",
+        "op_id": "pretalx:submission:0068_alter_reviewscore_value:1",
+        "family": "qwen3.5-27b",
+        "c4": {
+          "arm": "migguard_repair",
+          "turn": 2,
+          "class": "C4",
+          "events": [],
+          "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+          "archive_sha256": "9ebe6578db452115df281062dbc0431e44a062c78065bfd351a632301f0c2c21",
+          "sql_sha256": "05138077eba5eedb4752e5e73cee54d12dd155f2b0bd455ee7f14c4c4b54e5d6"
+        },
+        "comparison": {
+          "arm": "migguard_repair",
+          "turn": 2,
+          "class": "C4",
+          "events": [],
+          "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+          "archive_sha256": "9ebe6578db452115df281062dbc0431e44a062c78065bfd351a632301f0c2c21",
+          "sql_sha256": "05138077eba5eedb4752e5e73cee54d12dd155f2b0bd455ee7f14c4c4b54e5d6"
+        }
+      },
+      "native_sha256": "5ecd9f9029a75adc9c1a97e7d36672633feb062aa8087c76515f56afa6ea0e4f",
+      "table": [
+        "public",
+        "submission_reviewscore"
+      ],
+      "D": {
+        "confirmed": 32,
+        "lost": 0,
+        "max_writer_ns": 416762780,
+        "copy_committed_ns": null,
+        "migration_finished_ns": 7200045425281821,
+        "native_granted_ax_observed": true,
+        "ledger": [
+          {
+            "key": [
+              "1"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 416762780,
+            "committed_ns": 7200045423946340,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "2"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 432470,
+            "committed_ns": 7200045424383054,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "3"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 342621,
+            "committed_ns": 7200045424728198,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "4"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 302352,
+            "committed_ns": 7200045425032894,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "5"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 385591,
+            "committed_ns": 7200045425420467,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "6"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 309487,
+            "committed_ns": 7200045425732117,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "7"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 279168,
+            "committed_ns": 7200045426012624,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "8"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 240106,
+            "committed_ns": 7200045426253611,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "9"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 246812,
+            "committed_ns": 7200045426501313,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "10"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 221726,
+            "committed_ns": 7200045426724163,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "11"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 272869,
+            "committed_ns": 7200045426997747,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "12"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 250111,
+            "committed_ns": 7200045427248635,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "13"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 238141,
+            "committed_ns": 7200045427487487,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "14"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 237290,
+            "committed_ns": 7200045427725408,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "15"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 222015,
+            "committed_ns": 7200045427948327,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "16"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 233289,
+            "committed_ns": 7200045428182308,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "17"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 240591,
+            "committed_ns": 7200045428423541,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "18"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 212614,
+            "committed_ns": 7200045428637003,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "19"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 232505,
+            "committed_ns": 7200045428870165,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "20"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 236119,
+            "committed_ns": 7200045429106949,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "21"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 231001,
+            "committed_ns": 7200045429338520,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "22"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 206426,
+            "committed_ns": 7200045429545642,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "23"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 226055,
+            "committed_ns": 7200045429772390,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "24"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 220553,
+            "committed_ns": 7200045429993739,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "25"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 249734,
+            "committed_ns": 7200045430244163,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "26"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 222467,
+            "committed_ns": 7200045430467703,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "27"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 220087,
+            "committed_ns": 7200045430688451,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "28"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 233690,
+            "committed_ns": 7200045430923243,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "29"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 241079,
+            "committed_ns": 7200045431165121,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "30"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 227749,
+            "committed_ns": 7200045431393716,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "31"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 223157,
+            "committed_ns": 7200045431617775,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "32"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 230436,
+            "committed_ns": 7200045431848974,
+            "final_value": "-1.25",
+            "preserved": true,
+            "expected": "-1.25"
+          }
+        ]
+      },
+      "swap": {
+        "confirmed": 32,
+        "lost": 32,
+        "max_writer_ns": 1974698,
+        "copy_committed_ns": 7200049030779203,
+        "migration_finished_ns": 7200049141671437,
+        "native_granted_ax_observed": false,
+        "ledger": [
+          {
+            "key": [
+              "1"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 1974698,
+            "committed_ns": 7200049038182403,
+            "final_value": "1.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "2"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 683259,
+            "committed_ns": 7200049038869438,
+            "final_value": "2.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "3"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 477310,
+            "committed_ns": 7200049039349304,
+            "final_value": "3.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "4"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 342411,
+            "committed_ns": 7200049039693611,
+            "final_value": "4.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "5"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 242512,
+            "committed_ns": 7200049039938135,
+            "final_value": "5.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "6"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 252864,
+            "committed_ns": 7200049040193691,
+            "final_value": "6.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "7"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 224909,
+            "committed_ns": 7200049040420487,
+            "final_value": "7.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "8"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 236612,
+            "committed_ns": 7200049040658792,
+            "final_value": "8.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "9"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 222315,
+            "committed_ns": 7200049040882772,
+            "final_value": "9.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "10"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 239016,
+            "committed_ns": 7200049041123996,
+            "final_value": "10.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "11"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 200229,
+            "committed_ns": 7200049041325763,
+            "final_value": "11.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "12"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 211894,
+            "committed_ns": 7200049041539220,
+            "final_value": "12.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "13"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 206971,
+            "committed_ns": 7200049041747616,
+            "final_value": "13.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "14"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 219830,
+            "committed_ns": 7200049041968904,
+            "final_value": "14.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "15"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 224558,
+            "committed_ns": 7200049042195024,
+            "final_value": "15.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "16"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 201135,
+            "committed_ns": 7200049042397756,
+            "final_value": "16.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "17"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 208077,
+            "committed_ns": 7200049042607318,
+            "final_value": "17.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "18"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 221360,
+            "committed_ns": 7200049042830472,
+            "final_value": "18.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "19"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 217050,
+            "committed_ns": 7200049043048965,
+            "final_value": "19.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "20"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 207261,
+            "committed_ns": 7200049043257720,
+            "final_value": "20.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "21"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 212274,
+            "committed_ns": 7200049043471451,
+            "final_value": "21.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "22"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 220799,
+            "committed_ns": 7200049043693753,
+            "final_value": "22.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "23"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 207012,
+            "committed_ns": 7200049043902418,
+            "final_value": "23.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "24"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 226786,
+            "committed_ns": 7200049044130761,
+            "final_value": "24.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "25"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 203969,
+            "committed_ns": 7200049044336304,
+            "final_value": "25.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "26"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 218713,
+            "committed_ns": 7200049044557627,
+            "final_value": "26.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "27"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 207277,
+            "committed_ns": 7200049044766638,
+            "final_value": "27.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "28"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 193369,
+            "committed_ns": 7200049044961396,
+            "final_value": "28.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "29"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 218823,
+            "committed_ns": 7200049045181858,
+            "final_value": "29.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "30"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 219687,
+            "committed_ns": 7200049045403166,
+            "final_value": "30.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "31"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 197357,
+            "committed_ns": 7200049045602595,
+            "final_value": "31.00",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "32"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 208099,
+            "committed_ns": 7200049045812173,
+            "final_value": "32.00",
+            "preserved": false,
+            "expected": "-1.25"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "62af94ea",
+      "pair": {
+        "stratum": "tr",
+        "op_id": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+        "family": "qwen3.5-27b",
+        "c4": {
+          "arm": "migguard_repair",
+          "turn": 0,
+          "class": "C4",
+          "events": [],
+          "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+          "archive_sha256": "dabda8cc932b68c02480b01b7f7c8f84711f99c83f023f690f63631632ffa3ee",
+          "sql_sha256": "53cfa774babaf82b5ae2a72588e885c8cb31d0d798cbeec07e7c9bade71f46d0"
+        },
+        "comparison": {
+          "arm": "migguard_repair",
+          "turn": 0,
+          "class": "C4",
+          "events": [],
+          "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+          "archive_sha256": "dabda8cc932b68c02480b01b7f7c8f84711f99c83f023f690f63631632ffa3ee",
+          "sql_sha256": "53cfa774babaf82b5ae2a72588e885c8cb31d0d798cbeec07e7c9bade71f46d0"
+        }
+      },
+      "native_sha256": "0fa7803ec8b855f13698db911fd010bb09deb849f46cdd45c3f0bb9119feba05",
+      "table": [
+        "public",
+        "nutrition_ingredient"
+      ],
+      "D": {
+        "confirmed": 32,
+        "lost": 0,
+        "max_writer_ns": 1875360444,
+        "copy_committed_ns": null,
+        "migration_finished_ns": 7199805132130915,
+        "native_granted_ax_observed": true,
+        "ledger": [
+          {
+            "key": [
+              "1"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 1875360444,
+            "committed_ns": 7199805175543355,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "2"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 785839,
+            "committed_ns": 7199805176335850,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "3"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 477871,
+            "committed_ns": 7199805176817211,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "4"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 333405,
+            "committed_ns": 7199805177153171,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "5"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 264747,
+            "committed_ns": 7199805177420296,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "6"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 224746,
+            "committed_ns": 7199805177647641,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "7"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 219483,
+            "committed_ns": 7199805177869279,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "8"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 232006,
+            "committed_ns": 7199805178103689,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "9"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 432037,
+            "committed_ns": 7199805178537790,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "10"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 315718,
+            "committed_ns": 7199805178856125,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "11"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 235404,
+            "committed_ns": 7199805179093543,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "12"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 263028,
+            "committed_ns": 7199805179358527,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "13"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 228397,
+            "committed_ns": 7199805179588966,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "14"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 212378,
+            "committed_ns": 7199805179803378,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "15"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 228368,
+            "committed_ns": 7199805180034221,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "16"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 223236,
+            "committed_ns": 7199805180259568,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "17"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 295341,
+            "committed_ns": 7199805180557101,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "18"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 216167,
+            "committed_ns": 7199805180775436,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "19"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 263149,
+            "committed_ns": 7199805181040716,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "20"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 292768,
+            "committed_ns": 7199805181335779,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "21"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 211709,
+            "committed_ns": 7199805181549476,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "22"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 277909,
+            "committed_ns": 7199805181829332,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "23"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 268795,
+            "committed_ns": 7199805182100313,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "24"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 255978,
+            "committed_ns": 7199805182358232,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "25"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 277305,
+            "committed_ns": 7199805182637784,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "26"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 271435,
+            "committed_ns": 7199805182911855,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "27"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 268542,
+            "committed_ns": 7199805183182672,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "28"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 211342,
+            "committed_ns": 7199805183396028,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "29"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 271754,
+            "committed_ns": 7199805183669946,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "30"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 263048,
+            "committed_ns": 7199805183935187,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "31"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 270296,
+            "committed_ns": 7199805184207632,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "32"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 254930,
+            "committed_ns": 7199805184464546,
+            "final_value": "1993-01-02 00:00:00+00",
+            "preserved": true,
+            "expected": "1993-01-02"
+          }
+        ]
+      },
+      "swap": {
+        "confirmed": 32,
+        "lost": 32,
+        "max_writer_ns": 4155308,
+        "copy_committed_ns": 7199813656424830,
+        "migration_finished_ns": 7199813682411372,
+        "native_granted_ax_observed": false,
+        "ledger": [
+          {
+            "key": [
+              "1"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 4155308,
+            "committed_ns": 7199813667283416,
+            "final_value": "2000-01-02 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "2"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 832328,
+            "committed_ns": 7199813668120351,
+            "final_value": "2000-01-03 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "3"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 586133,
+            "committed_ns": 7199813668710237,
+            "final_value": "2000-01-04 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "4"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 667717,
+            "committed_ns": 7199813669380273,
+            "final_value": "2000-01-05 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "5"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 545029,
+            "committed_ns": 7199813669927512,
+            "final_value": "2000-01-06 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "6"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 256213,
+            "committed_ns": 7199813670186266,
+            "final_value": "2000-01-07 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "7"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 328824,
+            "committed_ns": 7199813670516814,
+            "final_value": "2000-01-08 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "8"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 506698,
+            "committed_ns": 7199813671026073,
+            "final_value": "2000-01-09 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "9"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 265244,
+            "committed_ns": 7199813671293645,
+            "final_value": "2000-01-10 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "10"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 548476,
+            "committed_ns": 7199813671844354,
+            "final_value": "2000-01-11 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "11"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 495410,
+            "committed_ns": 7199813672341504,
+            "final_value": "2000-01-12 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "12"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 289538,
+            "committed_ns": 7199813672632903,
+            "final_value": "2000-01-13 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "13"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 320676,
+            "committed_ns": 7199813672955246,
+            "final_value": "2000-01-14 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "14"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 304477,
+            "committed_ns": 7199813673261683,
+            "final_value": "2000-01-15 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "15"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 502769,
+            "committed_ns": 7199813673766581,
+            "final_value": "2000-01-16 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "16"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 310181,
+            "committed_ns": 7199813674078625,
+            "final_value": "2000-01-17 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "17"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 312851,
+            "committed_ns": 7199813674393115,
+            "final_value": "2000-01-18 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "18"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 212179,
+            "committed_ns": 7199813674607424,
+            "final_value": "2000-01-19 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "19"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 220542,
+            "committed_ns": 7199813674829586,
+            "final_value": "2000-01-20 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "20"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 303431,
+            "committed_ns": 7199813675134925,
+            "final_value": "2000-01-21 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "21"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 328816,
+            "committed_ns": 7199813675465477,
+            "final_value": "2000-01-22 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "22"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 275204,
+            "committed_ns": 7199813675742540,
+            "final_value": "2000-01-23 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "23"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 561697,
+            "committed_ns": 7199813676306080,
+            "final_value": "2000-01-24 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "24"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 509400,
+            "committed_ns": 7199813676817299,
+            "final_value": "2000-01-25 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "25"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 500270,
+            "committed_ns": 7199813677319491,
+            "final_value": "2000-01-26 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "26"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 301031,
+            "committed_ns": 7199813677622899,
+            "final_value": "2000-01-27 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "27"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 519744,
+            "committed_ns": 7199813678144796,
+            "final_value": "2000-01-28 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "28"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 283348,
+            "committed_ns": 7199813678429757,
+            "final_value": "2000-01-29 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "29"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 302067,
+            "committed_ns": 7199813678733788,
+            "final_value": "2000-01-30 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "30"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 294294,
+            "committed_ns": 7199813679030320,
+            "final_value": "2000-01-31 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "31"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 564098,
+            "committed_ns": 7199813679596605,
+            "final_value": "2000-02-01 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          },
+          {
+            "key": [
+              "32"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 301935,
+            "committed_ns": 7199813679900229,
+            "final_value": "2000-02-02 00:00:00+00",
+            "preserved": false,
+            "expected": "1993-01-02"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "af71a999",
+      "pair": {
+        "stratum": "tr",
+        "op_id": "pretix:pretixbase:0304_tax_rate_decimals:2",
+        "family": "qwen3.5-27b",
+        "c4": {
+          "arm": "migguard_repair",
+          "turn": 3,
+          "class": "C4",
+          "events": [],
+          "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+          "archive_sha256": "f4fdd6a2795e6bdc245d7af950365593778520b76c3d4b45ab458a0dc81d79e0",
+          "sql_sha256": "7872a11e7563c897ffa598e6b914c1d4c182b8e6fcc847f7e1a7629f5c722520"
+        },
+        "comparison": {
+          "arm": "migguard_repair",
+          "turn": 3,
+          "class": "C4",
+          "events": [],
+          "configuration": "c265575db86d5641114f6e6631074e7ad966abd7c3cd00d41274b6437f4f0f66",
+          "archive_sha256": "f4fdd6a2795e6bdc245d7af950365593778520b76c3d4b45ab458a0dc81d79e0",
+          "sql_sha256": "7872a11e7563c897ffa598e6b914c1d4c182b8e6fcc847f7e1a7629f5c722520"
+        }
+      },
+      "native_sha256": "678e93fc558517484eb8a6845a155ce5d4b1da18fa3cec4689446c521f09b755",
+      "table": [
+        "public",
+        "pretixbase_invoiceline"
+      ],
+      "D": {
+        "confirmed": 32,
+        "lost": 0,
+        "max_writer_ns": 1200579142,
+        "copy_committed_ns": null,
+        "migration_finished_ns": 7199830645601548,
+        "native_granted_ax_observed": true,
+        "ledger": [
+          {
+            "key": [
+              "1"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 1200579142,
+            "committed_ns": 7199830642689792,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "2"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 666884,
+            "committed_ns": 7199830643360545,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "3"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 401744,
+            "committed_ns": 7199830643764597,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "4"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 324339,
+            "committed_ns": 7199830644090947,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "5"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 283329,
+            "committed_ns": 7199830644376025,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "6"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 221938,
+            "committed_ns": 7199830644600033,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "7"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 219726,
+            "committed_ns": 7199830644821352,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "8"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 217108,
+            "committed_ns": 7199830645040100,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "9"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 247548,
+            "committed_ns": 7199830645289243,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "10"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 213777,
+            "committed_ns": 7199830645504907,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "11"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 231823,
+            "committed_ns": 7199830645738568,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "12"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 249668,
+            "committed_ns": 7199830645990733,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "13"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 273739,
+            "committed_ns": 7199830646266242,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "14"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 213266,
+            "committed_ns": 7199830646481279,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "15"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 209828,
+            "committed_ns": 7199830646692725,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "16"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 208076,
+            "committed_ns": 7199830646902299,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "17"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 258241,
+            "committed_ns": 7199830647162496,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "18"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 210816,
+            "committed_ns": 7199830647375346,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "19"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 199381,
+            "committed_ns": 7199830647576510,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "20"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 202960,
+            "committed_ns": 7199830647781438,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "21"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 240938,
+            "committed_ns": 7199830648024172,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "22"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 215071,
+            "committed_ns": 7199830648240971,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "23"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 206863,
+            "committed_ns": 7199830648449675,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "24"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 203133,
+            "committed_ns": 7199830648654515,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "25"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 234918,
+            "committed_ns": 7199830648891266,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "26"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 234566,
+            "committed_ns": 7199830649129122,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "27"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 259700,
+            "committed_ns": 7199830649391398,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "28"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 268017,
+            "committed_ns": 7199830649662638,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "29"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 291626,
+            "committed_ns": 7199830649956724,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "30"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 288535,
+            "committed_ns": 7199830650247768,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "31"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 265694,
+            "committed_ns": 7199830650516281,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "32"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 247796,
+            "committed_ns": 7199830650766798,
+            "final_value": "-1.2500",
+            "preserved": true,
+            "expected": "-1.25"
+          }
+        ]
+      },
+      "swap": {
+        "confirmed": 32,
+        "lost": 32,
+        "max_writer_ns": 61848440,
+        "copy_committed_ns": 7199836417803410,
+        "migration_finished_ns": 7199836744552767,
+        "native_granted_ax_observed": false,
+        "ledger": [
+          {
+            "key": [
+              "1"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 61848440,
+            "committed_ns": 7199836484422016,
+            "final_value": "1.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "2"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 938671,
+            "committed_ns": 7199836485365189,
+            "final_value": "2.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "3"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 386013,
+            "committed_ns": 7199836485754234,
+            "final_value": "3.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "4"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 326804,
+            "committed_ns": 7199836486083104,
+            "final_value": "4.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "5"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 274273,
+            "committed_ns": 7199836486359167,
+            "final_value": "5.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "6"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 322224,
+            "committed_ns": 7199836486683913,
+            "final_value": "6.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "7"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 257135,
+            "committed_ns": 7199836486942800,
+            "final_value": "7.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "8"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 262632,
+            "committed_ns": 7199836487207322,
+            "final_value": "8.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "9"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 227929,
+            "committed_ns": 7199836487437119,
+            "final_value": "9.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "10"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 245478,
+            "committed_ns": 7199836487684471,
+            "final_value": "10.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "11"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 232427,
+            "committed_ns": 7199836487918716,
+            "final_value": "11.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "12"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 241893,
+            "committed_ns": 7199836488162318,
+            "final_value": "12.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "13"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 243377,
+            "committed_ns": 7199836488407536,
+            "final_value": "13.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "14"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 233576,
+            "committed_ns": 7199836488643076,
+            "final_value": "14.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "15"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 217479,
+            "committed_ns": 7199836488862157,
+            "final_value": "15.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "16"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 265458,
+            "committed_ns": 7199836489129420,
+            "final_value": "16.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "17"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 244891,
+            "committed_ns": 7199836489376020,
+            "final_value": "17.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "18"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 218327,
+            "committed_ns": 7199836489596512,
+            "final_value": "18.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "19"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 244631,
+            "committed_ns": 7199836489842922,
+            "final_value": "19.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "20"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 253838,
+            "committed_ns": 7199836490098693,
+            "final_value": "20.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "21"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 223008,
+            "committed_ns": 7199836490323314,
+            "final_value": "21.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "22"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 290882,
+            "committed_ns": 7199836490616073,
+            "final_value": "22.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "23"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 246213,
+            "committed_ns": 7199836490863840,
+            "final_value": "23.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "24"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 237314,
+            "committed_ns": 7199836491102688,
+            "final_value": "24.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "25"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 252537,
+            "committed_ns": 7199836491357026,
+            "final_value": "25.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "26"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 209579,
+            "committed_ns": 7199836491569573,
+            "final_value": "26.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "27"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 219856,
+            "committed_ns": 7199836491790961,
+            "final_value": "27.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "28"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 244410,
+            "committed_ns": 7199836492037020,
+            "final_value": "28.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "29"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 248949,
+            "committed_ns": 7199836492287502,
+            "final_value": "29.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "30"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 216643,
+            "committed_ns": 7199836492505488,
+            "final_value": "30.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "31"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 235086,
+            "committed_ns": 7199836492742303,
+            "final_value": "31.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          },
+          {
+            "key": [
+              "32"
+            ],
+            "confirmed_rows": 1,
+            "elapsed_ns": 210020,
+            "committed_ns": 7199836492953910,
+            "final_value": "32.0000",
+            "preserved": false,
+            "expected": "-1.25"
+          }
+        ]
+      }
+    }
+  ],
+  "atomic": [
+    {
+      "ddl": {
+        "start_ns": 7200076428166556,
+        "end_ns": 7200076770383414,
+        "attempts": [
+          {
+            "step": 1,
+            "attempt": 0,
+            "start_ns": 7200076428173265,
+            "end_ns": 7200076616925651,
+            "sqlstate": null
+          },
+          {
+            "step": 2,
+            "attempt": 0,
+            "start_ns": 7200076616935390,
+            "end_ns": 7200076768819328,
+            "sqlstate": null
+          },
+          {
+            "step": 3,
+            "attempt": 0,
+            "start_ns": 7200076768825538,
+            "end_ns": 7200076769411509,
+            "sqlstate": null
+          },
+          {
+            "step": 4,
+            "attempt": 0,
+            "start_ns": 7200076769415401,
+            "end_ns": 7200076770378308,
+            "sqlstate": null
+          }
+        ],
+        "error": null,
+        "error_step": null
+      },
+      "ddl_wall_ns": 342216858,
+      "before": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60235776,
+        "table_bytes": 60276736,
+        "total_bytes": 105267200,
+        "rows": 1000000
+      },
+      "after": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60366848,
+        "table_bytes": 60407808,
+        "total_bytes": 105684992,
+        "rows": 1000000
+      },
+      "row_count_matches": true,
+      "invalid_final_indexes": 0,
+      "invalid_cic_attempts": 0,
+      "ddl_lock_timeout_attempts": 0,
+      "write_type": "update_nonkey_self_assignment",
+      "write_column": "datetime",
+      "long_readers": [],
+      "reader_clients": 4,
+      "writer_clients": 2,
+      "table_rewritten": false,
+      "sampler_target_period_ns": 5000000,
+      "size_delta": {
+        "heap_bytes": 131072,
+        "table_bytes": 131072,
+        "total_bytes": 417792
+      },
+      "windows": {
+        "ddl": {
+          "start_ns": 7200076428166556,
+          "end_ns": 7200076770383414,
+          "requests": {
+            "read": {
+              "ops": 1663,
+              "ok": 1663,
+              "max_ns": 188698769,
+              "gt_100ms": 4,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 311094.0,
+              "p95_ns": 755091.4,
+              "p99_ns": 1418784.1
+            },
+            "write": {
+              "ops": 622,
+              "ok": 622,
+              "max_ns": 188387781,
+              "gt_100ms": 2,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 440705.0,
+              "p95_ns": 899047.65,
+              "p99_ns": 1667521.07
+            }
+          },
+          "locks": {
+            "samples": 68,
+            "waiting_samples": {
+              "relation": 208
+            },
+            "max_age_ns_by_kind": {
+              "relation": 184190000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 184190000,
+            "granted_relation_modes": {
+              "ddl/ShareUpdateExclusiveLock": 30,
+              "read/AccessShareLock": 81,
+              "write/RowExclusiveLock": 269
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 4,
+                "client_time_ns": 752221894,
+                "excess_client_time_ns": 352221894,
+                "episode_count": 1,
+                "union_window_ns": 188698769
+              },
+              "write": {
+                "requests": 2,
+                "client_time_ns": 306384102,
+                "excess_client_time_ns": 106384102,
+                "episode_count": 1,
+                "union_window_ns": 190029738
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        },
+        "trial": {
+          "start_ns": 7200075923996068,
+          "end_ns": 7200076974023356,
+          "requests": {
+            "read": {
+              "ops": 7920,
+              "ok": 7920,
+              "max_ns": 188698769,
+              "gt_100ms": 8,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 291710.5,
+              "p95_ns": 738157.05,
+              "p99_ns": 1372291.57
+            },
+            "write": {
+              "ops": 2005,
+              "ok": 2005,
+              "max_ns": 229855773,
+              "gt_100ms": 4,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 454814.0,
+              "p95_ns": 960667.4,
+              "p99_ns": 2090084.6
+            }
+          },
+          "locks": {
+            "samples": 204,
+            "waiting_samples": {
+              "relation": 208
+            },
+            "max_age_ns_by_kind": {
+              "relation": 184190000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 184190000,
+            "granted_relation_modes": {
+              "ddl/ShareUpdateExclusiveLock": 30,
+              "read/AccessShareLock": 682,
+              "write/RowExclusiveLock": 833
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 8,
+                "client_time_ns": 1358780861,
+                "excess_client_time_ns": 558780861,
+                "episode_count": 2,
+                "union_window_ns": 343956001
+              },
+              "write": {
+                "requests": 4,
+                "client_time_ns": 765098271,
+                "excess_client_time_ns": 365098271,
+                "episode_count": 2,
+                "union_window_ns": 422858495
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        }
+      },
+      "validation_lock": {
+        "validation_ns": 151883938,
+        "validation_ax_samples": 0,
+        "validation_ax_first_ns": null,
+        "validation_ax_last_ns": null,
+        "all_ax_samples": 0,
+        "ax_first_ns": null,
+        "ax_last_ns": null
+      },
+      "id": "atomic-1-false",
+      "atomic": false,
+      "repeat": 1
+    },
+    {
+      "ddl": {
+        "start_ns": 7200078651312627,
+        "end_ns": 7200078734623386,
+        "attempts": [
+          {
+            "step": 1,
+            "attempt": 0,
+            "start_ns": 7200078651317171,
+            "end_ns": 7200078651502926,
+            "sqlstate": null
+          },
+          {
+            "step": 2,
+            "attempt": 0,
+            "start_ns": 7200078651506413,
+            "end_ns": 7200078652589958,
+            "sqlstate": null
+          },
+          {
+            "step": 3,
+            "attempt": 0,
+            "start_ns": 7200078652595993,
+            "end_ns": 7200078733614868,
+            "sqlstate": null
+          },
+          {
+            "step": 4,
+            "attempt": 0,
+            "start_ns": 7200078733623409,
+            "end_ns": 7200078733889623,
+            "sqlstate": null
+          },
+          {
+            "step": 5,
+            "attempt": 0,
+            "start_ns": 7200078733891932,
+            "end_ns": 7200078734301567,
+            "sqlstate": null
+          },
+          {
+            "step": 6,
+            "attempt": 0,
+            "start_ns": 7200078734305370,
+            "end_ns": 7200078734616316,
+            "sqlstate": null
+          }
+        ],
+        "error": null,
+        "error_step": null
+      },
+      "ddl_wall_ns": 83310759,
+      "before": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60235776,
+        "table_bytes": 60276736,
+        "total_bytes": 105267200,
+        "rows": 1000000
+      },
+      "after": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60334080,
+        "table_bytes": 60375040,
+        "total_bytes": 105586688,
+        "rows": 1000000
+      },
+      "row_count_matches": true,
+      "invalid_final_indexes": 0,
+      "invalid_cic_attempts": 0,
+      "ddl_lock_timeout_attempts": 0,
+      "write_type": "update_nonkey_self_assignment",
+      "write_column": "datetime",
+      "long_readers": [],
+      "reader_clients": 4,
+      "writer_clients": 2,
+      "table_rewritten": false,
+      "sampler_target_period_ns": 5000000,
+      "size_delta": {
+        "heap_bytes": 98304,
+        "table_bytes": 98304,
+        "total_bytes": 319488
+      },
+      "windows": {
+        "ddl": {
+          "start_ns": 7200078651312627,
+          "end_ns": 7200078734623386,
+          "requests": {
+            "read": {
+              "ops": 11,
+              "ok": 11,
+              "max_ns": 84092285,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 331936.0,
+              "p95_ns": 83980461.0,
+              "p99_ns": 84069920.2
+            },
+            "write": {
+              "ops": 6,
+              "ok": 6,
+              "max_ns": 83694755,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 503877.0,
+              "p95_ns": 83654049.75,
+              "p99_ns": 83686613.95
+            }
+          },
+          "locks": {
+            "samples": 16,
+            "waiting_samples": {
+              "relation": 96
+            },
+            "max_age_ns_by_kind": {
+              "relation": 79502000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 79502000,
+            "granted_relation_modes": {
+              "ddl/AccessExclusiveLock": 16,
+              "ddl/ShareUpdateExclusiveLock": 16
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        },
+        "trial": {
+          "start_ns": 7200078145754062,
+          "end_ns": 7200078936910160,
+          "requests": {
+            "read": {
+              "ops": 8752,
+              "ok": 8752,
+              "max_ns": 84092285,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 248400.0,
+              "p95_ns": 715891.7,
+              "p99_ns": 1243679.3
+            },
+            "write": {
+              "ops": 1533,
+              "ok": 1533,
+              "max_ns": 83694755,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 454952.0,
+              "p95_ns": 1095715.6,
+              "p99_ns": 2688877.36
+            }
+          },
+          "locks": {
+            "samples": 158,
+            "waiting_samples": {
+              "relation": 96
+            },
+            "max_age_ns_by_kind": {
+              "relation": 79502000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 79502000,
+            "granted_relation_modes": {
+              "ddl/AccessExclusiveLock": 16,
+              "ddl/ShareUpdateExclusiveLock": 16,
+              "read/AccessShareLock": 289,
+              "write/RowExclusiveLock": 550
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        }
+      },
+      "validation_lock": {
+        "validation_ns": 81018875,
+        "validation_ax_samples": 16,
+        "validation_ax_first_ns": 7200078654674523,
+        "validation_ax_last_ns": 7200078730311689,
+        "all_ax_samples": 16,
+        "ax_first_ns": 7200078654674523,
+        "ax_last_ns": 7200078730311689
+      },
+      "id": "atomic-1-true",
+      "atomic": true,
+      "repeat": 1
+    },
+    {
+      "ddl": {
+        "start_ns": 7200079869531673,
+        "end_ns": 7200079994973014,
+        "attempts": [
+          {
+            "step": 1,
+            "attempt": 0,
+            "start_ns": 7200079869535715,
+            "end_ns": 7200079870530381,
+            "sqlstate": null
+          },
+          {
+            "step": 2,
+            "attempt": 0,
+            "start_ns": 7200079870535702,
+            "end_ns": 7200079872113142,
+            "sqlstate": null
+          },
+          {
+            "step": 3,
+            "attempt": 0,
+            "start_ns": 7200079872117896,
+            "end_ns": 7200079993515150,
+            "sqlstate": null
+          },
+          {
+            "step": 4,
+            "attempt": 0,
+            "start_ns": 7200079993524989,
+            "end_ns": 7200079994115694,
+            "sqlstate": null
+          },
+          {
+            "step": 5,
+            "attempt": 0,
+            "start_ns": 7200079994119540,
+            "end_ns": 7200079994560657,
+            "sqlstate": null
+          },
+          {
+            "step": 6,
+            "attempt": 0,
+            "start_ns": 7200079994563367,
+            "end_ns": 7200079994966122,
+            "sqlstate": null
+          }
+        ],
+        "error": null,
+        "error_step": null
+      },
+      "ddl_wall_ns": 125441341,
+      "before": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60235776,
+        "table_bytes": 60276736,
+        "total_bytes": 105267200,
+        "rows": 1000000
+      },
+      "after": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60383232,
+        "table_bytes": 60424192,
+        "total_bytes": 105783296,
+        "rows": 1000000
+      },
+      "row_count_matches": true,
+      "invalid_final_indexes": 0,
+      "invalid_cic_attempts": 0,
+      "ddl_lock_timeout_attempts": 0,
+      "write_type": "update_nonkey_self_assignment",
+      "write_column": "datetime",
+      "long_readers": [],
+      "reader_clients": 4,
+      "writer_clients": 2,
+      "table_rewritten": false,
+      "sampler_target_period_ns": 5000000,
+      "size_delta": {
+        "heap_bytes": 147456,
+        "table_bytes": 147456,
+        "total_bytes": 516096
+      },
+      "windows": {
+        "ddl": {
+          "start_ns": 7200079869531673,
+          "end_ns": 7200079994973014,
+          "requests": {
+            "read": {
+              "ops": 18,
+              "ok": 18,
+              "max_ns": 127336258,
+              "gt_100ms": 4,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 447332.5,
+              "p95_ns": 125248561.1,
+              "p99_ns": 126918718.62
+            },
+            "write": {
+              "ops": 7,
+              "ok": 7,
+              "max_ns": 125088748,
+              "gt_100ms": 2,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 718055.0,
+              "p95_ns": 124994652.7,
+              "p99_ns": 125069928.94
+            }
+          },
+          "locks": {
+            "samples": 25,
+            "waiting_samples": {
+              "relation": 149
+            },
+            "max_age_ns_by_kind": {
+              "relation": 122520000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 122520000,
+            "granted_relation_modes": {
+              "ddl/AccessExclusiveLock": 25,
+              "ddl/AccessShareLock": 2,
+              "ddl/ShareUpdateExclusiveLock": 24
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 4,
+                "client_time_ns": 501585221,
+                "excess_client_time_ns": 101585221,
+                "episode_count": 1,
+                "union_window_ns": 124310628
+              },
+              "write": {
+                "requests": 2,
+                "client_time_ns": 249863845,
+                "excess_client_time_ns": 49863845,
+                "episode_count": 1,
+                "union_window_ns": 124080184
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        },
+        "trial": {
+          "start_ns": 7200079365272813,
+          "end_ns": 7200080195171330,
+          "requests": {
+            "read": {
+              "ops": 7802,
+              "ok": 7802,
+              "max_ns": 127336258,
+              "gt_100ms": 4,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 298396.5,
+              "p95_ns": 747608.9,
+              "p99_ns": 1256936.9
+            },
+            "write": {
+              "ops": 2808,
+              "ok": 2808,
+              "max_ns": 125088748,
+              "gt_100ms": 3,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 420046.0,
+              "p95_ns": 880882.15,
+              "p99_ns": 1660804.31
+            }
+          },
+          "locks": {
+            "samples": 166,
+            "waiting_samples": {
+              "relation": 149
+            },
+            "max_age_ns_by_kind": {
+              "relation": 122520000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 122520000,
+            "granted_relation_modes": {
+              "ddl/AccessExclusiveLock": 25,
+              "ddl/AccessShareLock": 2,
+              "ddl/ShareUpdateExclusiveLock": 24,
+              "read/AccessShareLock": 308,
+              "write/RowExclusiveLock": 343
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 4,
+                "client_time_ns": 501585221,
+                "excess_client_time_ns": 101585221,
+                "episode_count": 1,
+                "union_window_ns": 127467938
+              },
+              "write": {
+                "requests": 3,
+                "client_time_ns": 351143420,
+                "excess_client_time_ns": 51143420,
+                "episode_count": 2,
+                "union_window_ns": 145700957
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        }
+      },
+      "validation_lock": {
+        "validation_ns": 121397254,
+        "validation_ax_samples": 24,
+        "validation_ax_first_ns": 7200079876691923,
+        "validation_ax_last_ns": 7200079992281186,
+        "all_ax_samples": 25,
+        "ax_first_ns": 7200079871602254,
+        "ax_last_ns": 7200079992281186
+      },
+      "id": "atomic-2-true",
+      "atomic": true,
+      "repeat": 2
+    },
+    {
+      "ddl": {
+        "start_ns": 7200081920507066,
+        "end_ns": 7200082120657977,
+        "attempts": [
+          {
+            "step": 1,
+            "attempt": 0,
+            "start_ns": 7200081920512650,
+            "end_ns": 7200081925095539,
+            "sqlstate": null
+          },
+          {
+            "step": 2,
+            "attempt": 0,
+            "start_ns": 7200081925108786,
+            "end_ns": 7200082023951174,
+            "sqlstate": null
+          },
+          {
+            "step": 3,
+            "attempt": 0,
+            "start_ns": 7200082023959543,
+            "end_ns": 7200082024635033,
+            "sqlstate": null
+          },
+          {
+            "step": 4,
+            "attempt": 0,
+            "start_ns": 7200082024641323,
+            "end_ns": 7200082120648683,
+            "sqlstate": null
+          }
+        ],
+        "error": null,
+        "error_step": null
+      },
+      "ddl_wall_ns": 200150911,
+      "before": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60235776,
+        "table_bytes": 60276736,
+        "total_bytes": 105267200,
+        "rows": 1000000
+      },
+      "after": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60358656,
+        "table_bytes": 60399616,
+        "total_bytes": 105652224,
+        "rows": 1000000
+      },
+      "row_count_matches": true,
+      "invalid_final_indexes": 0,
+      "invalid_cic_attempts": 0,
+      "ddl_lock_timeout_attempts": 0,
+      "write_type": "update_nonkey_self_assignment",
+      "write_column": "datetime",
+      "long_readers": [],
+      "reader_clients": 4,
+      "writer_clients": 2,
+      "table_rewritten": false,
+      "sampler_target_period_ns": 5000000,
+      "size_delta": {
+        "heap_bytes": 122880,
+        "table_bytes": 122880,
+        "total_bytes": 385024
+      },
+      "windows": {
+        "ddl": {
+          "start_ns": 7200081920507066,
+          "end_ns": 7200082120657977,
+          "requests": {
+            "read": {
+              "ops": 1354,
+              "ok": 1354,
+              "max_ns": 97724871,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 220187.5,
+              "p95_ns": 688940.55,
+              "p99_ns": 1802285.74
+            },
+            "write": {
+              "ops": 309,
+              "ok": 309,
+              "max_ns": 96629243,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 397902.0,
+              "p95_ns": 1593301.6,
+              "p99_ns": 22502802.76
+            }
+          },
+          "locks": {
+            "samples": 40,
+            "waiting_samples": {
+              "relation": 119
+            },
+            "max_age_ns_by_kind": {
+              "relation": 92150000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 92150000,
+            "granted_relation_modes": {
+              "ddl/ShareUpdateExclusiveLock": 20,
+              "read/AccessShareLock": 53,
+              "write/RowExclusiveLock": 118
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        },
+        "trial": {
+          "start_ns": 7200081414607080,
+          "end_ns": 7200082320866364,
+          "requests": {
+            "read": {
+              "ops": 10447,
+              "ok": 10447,
+              "max_ns": 97724871,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 239620.0,
+              "p95_ns": 669295.2,
+              "p99_ns": 1350057.42
+            },
+            "write": {
+              "ops": 1845,
+              "ok": 1845,
+              "max_ns": 99916032,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 450209.0,
+              "p95_ns": 1151507.6,
+              "p99_ns": 2323216.76
+            }
+          },
+          "locks": {
+            "samples": 181,
+            "waiting_samples": {
+              "relation": 119
+            },
+            "max_age_ns_by_kind": {
+              "relation": 92150000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 92150000,
+            "granted_relation_modes": {
+              "ddl/ShareUpdateExclusiveLock": 20,
+              "read/AccessShareLock": 376,
+              "write/RowExclusiveLock": 635
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        }
+      },
+      "validation_lock": {
+        "validation_ns": 98842388,
+        "validation_ax_samples": 0,
+        "validation_ax_first_ns": null,
+        "validation_ax_last_ns": null,
+        "all_ax_samples": 0,
+        "ax_first_ns": null,
+        "ax_last_ns": null
+      },
+      "id": "atomic-2-false",
+      "atomic": false,
+      "repeat": 2
+    },
+    {
+      "ddl": {
+        "start_ns": 7200084013768296,
+        "end_ns": 7200084122063080,
+        "attempts": [
+          {
+            "step": 1,
+            "attempt": 0,
+            "start_ns": 7200084013771581,
+            "end_ns": 7200084015394371,
+            "sqlstate": null
+          },
+          {
+            "step": 2,
+            "attempt": 0,
+            "start_ns": 7200084015398632,
+            "end_ns": 7200084119032726,
+            "sqlstate": null
+          },
+          {
+            "step": 3,
+            "attempt": 0,
+            "start_ns": 7200084119040049,
+            "end_ns": 7200084120080718,
+            "sqlstate": null
+          },
+          {
+            "step": 4,
+            "attempt": 0,
+            "start_ns": 7200084120086489,
+            "end_ns": 7200084122057836,
+            "sqlstate": null
+          }
+        ],
+        "error": null,
+        "error_step": null
+      },
+      "ddl_wall_ns": 108294784,
+      "before": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60235776,
+        "table_bytes": 60276736,
+        "total_bytes": 105267200,
+        "rows": 1000000
+      },
+      "after": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60366848,
+        "table_bytes": 60407808,
+        "total_bytes": 105709568,
+        "rows": 1000000
+      },
+      "row_count_matches": true,
+      "invalid_final_indexes": 0,
+      "invalid_cic_attempts": 0,
+      "ddl_lock_timeout_attempts": 0,
+      "write_type": "update_nonkey_self_assignment",
+      "write_column": "datetime",
+      "long_readers": [],
+      "reader_clients": 4,
+      "writer_clients": 2,
+      "table_rewritten": false,
+      "sampler_target_period_ns": 5000000,
+      "size_delta": {
+        "heap_bytes": 131072,
+        "table_bytes": 131072,
+        "total_bytes": 442368
+      },
+      "windows": {
+        "ddl": {
+          "start_ns": 7200084013768296,
+          "end_ns": 7200084122063080,
+          "requests": {
+            "read": {
+              "ops": 1204,
+              "ok": 1204,
+              "max_ns": 2970242,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 284733.5,
+              "p95_ns": 725131.9,
+              "p99_ns": 1722880.94
+            },
+            "write": {
+              "ops": 315,
+              "ok": 315,
+              "max_ns": 26496748,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 458121.0,
+              "p95_ns": 1093793.0,
+              "p99_ns": 2375204.72
+            }
+          },
+          "locks": {
+            "samples": 22,
+            "waiting_samples": {
+              "relation": 5
+            },
+            "max_age_ns_by_kind": {
+              "relation": 774000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 774000,
+            "granted_relation_modes": {
+              "ddl/ShareUpdateExclusiveLock": 21,
+              "read/AccessShareLock": 34,
+              "write/RowExclusiveLock": 75
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        },
+        "trial": {
+          "start_ns": 7200083508229601,
+          "end_ns": 7200084322377022,
+          "requests": {
+            "read": {
+              "ops": 9360,
+              "ok": 9360,
+              "max_ns": 5001212,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 287045.0,
+              "p95_ns": 706864.45,
+              "p99_ns": 1111594.29
+            },
+            "write": {
+              "ops": 2211,
+              "ok": 2211,
+              "max_ns": 68765252,
+              "gt_100ms": 0,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 453836.0,
+              "p95_ns": 975807.5,
+              "p99_ns": 2016690.6
+            }
+          },
+          "locks": {
+            "samples": 163,
+            "waiting_samples": {
+              "relation": 5
+            },
+            "max_age_ns_by_kind": {
+              "relation": 774000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 774000,
+            "granted_relation_modes": {
+              "ddl/ShareUpdateExclusiveLock": 21,
+              "read/AccessShareLock": 365,
+              "write/RowExclusiveLock": 607
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        }
+      },
+      "validation_lock": {
+        "validation_ns": 103634094,
+        "validation_ax_samples": 0,
+        "validation_ax_first_ns": null,
+        "validation_ax_last_ns": null,
+        "all_ax_samples": 0,
+        "ax_first_ns": null,
+        "ax_last_ns": null
+      },
+      "id": "atomic-3-false",
+      "atomic": false,
+      "repeat": 3
+    },
+    {
+      "ddl": {
+        "start_ns": 7200085814049007,
+        "end_ns": 7200085967852814,
+        "attempts": [
+          {
+            "step": 1,
+            "attempt": 0,
+            "start_ns": 7200085814054036,
+            "end_ns": 7200085814218008,
+            "sqlstate": null
+          },
+          {
+            "step": 2,
+            "attempt": 0,
+            "start_ns": 7200085814223373,
+            "end_ns": 7200085822074671,
+            "sqlstate": null
+          },
+          {
+            "step": 3,
+            "attempt": 0,
+            "start_ns": 7200085822081665,
+            "end_ns": 7200085966398805,
+            "sqlstate": null
+          },
+          {
+            "step": 4,
+            "attempt": 0,
+            "start_ns": 7200085966410469,
+            "end_ns": 7200085966832323,
+            "sqlstate": null
+          },
+          {
+            "step": 5,
+            "attempt": 0,
+            "start_ns": 7200085966835935,
+            "end_ns": 7200085967477036,
+            "sqlstate": null
+          },
+          {
+            "step": 6,
+            "attempt": 0,
+            "start_ns": 7200085967480599,
+            "end_ns": 7200085967844625,
+            "sqlstate": null
+          }
+        ],
+        "error": null,
+        "error_step": null
+      },
+      "ddl_wall_ns": 153803807,
+      "before": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60235776,
+        "table_bytes": 60276736,
+        "total_bytes": 105267200,
+        "rows": 1000000
+      },
+      "after": {
+        "oid": 17251,
+        "filenode": 17251,
+        "heap_bytes": 60325888,
+        "table_bytes": 60366848,
+        "total_bytes": 105578496,
+        "rows": 1000000
+      },
+      "row_count_matches": true,
+      "invalid_final_indexes": 0,
+      "invalid_cic_attempts": 0,
+      "ddl_lock_timeout_attempts": 0,
+      "write_type": "update_nonkey_self_assignment",
+      "write_column": "datetime",
+      "long_readers": [],
+      "reader_clients": 4,
+      "writer_clients": 2,
+      "table_rewritten": false,
+      "sampler_target_period_ns": 5000000,
+      "size_delta": {
+        "heap_bytes": 90112,
+        "table_bytes": 90112,
+        "total_bytes": 311296
+      },
+      "windows": {
+        "ddl": {
+          "start_ns": 7200085814049007,
+          "end_ns": 7200085967852814,
+          "requests": {
+            "read": {
+              "ops": 12,
+              "ok": 12,
+              "max_ns": 155229165,
+              "gt_100ms": 4,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 331986.5,
+              "p95_ns": 154901525.05,
+              "p99_ns": 155163637.01
+            },
+            "write": {
+              "ops": 4,
+              "ok": 4,
+              "max_ns": 149322388,
+              "gt_100ms": 2,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 84412866.5,
+              "p95_ns": 149264611.3,
+              "p99_ns": 149310832.66
+            }
+          },
+          "locks": {
+            "samples": 30,
+            "waiting_samples": {
+              "relation": 179
+            },
+            "max_age_ns_by_kind": {
+              "relation": 150858000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 150858000,
+            "granted_relation_modes": {
+              "ddl/AccessExclusiveLock": 29,
+              "ddl/ShareUpdateExclusiveLock": 29,
+              "write/RowExclusiveLock": 6
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 4,
+                "client_time_ns": 618039941,
+                "excess_client_time_ns": 218039941,
+                "episode_count": 1,
+                "union_window_ns": 153475303
+              },
+              "write": {
+                "requests": 2,
+                "client_time_ns": 298259598,
+                "excess_client_time_ns": 98259598,
+                "episode_count": 1,
+                "union_window_ns": 146992859
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        },
+        "trial": {
+          "start_ns": 7200085310611840,
+          "end_ns": 7200086172731612,
+          "requests": {
+            "read": {
+              "ops": 8506,
+              "ok": 8506,
+              "max_ns": 155229165,
+              "gt_100ms": 4,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 271640.0,
+              "p95_ns": 675042.5,
+              "p99_ns": 1172763.3
+            },
+            "write": {
+              "ops": 1544,
+              "ok": 1544,
+              "max_ns": 149322388,
+              "gt_100ms": 5,
+              "gt_500ms": 0,
+              "lock_timeouts": 0,
+              "non_lock_errors": 0,
+              "p50_ns": 453811.5,
+              "p95_ns": 1055774.2,
+              "p99_ns": 4252893.45
+            }
+          },
+          "locks": {
+            "samples": 172,
+            "waiting_samples": {
+              "relation": 179
+            },
+            "max_age_ns_by_kind": {
+              "relation": 150858000
+            },
+            "max_waiting_connections": 6,
+            "max_wait_age_ns": 150858000,
+            "granted_relation_modes": {
+              "ddl/AccessExclusiveLock": 29,
+              "ddl/ShareUpdateExclusiveLock": 29,
+              "read/AccessShareLock": 338,
+              "write/RowExclusiveLock": 569
+            }
+          },
+          "slow_requests": {
+            "100": {
+              "read": {
+                "requests": 4,
+                "client_time_ns": 618039941,
+                "excess_client_time_ns": 218039941,
+                "episode_count": 1,
+                "union_window_ns": 155472081
+              },
+              "write": {
+                "requests": 5,
+                "client_time_ns": 634527653,
+                "excess_client_time_ns": 134527653,
+                "episode_count": 3,
+                "union_window_ns": 377024538
+              }
+            },
+            "250": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            },
+            "500": {
+              "read": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              },
+              "write": {
+                "requests": 0,
+                "client_time_ns": 0,
+                "excess_client_time_ns": 0,
+                "episode_count": 0,
+                "union_window_ns": 0
+              }
+            }
+          }
+        }
+      },
+      "validation_lock": {
+        "validation_ns": 144317140,
+        "validation_ax_samples": 29,
+        "validation_ax_first_ns": 7200085823450920,
+        "validation_ax_last_ns": 7200085964218942,
+        "all_ax_samples": 29,
+        "ax_first_ns": 7200085823450920,
+        "ax_last_ns": 7200085964218942
+      },
+      "id": "atomic-3-true",
+      "atomic": true,
+      "repeat": 3
+    }
+  ],
+  "raw_recheck": {
+    "trials_checked": 6,
+    "mismatch_count": 0,
+    "mismatch_trials": []
+  },
+  "postgres_settings": {
+    "autovacuum": {
+      "value": "off",
+      "unit": null
+    },
+    "checkpoint_timeout": {
+      "value": "300",
+      "unit": "s"
+    },
+    "deadlock_timeout": {
+      "value": "1000",
+      "unit": "ms"
+    },
+    "fsync": {
+      "value": "on",
+      "unit": null
+    },
+    "full_page_writes": {
+      "value": "on",
+      "unit": null
+    },
+    "listen_addresses": {
+      "value": "",
+      "unit": null
+    },
+    "log_lock_waits": {
+      "value": "off",
+      "unit": null
+    },
+    "maintenance_work_mem": {
+      "value": "65536",
+      "unit": "kB"
+    },
+    "max_connections": {
+      "value": "100",
+      "unit": null
+    },
+    "max_parallel_maintenance_workers": {
+      "value": "2",
+      "unit": null
+    },
+    "max_parallel_workers": {
+      "value": "8",
+      "unit": null
+    },
+    "max_wal_size": {
+      "value": "1024",
+      "unit": "MB"
+    },
+    "server_version_num": {
+      "value": "160015",
+      "unit": null
+    },
+    "shared_buffers": {
+      "value": "16384",
+      "unit": "8kB"
+    },
+    "synchronous_commit": {
+      "value": "on",
+      "unit": null
+    },
+    "work_mem": {
+      "value": "4096",
+      "unit": "kB"
+    }
+  },
+  "atomic_fixture_attempts": [],
+  "atomic_pair": {
+    "stratum": "snn",
+    "op_id": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:7",
+    "family": "gemini-3.8-flash",
+    "c4": {
+      "arm": "migguard_repair",
+      "turn": 0,
+      "class": "C4",
+      "events": [],
+      "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+      "archive_sha256": "41d42eee4ea4b79d3734d6c09f4db148d776056ae9fce2aaef63ab4ff5eff7bb",
+      "sql_sha256": "9767759bcf5a7a76162125faf10af9e9cc73d1be55646aa7a7af30cf7ecb959e"
+    },
+    "comparison": {
+      "arm": "migguard_repair",
+      "turn": 0,
+      "class": "C4",
+      "events": [],
+      "configuration": "2309f04d068e9cc913dd424d0c8dd27354e87b7bdb393829d2a8252fa9141e50",
+      "archive_sha256": "41d42eee4ea4b79d3734d6c09f4db148d776056ae9fce2aaef63ab4ff5eff7bb",
+      "sql_sha256": "9767759bcf5a7a76162125faf10af9e9cc73d1be55646aa7a7af30cf7ecb959e"
+    }
+  },
+  "source_sha256": "3bd622a749558596d4ac63212d2d6334c79f7c30adae3d5726ef184d1de3bfc5"
+}

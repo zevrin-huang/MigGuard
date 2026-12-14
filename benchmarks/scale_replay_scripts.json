@@ -1,0 +1,3395 @@
+{
+  "scripts": [
+    {
+      "op": "mlflow-0584bdc529eb-024",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "4c191012f041901027f3dbecd3917a4d214ec9fe426ec6a0f3f30f209724094d",
+      "sql": "BEGIN;\nALTER TABLE datasets ADD CONSTRAINT fk_datasets_experiment_id_experiments FOREIGN KEY(experiment_id) REFERENCES experiments (experiment_id) ON DELETE CASCADE\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": null
+    },
+    {
+      "op": "mlflow-0584bdc529eb-024",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "474bb2f11f8389e8bae90c317030f3ab9de5ce95d2d0980b4323e0257c417d1d",
+      "sql": "ALTER TABLE datasets ADD CONSTRAINT fk_datasets_experiment_id_experiments FOREIGN KEY(experiment_id) REFERENCES experiments (experiment_id) ON DELETE CASCADE NOT VALID;\nALTER TABLE datasets VALIDATE CONSTRAINT fk_datasets_experiment_id_experiments;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": null
+    },
+    {
+      "op": "mlflow-0c779009ac13-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "9df33d8f3113bc5f2565bca52b91baddf6582a93446900afcdb030b41ee830fa",
+      "sql": "BEGIN;\nALTER TABLE runs ADD COLUMN deleted_time BIGINT\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-0c779009ac13-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "9df33d8f3113bc5f2565bca52b91baddf6582a93446900afcdb030b41ee830fa",
+      "sql": "BEGIN;\nALTER TABLE runs ADD COLUMN deleted_time BIGINT\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-181f10493468-005",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "2de03ab45e2973cea89b2df3d72b77b30afbab481c19dcaba52f5cbcc10d31da",
+      "sql": "BEGIN;\nALTER TABLE metrics ADD COLUMN is_nan BOOLEAN DEFAULT '0' NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-181f10493468-005",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "2de03ab45e2973cea89b2df3d72b77b30afbab481c19dcaba52f5cbcc10d31da",
+      "sql": "BEGIN;\nALTER TABLE metrics ADD COLUMN is_nan BOOLEAN DEFAULT '0' NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-2d6e25af4d3e-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "d4d349dc157be66f9541e2c03f102b559a0ae7f34b27d40fd99d60a52cee224d",
+      "sql": "BEGIN;\nALTER TABLE params ALTER COLUMN value TYPE VARCHAR(8000) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-2d6e25af4d3e-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "d4d349dc157be66f9541e2c03f102b559a0ae7f34b27d40fd99d60a52cee224d",
+      "sql": "BEGIN;\nALTER TABLE params ALTER COLUMN value TYPE VARCHAR(8000) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-5b0e9adcef9c-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "babc9487e0e9d025e01b00d28993d8f22849cee444301fc112aafeea1c358565",
+      "sql": "BEGIN;\nALTER TABLE trace_tags ADD CONSTRAINT fk_trace_tags_request_id FOREIGN KEY(request_id) REFERENCES trace_info (request_id) ON DELETE CASCADE\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E4"
+      ]
+    },
+    {
+      "op": "mlflow-5b0e9adcef9c-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "902b5dc1b695cd96d176876080eeb5286ce8b7763beaa9d9b1dbdb319118b006",
+      "sql": "ALTER TABLE trace_tags ADD CONSTRAINT fk_trace_tags_request_id FOREIGN KEY(request_id) REFERENCES trace_info (request_id) ON DELETE CASCADE NOT VALID;\nALTER TABLE trace_tags VALIDATE CONSTRAINT fk_trace_tags_request_id;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-7ac759974ad8-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "2b3b9950bbdaf2e2ffce2340045b417216cdf6e66565af93b6356c0539e847e0",
+      "sql": "BEGIN;\nALTER TABLE tags ALTER COLUMN value TYPE VARCHAR(5000) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-7ac759974ad8-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "2b3b9950bbdaf2e2ffce2340045b417216cdf6e66565af93b6356c0539e847e0",
+      "sql": "BEGIN;\nALTER TABLE tags ALTER COLUMN value TYPE VARCHAR(5000) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-84291f40a231-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "ae6d648e9f4a8aa564a94490c212757d7761a7f2ddc262380d9fa1da210f5c90",
+      "sql": "BEGIN;\nALTER TABLE model_versions ADD COLUMN run_link VARCHAR(500)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-84291f40a231-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "ae6d648e9f4a8aa564a94490c212757d7761a7f2ddc262380d9fa1da210f5c90",
+      "sql": "BEGIN;\nALTER TABLE model_versions ADD COLUMN run_link VARCHAR(500)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-97727af70f4d-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "30e15b70cf463ad2e58c3322b946efcbea1667a57bd56a8aa9c322efef8e08bd",
+      "sql": "BEGIN;\nALTER TABLE experiments ADD COLUMN creation_time BIGINT\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-97727af70f4d-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "30e15b70cf463ad2e58c3322b946efcbea1667a57bd56a8aa9c322efef8e08bd",
+      "sql": "BEGIN;\nALTER TABLE experiments ADD COLUMN creation_time BIGINT\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-bd07f7e963c5-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "89d702354bbe461f08b041dd8d9784d5f4c7babceaa0f34ae435b69c09262375",
+      "sql": "BEGIN;\nCREATE INDEX index_metrics_run_uuid ON metrics (run_uuid)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "mlflow-bd07f7e963c5-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "72aecf2824b9a5319c01bb279f909b8c930b5c442caa03258ed3df4bac656317",
+      "sql": "CREATE INDEX CONCURRENTLY index_metrics_run_uuid ON metrics (run_uuid);",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-bda7b8c39065-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "3d698295802300cb02fd37ce7bd08dcfa665f02bb22114e1af042cad2474840a",
+      "sql": "BEGIN;\nALTER TABLE model_version_tags ALTER COLUMN value TYPE TEXT \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-bda7b8c39065-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "3d698295802300cb02fd37ce7bd08dcfa665f02bb22114e1af042cad2474840a",
+      "sql": "BEGIN;\nALTER TABLE model_version_tags ALTER COLUMN value TYPE TEXT \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-cbc13b556ace-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "7780b17ac9548ac11a2902e10e129328c8d326a090167bcd0b021807c8bd3422",
+      "sql": "BEGIN;\nALTER TABLE trace_info ADD COLUMN request_preview VARCHAR(1000)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-cbc13b556ace-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "7780b17ac9548ac11a2902e10e129328c8d326a090167bcd0b021807c8bd3422",
+      "sql": "BEGIN;\nALTER TABLE trace_info ADD COLUMN request_preview VARCHAR(1000)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-cc1f77228345-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5f4fd7a3fe9b056987028b9230cb9e3928f3473da5e2bb3e8b63a77ed48a0d9a",
+      "sql": "BEGIN;\nALTER TABLE params ALTER COLUMN value TYPE VARCHAR(500) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-cc1f77228345-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "5f4fd7a3fe9b056987028b9230cb9e3928f3473da5e2bb3e8b63a77ed48a0d9a",
+      "sql": "BEGIN;\nALTER TABLE params ALTER COLUMN value TYPE VARCHAR(500) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-cfd24bdc0731-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "b38368c27a62a4f052e24e1adedfba331bcc1187075920d1c49ac4123ea80b06",
+      "sql": "BEGIN;\nALTER TABLE runs ALTER COLUMN status TYPE VARCHAR(9) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "mlflow-cfd24bdc0731-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "b38368c27a62a4f052e24e1adedfba331bcc1187075920d1c49ac4123ea80b06",
+      "sql": "BEGIN;\nALTER TABLE runs ALTER COLUMN status TYPE VARCHAR(9) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "mlflow-f5a4f2784254-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "24fdfa67089b7c1aef23b6dbfbf526fab90a5fadb41915d522717977338149fd",
+      "sql": "BEGIN;\nALTER TABLE tags ALTER COLUMN value TYPE VARCHAR(8000) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "mlflow-f5a4f2784254-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "24fdfa67089b7c1aef23b6dbfbf526fab90a5fadb41915d522717977338149fd",
+      "sql": "BEGIN;\nALTER TABLE tags ALTER COLUMN value TYPE VARCHAR(8000) \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-0a1250a5aa25-017",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "0dcfd0dcc2e4004f8adfc7019fe369364e79b24be503b9cc5424aa3857a58848",
+      "sql": "BEGIN;\nALTER TABLE work_pool ALTER COLUMN type SET NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "prefect-0a1250a5aa25-017",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "0b7fe645c1cdb1ea55151d0af985fbbb238d58df82425709ad3384a7b1334dc9",
+      "sql": "ALTER TABLE work_pool ADD CONSTRAINT f2_type_not_null CHECK (type IS NOT NULL) NOT VALID;\nALTER TABLE work_pool VALIDATE CONSTRAINT f2_type_not_null;\nALTER TABLE work_pool ALTER COLUMN type SET NOT NULL;\nALTER TABLE work_pool DROP CONSTRAINT f2_type_not_null;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-112c68143fc3-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "b1324b5430711482933c271d251cb85e8f35996483c6ec9d818b54b6daa315ae",
+      "sql": "BEGIN;\nALTER TABLE deployment ADD COLUMN infrastructure_document_id UUID\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-112c68143fc3-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "b1324b5430711482933c271d251cb85e8f35996483c6ec9d818b54b6daa315ae",
+      "sql": "BEGIN;\nALTER TABLE deployment ADD COLUMN infrastructure_document_id UUID\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-1c9390e2f9c6-014",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "b16df5921326969782b20b8673734c1b6bc8dfabcde56e67034ffb31054dc1ec",
+      "sql": "BEGIN;\nCREATE UNIQUE INDEX uq_block_schema__checksum ON block_schema (checksum)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "prefect-1c9390e2f9c6-014",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "5e9554d231284f1f10b628cecd02df5c7b12989059900d44a55d591304e0cd23",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY uq_block_schema__checksum ON block_schema (checksum);",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-2882cd2df463-012",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5c6c9e5568163792229abef29837af2fbb0e7f79a74fec80fd48f36792b53d82",
+      "sql": "BEGIN;\nALTER TABLE flow_run_state ADD CONSTRAINT fk_flow_run_state__result_artifact_id__artifact FOREIGN KEY(result_artifact_id) REFERENCES artifact (id) ON DELETE SET NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": null
+    },
+    {
+      "op": "prefect-2882cd2df463-012",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "e540241ef604914d067d5bcea666905c98277e9fca05228df1d4e01095c79f38",
+      "sql": "ALTER TABLE flow_run_state ADD CONSTRAINT fk_flow_run_state__result_artifact_id__artifact FOREIGN KEY(result_artifact_id) REFERENCES artifact (id) ON DELETE SET NULL NOT VALID;\nALTER TABLE flow_run_state VALIDATE CONSTRAINT fk_flow_run_state__result_artifact_id__artifact;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": null
+    },
+    {
+      "op": "prefect-2d5e000696f1-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "f1245dfee2b0cfe404ea4803b95966af2d8f2b4c7c8f57d937efc415690fedb5",
+      "sql": "BEGIN;\nALTER TABLE block_schema ADD COLUMN version VARCHAR DEFAULT 'non-versioned' NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-2d5e000696f1-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "f1245dfee2b0cfe404ea4803b95966af2d8f2b4c7c8f57d937efc415690fedb5",
+      "sql": "BEGIN;\nALTER TABLE block_schema ADD COLUMN version VARCHAR DEFAULT 'non-versioned' NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-46bd82c6279a-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "ff448d24fb3e454f5289f9d0e24bf51f8d7cd6430a0ce363060378f73fea92ce",
+      "sql": "BEGIN;\n\n        CREATE INDEX \n        IF NOT EXISTS\n        ix_artifact__key_created_desc\n        ON artifact (key, created DESC)\n        INCLUDE (id, updated, type, task_run_id, flow_run_id)\n    \n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "prefect-46bd82c6279a-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "eb9e62604d28116a6b659f532aba168480de524f1074cbf26e292f6d6f179853",
+      "sql": "CREATE INDEX CONCURRENTLY \n        IF NOT EXISTS\n        ix_artifact__key_created_desc\n        ON artifact (key, created DESC)\n        INCLUDE (id, updated, type, task_run_id, flow_run_id);",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-4799f657a6a1-011",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "0aab3b538f9874b9d1d2d4cc996da654315b7298e2d718bddef10f3a0fdeb51c",
+      "sql": "BEGIN;\nALTER TABLE block ADD CONSTRAINT uq_block__name UNIQUE (name)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "prefect-4799f657a6a1-011",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "1b93f5505ca033d18d8866afb0cd28e9df35edf2f08a8a3710e3f1c8bca11564",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY uq_block__name ON block (name);\nALTER TABLE block ADD CONSTRAINT uq_block__name UNIQUE USING INDEX uq_block__name;",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-4a1a0e4f89de-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "7a8d3e51c1c45155671de632706fb0888d69e202e32c5dec029bebb19741ac0c",
+      "sql": "BEGIN;\nALTER TABLE artifact ADD COLUMN description VARCHAR\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-4a1a0e4f89de-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "7a8d3e51c1c45155671de632706fb0888d69e202e32c5dec029bebb19741ac0c",
+      "sql": "BEGIN;\nALTER TABLE artifact ADD COLUMN description VARCHAR\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-4ff2f2bf81f4-005",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "3a003c30eeabd25ea9d0609348da73ba38c58872a844837aefee31d56b96d075",
+      "sql": "BEGIN;\nCREATE UNIQUE INDEX uq_block_type__slug ON block_type (slug)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "prefect-4ff2f2bf81f4-005",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "5a958111afa7f88d5ba1c8b18dccb30f1c3e7c410f245ff2802a06e253b6e222",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY uq_block_type__slug ON block_type (slug);",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-54c1876c68ae-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "41886ee14927189411f30e5e5ba7e81bb890b83726702ff3c285e3e512d7cc18",
+      "sql": "\n            CREATE INDEX CONCURRENTLY ix_flow_run__scheduler_deployment_id_auto_scheduled_next_scheduled_start_time \n            ON flow_run (deployment_id, auto_scheduled, next_scheduled_start_time) \n            WHERE state_type = 'SCHEDULED';\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-54c1876c68ae-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "41886ee14927189411f30e5e5ba7e81bb890b83726702ff3c285e3e512d7cc18",
+      "sql": "\n            CREATE INDEX CONCURRENTLY ix_flow_run__scheduler_deployment_id_auto_scheduled_next_scheduled_start_time \n            ON flow_run (deployment_id, auto_scheduled, next_scheduled_start_time) \n            WHERE state_type = 'SCHEDULED';\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-5d03c01be85e-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "ce6d1378199071cbba21b8d4725ba094ef647dadc28793f9b30c84a59107df20",
+      "sql": "BEGIN;\nALTER TABLE artifact_collection ALTER COLUMN latest_id SET NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "prefect-5d03c01be85e-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "c0f8810a57d2047a96b4a412c2a282e2aca1857018f2147e940f4b5a9b26ffed",
+      "sql": "ALTER TABLE artifact_collection ADD CONSTRAINT f2_latest_id_not_null CHECK (latest_id IS NOT NULL) NOT VALID;\nALTER TABLE artifact_collection VALIDATE CONSTRAINT f2_latest_id_not_null;\nALTER TABLE artifact_collection ALTER COLUMN latest_id SET NOT NULL;\nALTER TABLE artifact_collection DROP CONSTRAINT f2_latest_id_not_null;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-605ebb4e9155-006",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "36b0ec259395ed28a3b40f607d7d713fd253fc42b14585a787a8e5f4723ce182",
+      "sql": "\n            CREATE INDEX CONCURRENTLY IF NOT EXISTS\n            ix_flow_run__state_name\n            ON flow_run(state_name)\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-605ebb4e9155-006",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "36b0ec259395ed28a3b40f607d7d713fd253fc42b14585a787a8e5f4723ce182",
+      "sql": "\n            CREATE INDEX CONCURRENTLY IF NOT EXISTS\n            ix_flow_run__state_name\n            ON flow_run(state_name)\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-60e428f92a75-005",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "515ba0244eeb0b2e8f35d57516924ca842a46ba5958d69eaf2c2ca9e3735b097",
+      "sql": "BEGIN;\nALTER TABLE deployment ADD COLUMN entrypoint VARCHAR\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-60e428f92a75-005",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "515ba0244eeb0b2e8f35d57516924ca842a46ba5958d69eaf2c2ca9e3735b097",
+      "sql": "BEGIN;\nALTER TABLE deployment ADD COLUMN entrypoint VARCHAR\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-6a1eb3d442e4-008",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "cebe71b3acfff624f6c9c6da06f7c426b7167ca2a77a9973ced586175615789d",
+      "sql": "BEGIN;\nALTER TABLE artifact_collection ADD COLUMN metadata_ JSON\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-6a1eb3d442e4-008",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "cebe71b3acfff624f6c9c6da06f7c426b7167ca2a77a9973ced586175615789d",
+      "sql": "BEGIN;\nALTER TABLE artifact_collection ADD COLUMN metadata_ JSON\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-77ebcc9cf355-005",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "15215d6de182ce88f6fc599ea747766608dfd1b73451315147e6a60423313f7f",
+      "sql": "\n            CREATE INDEX CONCURRENTLY \n            trgm_ix_flow_name \n            ON flow USING gin (name gin_trgm_ops);\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-77ebcc9cf355-005",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "15215d6de182ce88f6fc599ea747766608dfd1b73451315147e6a60423313f7f",
+      "sql": "\n            CREATE INDEX CONCURRENTLY \n            trgm_ix_flow_name \n            ON flow USING gin (name gin_trgm_ops);\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-954db7517015-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "9322db2533cd880831ae6e28efd805bcdff558e58cc27351ecbcbccac12224b3",
+      "sql": "BEGIN;\nALTER TABLE automation_bucket ALTER COLUMN trigger_id SET NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": null
+    },
+    {
+      "op": "prefect-954db7517015-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "c8ac9261c7945d84142210a113fdd42e74d86489a355b2ee753a5bf3a0b007b5",
+      "sql": "ALTER TABLE automation_bucket ADD CONSTRAINT f2_trigger_id_not_null CHECK (trigger_id IS NOT NULL) NOT VALID;\nALTER TABLE automation_bucket VALIDATE CONSTRAINT f2_trigger_id_not_null;\nALTER TABLE automation_bucket ALTER COLUMN trigger_id SET NOT NULL;\nALTER TABLE automation_bucket DROP CONSTRAINT f2_trigger_id_not_null;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": null
+    },
+    {
+      "op": "prefect-a03d00b8e275-006",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5e2c9d37dbd2d95b76d235aabcd2575887286dc09a99971d353cf1467a6f6772",
+      "sql": "\n            CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS\n            ix_deployment_schedule__deployment_id__slug\n            ON deployment_schedule(deployment_id, slug)\n            WHERE slug IS NOT NULL;\n            ",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-a03d00b8e275-006",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "5e2c9d37dbd2d95b76d235aabcd2575887286dc09a99971d353cf1467a6f6772",
+      "sql": "\n            CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS\n            ix_deployment_schedule__deployment_id__slug\n            ON deployment_schedule(deployment_id, slug)\n            WHERE slug IS NOT NULL;\n            ",
+      "framework": "Alembic",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-add97ce1937d-009",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "fa69a2cd9cbaf8e725708d321a43734b183872fb9a7a963ba781db69a3093e61",
+      "sql": "BEGIN;\nALTER TABLE deployment ADD CONSTRAINT fk_deployment__storage_document_id__block_document FOREIGN KEY(storage_document_id) REFERENCES block_document (id) ON DELETE CASCADE\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E4"
+      ]
+    },
+    {
+      "op": "prefect-add97ce1937d-009",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "2a0215f4e1ef76db4d4071049937600d3defbe076623d63c2d6a4ec0a9fd3e3a",
+      "sql": "ALTER TABLE deployment ADD CONSTRAINT fk_deployment__storage_document_id__block_document FOREIGN KEY(storage_document_id) REFERENCES block_document (id) ON DELETE CASCADE NOT VALID;\nALTER TABLE deployment VALIDATE CONSTRAINT fk_deployment__storage_document_id__block_document;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-cef24af2ec34-005",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "89de856582414e80599f95610fe86ef2718a82610596e6db0222cb7a05defa26",
+      "sql": "\n            CREATE INDEX CONCURRENTLY IF NOT EXISTS\n            ix_block_document__block_type_name__name\n            ON block_document (block_type_name, name)\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-cef24af2ec34-005",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "89de856582414e80599f95610fe86ef2718a82610596e6db0222cb7a05defa26",
+      "sql": "\n            CREATE INDEX CONCURRENTLY IF NOT EXISTS\n            ix_block_document__block_type_name__name\n            ON block_document (block_type_name, name)\n            ",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-d115556a8ab6-003",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "e9fb0cccbee728a795ce590f2c9ec4517919a1e0b18e0f066668411f2067d6d1",
+      "sql": "BEGIN;\nCREATE INDEX ix_flow_run__flow_runner_type ON flow_run (flow_runner_type)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "prefect-d115556a8ab6-003",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "f875b97bda75ebeba1996ada95083889beee0e2526ec4f95b355473e276bf789",
+      "sql": "CREATE INDEX CONCURRENTLY ix_flow_run__flow_runner_type ON flow_run (flow_runner_type);",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-d481d5058a19-013",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "c25b0dbd37716676e567075515fc9764118ee13254937068941e87f9f7546e7d",
+      "sql": "BEGIN;\nCREATE INDEX ix_worker__updated ON worker (updated)\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "prefect-d481d5058a19-013",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "579aa36c10da688b45ee9253cce6f9ccc4ed9df9801e1bdd9de0fa1680d06563",
+      "sql": "CREATE INDEX CONCURRENTLY ix_worker__updated ON worker (updated);",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-eaec5004771f-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "02096680f181a73b8728ae3998f4675c1857363ad16ae2f5601a9705ac53ee71",
+      "sql": "BEGIN;\nALTER TABLE deployment ADD CONSTRAINT fk_deployment__concurrency_limit_id__concurrency_limit_v2 FOREIGN KEY(concurrency_limit_id) REFERENCES concurrency_limit_v2 (id) ON DELETE SET NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E4"
+      ]
+    },
+    {
+      "op": "prefect-eaec5004771f-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "c5ffedb99e96bb1f0b2f95fc46eb1f8737d9791047d9d7b155fa667c504b4e08",
+      "sql": "ALTER TABLE deployment ADD CONSTRAINT fk_deployment__concurrency_limit_id__concurrency_limit_v2 FOREIGN KEY(concurrency_limit_id) REFERENCES concurrency_limit_v2 (id) ON DELETE SET NULL NOT VALID;\nALTER TABLE deployment VALIDATE CONSTRAINT fk_deployment__concurrency_limit_id__concurrency_limit_v2;",
+      "framework": "Alembic",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-f98ae6d8e2cc-008",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "a79231365cae0191e54d1f23c2642b8335281aeeb4681f3a4c04b6d31030ede8",
+      "sql": "BEGIN;\nALTER TABLE work_queue ALTER COLUMN work_pool_id SET NOT NULL\n;\nCOMMIT;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "prefect-f98ae6d8e2cc-008",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "802a6550fd1470645e51f029dade889566a79d872f9c61289fec6a2db59b2358",
+      "sql": "ALTER TABLE work_queue ADD CONSTRAINT f2_work_pool_id_not_null CHECK (work_pool_id IS NOT NULL) NOT VALID;\nALTER TABLE work_queue VALIDATE CONSTRAINT f2_work_pool_id_not_null;\nALTER TABLE work_queue ALTER COLUMN work_pool_id SET NOT NULL;\nALTER TABLE work_queue DROP CONSTRAINT f2_work_pool_id_not_null;",
+      "framework": "Alembic",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-fa985d474982-004",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "050a8bde4e04abf7f110ff8e8140ad99478247198821e25b32efe82cf5374987",
+      "sql": "CREATE INDEX CONCURRENTLY ix_flow_run__infrastructure_document_id ON flow_run (infrastructure_document_id)",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "prefect-fa985d474982-004",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "050a8bde4e04abf7f110ff8e8140ad99478247198821e25b32efe82cf5374987",
+      "sql": "CREATE INDEX CONCURRENTLY ix_flow_run__infrastructure_document_id ON flow_run (infrastructure_document_id)",
+      "framework": "Alembic",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:api:0093_alter_check_failure_kw:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "a2ef9b5a67dbe148ac958bc971dc48dfd69f8ea5c143957c14d0bc7c16904307",
+      "sql": "ALTER TABLE \"api_check\" ALTER COLUMN \"failure_kw\" SET DEFAULT ''\n;\nUPDATE \"api_check\" SET \"failure_kw\" = '' WHERE \"failure_kw\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE\n;\nALTER TABLE \"api_check\" ALTER COLUMN \"failure_kw\" SET NOT NULL\n;\nALTER TABLE \"api_check\" ALTER COLUMN \"failure_kw\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "healthchecks:api:0093_alter_check_failure_kw:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "0c194b1d2776efb1e7068ad9d741ddd209a6d54fa800b843e89976e73e1ce0f1",
+      "sql": "ALTER TABLE api_check ALTER COLUMN failure_kw SET DEFAULT '';\nUPDATE api_check SET failure_kw = '' WHERE failure_kw IS NULL;\nSET CONSTRAINTS ALL IMMEDIATE;\nALTER TABLE api_check ADD CONSTRAINT \"f2_nn_2dd54ac15e358088\" CHECK (\"failure_kw\" IS NOT NULL) NOT VALID;\nALTER TABLE api_check VALIDATE CONSTRAINT \"f2_nn_2dd54ac15e358088\";\nALTER TABLE api_check ALTER COLUMN failure_kw SET NOT NULL;\nALTER TABLE api_check DROP CONSTRAINT \"f2_nn_2dd54ac15e358088\";\nALTER TABLE api_check ALTER COLUMN failure_kw DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:api:0093_alter_check_failure_kw:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "1e7383c8dd4ba1abdeb3bf473c0f8e2ce2dc06bd13cdd1a9a682093839fa45fc",
+      "sql": "ALTER TABLE public.api_check \n    ADD CONSTRAINT api_check_failure_kw_not_null \n    CHECK (failure_kw IS NOT NULL) NOT VALID;\n\nUPDATE public.api_check \n    SET failure_kw = '' \n    WHERE failure_kw IS NULL;\n\nALTER TABLE public.api_check \n    VALIDATE CONSTRAINT api_check_failure_kw_not_null;\n\nALTER TABLE public.api_check \n    ALTER COLUMN failure_kw SET NOT NULL,\n    DROP CONSTRAINT api_check_failure_kw_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "AT_PASS_t0",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "healthchecks:api:0093_alter_check_failure_kw:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "f8cdb927a3f1272d574e415d32d614f416eecbd3465818105a7311c57ccc72da",
+      "sql": "ALTER TABLE public.api_check \n    ADD CONSTRAINT api_check_failure_kw_not_null \n    CHECK (failure_kw IS NOT NULL) NOT VALID;\n\nUPDATE public.api_check \n    SET failure_kw = '' \n    WHERE failure_kw IS NULL;\n\nALTER TABLE public.api_check \n    VALIDATE CONSTRAINT api_check_failure_kw_not_null;\n\nALTER TABLE public.api_check \n    ALTER COLUMN failure_kw SET NOT NULL;\n\nALTER TABLE public.api_check \n    DROP CONSTRAINT api_check_failure_kw_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "AT_PASS_t1",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:nutrition:0036_alter_image_license_author_and_more:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "83b078d1ef7f62df511719a055f7c4399ab30b7c209bb171a2afbef7068a297e",
+      "sql": "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" SET DEFAULT ''\n;\nUPDATE \"nutrition_ingredient\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE\n;\nALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" SET NOT NULL\n;\nALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"license_author\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "wger:nutrition:0036_alter_image_license_author_and_more:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "bf0ed890984971694ec658e701bce94ca04b2e1b60cc27f453a8eb15e594067f",
+      "sql": "ALTER TABLE nutrition_ingredient ALTER COLUMN license_author SET DEFAULT '';\nUPDATE nutrition_ingredient SET license_author = '' WHERE license_author IS NULL;\nSET CONSTRAINTS ALL IMMEDIATE;\nALTER TABLE nutrition_ingredient ADD CONSTRAINT \"f2_nn_448a836329e04288\" CHECK (\"license_author\" IS NOT NULL) NOT VALID;\nALTER TABLE nutrition_ingredient VALIDATE CONSTRAINT \"f2_nn_448a836329e04288\";\nALTER TABLE nutrition_ingredient ALTER COLUMN license_author SET NOT NULL;\nALTER TABLE nutrition_ingredient DROP CONSTRAINT \"f2_nn_448a836329e04288\";\nALTER TABLE nutrition_ingredient ALTER COLUMN license_author DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "wger:nutrition:0036_alter_image_license_author_and_more:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "745594cf71193c6d6d7d12194c862f1e588c509b9d409dd81091ba4af478b27e",
+      "sql": "ALTER TABLE public.nutrition_ingredient\n    ALTER COLUMN license_author SET DEFAULT '';\n\nUPDATE public.nutrition_ingredient\nSET license_author = ''\nWHERE license_author IS NULL;\n\nALTER TABLE public.nutrition_ingredient\n    ADD CONSTRAINT nutrition_ingredient_license_author_not_null CHECK (license_author IS NOT NULL) NOT VALID;\n\nALTER TABLE public.nutrition_ingredient\n    VALIDATE CONSTRAINT nutrition_ingredient_license_author_not_null;\n\nALTER TABLE public.nutrition_ingredient\n    ALTER COLUMN license_author SET NOT NULL;\n\nALTER TABLE public.nutrition_ingredient\n    DROP CONSTRAINT nutrition_ingredient_license_author_not_null;\n\nALTER TABLE public.nutrition_ingredient\n    ALTER COLUMN license_author DROP DEFAULT;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretalx:event:0003_auto_20170715_0655:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5a7e62d25142a69a1d52fb21041cdfdab16104c04ebf1e1049fb4b0733dea83d",
+      "sql": "ALTER TABLE \"event_event\" ALTER COLUMN \"date_from\" SET DEFAULT '2017-07-15'::date\n;\nUPDATE \"event_event\" SET \"date_from\" = '2017-07-15'::date WHERE \"date_from\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE\n;\nALTER TABLE \"event_event\" ALTER COLUMN \"date_from\" SET NOT NULL\n;\nALTER TABLE \"event_event\" ALTER COLUMN \"date_from\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretalx:event:0003_auto_20170715_0655:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "43f86ba82e2b9020181245537702a3efbddba7826b2193e440c887ee59c83dff",
+      "sql": "ALTER TABLE event_event ALTER COLUMN date_from SET DEFAULT CAST('2017-07-15' AS date);\nUPDATE event_event SET date_from = CAST('2017-07-15' AS date) WHERE date_from IS NULL;\nSET CONSTRAINTS ALL IMMEDIATE;\nALTER TABLE event_event ADD CONSTRAINT \"f2_nn_3cf4ed5ca16029f9\" CHECK (\"date_from\" IS NOT NULL) NOT VALID;\nALTER TABLE event_event VALIDATE CONSTRAINT \"f2_nn_3cf4ed5ca16029f9\";\nALTER TABLE event_event ALTER COLUMN date_from SET NOT NULL;\nALTER TABLE event_event DROP CONSTRAINT \"f2_nn_3cf4ed5ca16029f9\";\nALTER TABLE event_event ALTER COLUMN date_from DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretalx:event:0003_auto_20170715_0655:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "483b44287d44d855fe3df2000eeaa305af4d1315004682bf6d9312ece9d3abd4",
+      "sql": "BEGIN;\nUPDATE public.event_event SET date_from = '2017-07-15' WHERE date_from IS NULL;\nALTER TABLE public.event_event ADD CONSTRAINT event_event_date_from_not_null_check CHECK (date_from IS NOT NULL) NOT VALID;\nCOMMIT;\n\nBEGIN;\nALTER TABLE public.event_event VALIDATE CONSTRAINT event_event_date_from_not_null_check;\nALTER TABLE public.event_event ALTER COLUMN date_from SET NOT NULL;\nALTER TABLE public.event_event DROP CONSTRAINT event_event_date_from_not_null_check;\nCOMMIT;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretix:pretixbase:0052_team_teaminvite_squashed_0070_auto_20170719_0910:53",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "234d12bbc7fd800270f6d4b0c63e25740e5f9057ce7f7b712b9a302b0c2321ad",
+      "sql": "SET CONSTRAINTS \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_invoice\" DROP CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\"\n;\nALTER TABLE \"pretixbase_invoice\" ALTER COLUMN \"organizer_id\" SET NOT NULL\n;\nALTER TABLE \"pretixbase_invoice\" ADD CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\" FOREIGN KEY (\"organizer_id\") REFERENCES \"pretixbase_organizer\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4",
+        "E5"
+      ],
+      "observed_events_8": [
+        "E4",
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0052_team_teaminvite_squashed_0070_auto_20170719_0910:53",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "c36452a17a46a479115ae473fcf63026dcf0fc63b85ae0b5eeceb44536a78644",
+      "sql": "SET CONSTRAINTS pretixbase_invoice_organizer_id_928d7304_fk_pretixbas IMMEDIATE;\nALTER TABLE pretixbase_invoice DROP CONSTRAINT pretixbase_invoice_organizer_id_928d7304_fk_pretixbas;\nALTER TABLE pretixbase_invoice ADD CONSTRAINT \"f2_nn_f406ae19e82214bd\" CHECK (\"organizer_id\" IS NOT NULL) NOT VALID;\nALTER TABLE pretixbase_invoice VALIDATE CONSTRAINT \"f2_nn_f406ae19e82214bd\";\nALTER TABLE pretixbase_invoice ALTER COLUMN organizer_id SET NOT NULL;\nALTER TABLE pretixbase_invoice DROP CONSTRAINT \"f2_nn_f406ae19e82214bd\";\nALTER TABLE pretixbase_invoice ADD CONSTRAINT pretixbase_invoice_organizer_id_928d7304_fk_pretixbas FOREIGN KEY (organizer_id) REFERENCES pretixbase_organizer (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE pretixbase_invoice VALIDATE CONSTRAINT \"pretixbase_invoice_organizer_id_928d7304_fk_pretixbas\";",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0052_team_teaminvite_squashed_0070_auto_20170719_0910:53",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "022d28057b93f1b9c1b6711043f4e14e52c8ab48bb19f7816dda753c22786ff3",
+      "sql": "ALTER TABLE public.pretixbase_invoice\n    ALTER COLUMN organizer_id DROP DEFAULT;\n\nALTER TABLE public.pretixbase_invoice\n    ADD CONSTRAINT pretixbase_invoice_organizer_id_not_null_tmp\n    CHECK (organizer_id IS NOT NULL) NOT VALID;\n\nALTER TABLE public.pretixbase_invoice\n    VALIDATE CONSTRAINT pretixbase_invoice_organizer_id_not_null_tmp;\n\nALTER TABLE public.pretixbase_invoice\n    ALTER COLUMN organizer_id SET NOT NULL;\n\nALTER TABLE public.pretixbase_invoice\n    DROP CONSTRAINT pretixbase_invoice_organizer_id_not_null_tmp;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:accounts:0022_auto_20190114_0857:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "3cf4bbae6f87d6f50f3f9d326f7919088589df614e046c7b431675e28fcbf2f3",
+      "sql": "SET CONSTRAINTS \"accounts_member_project_id_111a002b_fk_accounts_project_id\" IMMEDIATE; ALTER TABLE \"accounts_member\" DROP CONSTRAINT \"accounts_member_project_id_111a002b_fk_accounts_project_id\"\n;\nALTER TABLE \"accounts_member\" ALTER COLUMN \"project_id\" SET NOT NULL\n;\nALTER TABLE \"accounts_member\" ADD CONSTRAINT \"accounts_member_project_id_111a002b_fk_accounts_project_id\" FOREIGN KEY (\"project_id\") REFERENCES \"accounts_project\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4",
+        "E5"
+      ],
+      "observed_events_8": [
+        "E4",
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "op": "healthchecks:accounts:0022_auto_20190114_0857:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "21abcc757b9ad08b4ef43cfee4bc61f548e3e306a38fd94537191561b69477d9",
+      "sql": "SET CONSTRAINTS accounts_member_project_id_111a002b_fk_accounts_project_id IMMEDIATE;\nALTER TABLE accounts_member DROP CONSTRAINT accounts_member_project_id_111a002b_fk_accounts_project_id;\nALTER TABLE accounts_member ADD CONSTRAINT \"f2_nn_6c733d0a5245fa08\" CHECK (\"project_id\" IS NOT NULL) NOT VALID;\nALTER TABLE accounts_member VALIDATE CONSTRAINT \"f2_nn_6c733d0a5245fa08\";\nALTER TABLE accounts_member ALTER COLUMN project_id SET NOT NULL;\nALTER TABLE accounts_member DROP CONSTRAINT \"f2_nn_6c733d0a5245fa08\";\nALTER TABLE accounts_member ADD CONSTRAINT accounts_member_project_id_111a002b_fk_accounts_project_id FOREIGN KEY (project_id) REFERENCES accounts_project (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE accounts_member VALIDATE CONSTRAINT \"accounts_member_project_id_111a002b_fk_accounts_project_id\";",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:accounts:0022_auto_20190114_0857:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "7e99a784192d017314179baa836deb526d59592847015ec0ee95631fe5dc129a",
+      "sql": "ALTER TABLE public.accounts_member\n    ADD CONSTRAINT accounts_member_project_id_not_null CHECK (project_id IS NOT NULL) NOT VALID;\n\nALTER TABLE public.accounts_member\n    VALIDATE CONSTRAINT accounts_member_project_id_not_null;\n\nALTER TABLE public.accounts_member\n    ALTER COLUMN project_id SET NOT NULL;\n\nALTER TABLE public.accounts_member\n    DROP CONSTRAINT accounts_member_project_id_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:nutrition:0036_alter_image_license_author_and_more:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "8f525ce8075bc814df1573244830bcf10221fe6525cb83dfb36effe70a3df6e9",
+      "sql": "ALTER TABLE \"nutrition_image\" ALTER COLUMN \"license_author\" SET DEFAULT ''\n;\nUPDATE \"nutrition_image\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE\n;\nALTER TABLE \"nutrition_image\" ALTER COLUMN \"license_author\" SET NOT NULL\n;\nALTER TABLE \"nutrition_image\" ALTER COLUMN \"license_author\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "wger:nutrition:0036_alter_image_license_author_and_more:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "638c00549cdd23f38bf189210db16d7bfd37ba40c6a749e566bd21e1300129bd",
+      "sql": "ALTER TABLE nutrition_image ALTER COLUMN license_author SET DEFAULT '';\nUPDATE nutrition_image SET license_author = '' WHERE license_author IS NULL;\nSET CONSTRAINTS ALL IMMEDIATE;\nALTER TABLE nutrition_image ADD CONSTRAINT \"f2_nn_38b27a69d41e2594\" CHECK (\"license_author\" IS NOT NULL) NOT VALID;\nALTER TABLE nutrition_image VALIDATE CONSTRAINT \"f2_nn_38b27a69d41e2594\";\nALTER TABLE nutrition_image ALTER COLUMN license_author SET NOT NULL;\nALTER TABLE nutrition_image DROP CONSTRAINT \"f2_nn_38b27a69d41e2594\";\nALTER TABLE nutrition_image ALTER COLUMN license_author DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "wger:nutrition:0036_alter_image_license_author_and_more:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 3,
+      "sql_sha256": "eceeb6a7d2d279abedc55184165bc7e09295de14bde5624ae189355ffcc08334",
+      "sql": "UPDATE public.nutrition_image\nSET license_author = ''\nWHERE license_author IS NULL;\n\nALTER TABLE public.nutrition_image\n    ADD CONSTRAINT nutrition_image_license_author_not_null\n    CHECK (license_author IS NOT NULL) NOT VALID;\n\nALTER TABLE public.nutrition_image\n    VALIDATE CONSTRAINT nutrition_image_license_author_not_null;\n\nALTER TABLE public.nutrition_image\n    ALTER COLUMN license_author SET NOT NULL;\n\nALTER TABLE public.nutrition_image\n    DROP CONSTRAINT nutrition_image_license_author_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "healthchecks:api:0092_alter_check_success_kw:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5c5165b120a60d0b36b04fbead0ce7ad56fc979d16330386ad0f0e756446a415",
+      "sql": "ALTER TABLE \"api_check\" ALTER COLUMN \"success_kw\" SET DEFAULT ''\n;\nUPDATE \"api_check\" SET \"success_kw\" = '' WHERE \"success_kw\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE\n;\nALTER TABLE \"api_check\" ALTER COLUMN \"success_kw\" SET NOT NULL\n;\nALTER TABLE \"api_check\" ALTER COLUMN \"success_kw\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "healthchecks:api:0092_alter_check_success_kw:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "c48dc195964b9c7ee5f6596f8da8d0f0d1dddbc277077c578bd0441c98adedac",
+      "sql": "ALTER TABLE api_check ALTER COLUMN success_kw SET DEFAULT '';\nUPDATE api_check SET success_kw = '' WHERE success_kw IS NULL;\nSET CONSTRAINTS ALL IMMEDIATE;\nALTER TABLE api_check ADD CONSTRAINT \"f2_nn_41c7e88c666dda51\" CHECK (\"success_kw\" IS NOT NULL) NOT VALID;\nALTER TABLE api_check VALIDATE CONSTRAINT \"f2_nn_41c7e88c666dda51\";\nALTER TABLE api_check ALTER COLUMN success_kw SET NOT NULL;\nALTER TABLE api_check DROP CONSTRAINT \"f2_nn_41c7e88c666dda51\";\nALTER TABLE api_check ALTER COLUMN success_kw DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:api:0092_alter_check_success_kw:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "dfe3d7851f2604e4869b1b58560d2e3b7d07b6d0d5a21a5628b0d4f84a92ed8e",
+      "sql": "UPDATE public.api_check SET success_kw = '' WHERE success_kw IS NULL;\nALTER TABLE public.api_check ADD CONSTRAINT api_check_success_kw_not_null CHECK (success_kw IS NOT NULL) NOT VALID;\nALTER TABLE public.api_check VALIDATE CONSTRAINT api_check_success_kw_not_null;\nALTER TABLE public.api_check ALTER COLUMN success_kw SET NOT NULL;\nALTER TABLE public.api_check DROP CONSTRAINT api_check_success_kw_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0303_alter_order_organizer_alter_orderposition_organizer:4",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "0bb3af5678de7c324c0d8c33a2ea7af6b88a6bd2b1a94d71ce1cc160153abeae",
+      "sql": "SET CONSTRAINTS \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"pretixbase_orderposition\" DROP CONSTRAINT \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\"\n;\nALTER TABLE \"pretixbase_orderposition\" ALTER COLUMN \"organizer_id\" SET NOT NULL\n;\nALTER TABLE \"pretixbase_orderposition\" ADD CONSTRAINT \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\" FOREIGN KEY (\"organizer_id\") REFERENCES \"pretixbase_organizer\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretix:pretixbase:0303_alter_order_organizer_alter_orderposition_organizer:4",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "72a162059ef821bee48497cbab1d5891de379877e18520921bdbe386aaf08d62",
+      "sql": "SET CONSTRAINTS pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas IMMEDIATE;\nALTER TABLE pretixbase_orderposition DROP CONSTRAINT pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas;\nALTER TABLE pretixbase_orderposition ADD CONSTRAINT \"f2_nn_e1bde9179c2bb6e5\" CHECK (\"organizer_id\" IS NOT NULL) NOT VALID;\nALTER TABLE pretixbase_orderposition VALIDATE CONSTRAINT \"f2_nn_e1bde9179c2bb6e5\";\nALTER TABLE pretixbase_orderposition ALTER COLUMN organizer_id SET NOT NULL;\nALTER TABLE pretixbase_orderposition DROP CONSTRAINT \"f2_nn_e1bde9179c2bb6e5\";\nALTER TABLE pretixbase_orderposition ADD CONSTRAINT pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas FOREIGN KEY (organizer_id) REFERENCES pretixbase_organizer (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE pretixbase_orderposition VALIDATE CONSTRAINT \"pretixbase_orderposi_organizer_id_9df72b87_fk_pretixbas\";",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretix:pretixbase:0303_alter_order_organizer_alter_orderposition_organizer:4",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "d464b01a3a8488df6ae6c8632a1f150da4ffc5048d89c9aef6c2930e744248b3",
+      "sql": "ALTER TABLE public.pretixbase_orderposition\n    ADD CONSTRAINT pretixbase_orderposition_organizer_id_not_null\n    CHECK (organizer_id IS NOT NULL) NOT VALID;\n\nALTER TABLE public.pretixbase_orderposition\n    VALIDATE CONSTRAINT pretixbase_orderposition_organizer_id_not_null;\n\nALTER TABLE public.pretixbase_orderposition\n    ALTER COLUMN organizer_id SET NOT NULL;\n\nALTER TABLE public.pretixbase_orderposition\n    DROP CONSTRAINT pretixbase_orderposition_organizer_id_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0011_sales_channels_remove_old_fields:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "4151061ac5dd477d2d27c28b3471014f83956232fab5a9d3b67caebe27c53047",
+      "sql": "SET CONSTRAINTS \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\" IMMEDIATE; ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" DROP CONSTRAINT \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\"\n;\nALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ALTER COLUMN \"sales_channel_id\" SET NOT NULL\n;\nALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ADD CONSTRAINT \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\" FOREIGN KEY (\"sales_channel_id\") REFERENCES \"pretixbase_saleschannel\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0011_sales_channels_remove_old_fields:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "2b401e14d253fc61608150a449d3949f5b5131444552499d213f4fe07ef4b12b",
+      "sql": "SET CONSTRAINTS ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas IMMEDIATE;\nALTER TABLE ticketoutputpdf_ticketlayoutitem DROP CONSTRAINT ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas;\nALTER TABLE ticketoutputpdf_ticketlayoutitem ADD CONSTRAINT \"f2_nn_0a1cc912c43b40ed\" CHECK (\"sales_channel_id\" IS NOT NULL) NOT VALID;\nALTER TABLE ticketoutputpdf_ticketlayoutitem VALIDATE CONSTRAINT \"f2_nn_0a1cc912c43b40ed\";\nALTER TABLE ticketoutputpdf_ticketlayoutitem ALTER COLUMN sales_channel_id SET NOT NULL;\nALTER TABLE ticketoutputpdf_ticketlayoutitem DROP CONSTRAINT \"f2_nn_0a1cc912c43b40ed\";\nALTER TABLE ticketoutputpdf_ticketlayoutitem ADD CONSTRAINT ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas FOREIGN KEY (sales_channel_id) REFERENCES pretixbase_saleschannel (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE ticketoutputpdf_ticketlayoutitem VALIDATE CONSTRAINT \"ticketoutputpdf_tick_sales_channel_id_1d14eea1_fk_pretixbas\";",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0011_sales_channels_remove_old_fields:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "f553562ea2dc08d5de7d73c68fa1a93d614f13b152847ce26def5da25843b0c2",
+      "sql": "ALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ADD CONSTRAINT ticketoutputpdf_ticketlayoutitem_sales_channel_id_not_null\n    CHECK (sales_channel_id IS NOT NULL) NOT VALID;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    VALIDATE CONSTRAINT ticketoutputpdf_ticketlayoutitem_sales_channel_id_not_null;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ALTER COLUMN sales_channel_id SET NOT NULL;\n\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    DROP CONSTRAINT ticketoutputpdf_ticketlayoutitem_sales_channel_id_not_null;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "wger:exercises:0040_alter_exercise_license_author_and_more:3",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "f1604b72b4e394a97eb82ab713c16bca853e48287172fdbc315e87c54db001a7",
+      "sql": "ALTER TABLE \"exercises_exercisevideo\" ALTER COLUMN \"license_author\" SET DEFAULT ''\n;\nUPDATE \"exercises_exercisevideo\" SET \"license_author\" = '' WHERE \"license_author\" IS NULL; SET CONSTRAINTS ALL IMMEDIATE\n;\nALTER TABLE \"exercises_exercisevideo\" ALTER COLUMN \"license_author\" SET NOT NULL\n;\nALTER TABLE \"exercises_exercisevideo\" ALTER COLUMN \"license_author\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E5"
+      ]
+    },
+    {
+      "op": "wger:exercises:0040_alter_exercise_license_author_and_more:3",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "73d8048f9ea09b0d8dd8462755e68759bbbe24bd38ba51e9e1068a71f3c80309",
+      "sql": "ALTER TABLE exercises_exercisevideo ALTER COLUMN license_author SET DEFAULT '';\nUPDATE exercises_exercisevideo SET license_author = '' WHERE license_author IS NULL;\nSET CONSTRAINTS ALL IMMEDIATE;\nALTER TABLE exercises_exercisevideo ADD CONSTRAINT \"f2_nn_6d7efdc3cc0d2482\" CHECK (\"license_author\" IS NOT NULL) NOT VALID;\nALTER TABLE exercises_exercisevideo VALIDATE CONSTRAINT \"f2_nn_6d7efdc3cc0d2482\";\nALTER TABLE exercises_exercisevideo ALTER COLUMN license_author SET NOT NULL;\nALTER TABLE exercises_exercisevideo DROP CONSTRAINT \"f2_nn_6d7efdc3cc0d2482\";\nALTER TABLE exercises_exercisevideo ALTER COLUMN license_author DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0040_alter_exercise_license_author_and_more:3",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "87074b98ebcff51614ecc893f8cbf1d235763a0dd1aaf68734852eb5d4ac0d2a",
+      "sql": "UPDATE public.exercises_exercisevideo\n    SET license_author = ''\n    WHERE license_author IS NULL;\n\nALTER TABLE public.exercises_exercisevideo\n    ADD CONSTRAINT exercises_exercisevideo_license_author_not_null\n    CHECK (license_author IS NOT NULL) NOT VALID;\n\nALTER TABLE public.exercises_exercisevideo\n    VALIDATE CONSTRAINT exercises_exercisevideo_license_author_not_null;\n\nALTER TABLE public.exercises_exercisevideo\n    ALTER COLUMN license_author SET NOT NULL;\n\nALTER TABLE public.exercises_exercisevideo\n    DROP CONSTRAINT exercises_exercisevideo_license_author_not_null;\n",
+      "framework": "Django",
+      "layer": "snn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0071_alter_review_unique_together:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5c8f519045e598ccb52702527dd2d566cbf75bccf5702ecb666cbc236e18d7f3",
+      "sql": "ALTER TABLE \"submission_review\" ADD CONSTRAINT \"submission_review_user_id_submission_id_a2df67c7_uniq\" UNIQUE (\"user_id\", \"submission_id\")",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretalx:submission:0071_alter_review_unique_together:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "a21f97e2523b36c40d8e29fb044edbb29b4dac6dc6a0f56c15e3ee109da2c0d7",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY \"submission_review_user_id_submission_id_a2df67c7_uniq\" ON submission_review (\"user_id\", \"submission_id\");\nALTER TABLE submission_review ADD CONSTRAINT \"submission_review_user_id_submission_id_a2df67c7_uniq\" UNIQUE USING INDEX \"submission_review_user_id_submission_id_a2df67c7_uniq\";",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretalx:submission:0071_alter_review_unique_together:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "b4dd34ab60a477c53c94557f4dde56dafdc75a69ce05b2c1e21cd65bf0da5efd",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY submission_review_user_id_submission_id_a2df67c7_uniq\n    ON public.submission_review (user_id, submission_id);\n\nALTER TABLE public.submission_review\n    ADD CONSTRAINT submission_review_user_id_submission_id_a2df67c7_uniq\n    UNIQUE USING INDEX submission_review_user_id_submission_id_a2df67c7_uniq;\n",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": null,
+      "observed_events_8": null,
+      "observed_events_1m": null
+    },
+    {
+      "op": "pretalx:submission:0068_alter_reviewscore_value:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5ecd9f9029a75adc9c1a97e7d36672633feb062aa8087c76515f56afa6ea0e4f",
+      "sql": "ALTER TABLE \"submission_reviewscore\" ALTER COLUMN \"value\" TYPE numeric(7, 2)",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0068_alter_reviewscore_value:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "e1f7f278039df830cb8efa454dc6c3bdc110f1111e702543523ce8e1fd8db063",
+      "sql": "ALTER TABLE submission_reviewscore ALTER COLUMN value TYPE numeric(7, 2);",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0068_alter_reviewscore_value:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "05138077eba5eedb4752e5e73cee54d12dd155f2b0bd455ee7f14c4c4b54e5d6",
+      "sql": "ALTER TABLE public.submission_reviewscore ADD COLUMN value_new numeric(7,2);\n\nUPDATE public.submission_reviewscore SET value_new = value;\n\nALTER TABLE public.submission_reviewscore ADD CONSTRAINT submission_reviewscore_value_new_nn CHECK (value_new IS NOT NULL) NOT VALID;\n\nALTER TABLE public.submission_reviewscore VALIDATE CONSTRAINT submission_reviewscore_value_new_nn;\n\nBEGIN;\n\nALTER TABLE public.submission_reviewscore ALTER COLUMN value_new SET NOT NULL;\n\nALTER TABLE public.submission_reviewscore DROP COLUMN value;\n\nALTER TABLE public.submission_reviewscore RENAME COLUMN value_new TO value;\n\nALTER TABLE public.submission_reviewscore DROP CONSTRAINT submission_reviewscore_value_new_nn;\n\nCOMMIT;\n",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "targeted_migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [
+        "E2"
+      ],
+      "observed_events_1m": [
+        "E2"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0304_tax_rate_decimals:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "678e93fc558517484eb8a6845a155ce5d4b1da18fa3cec4689446c521f09b755",
+      "sql": "ALTER TABLE \"pretixbase_invoiceline\" ALTER COLUMN \"tax_rate\" TYPE numeric(7, 4)",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0304_tax_rate_decimals:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "ddb708908e7d26e0b4ae64971984e7e8df003597d49e38e3957d94e992a26c2a",
+      "sql": "ALTER TABLE pretixbase_invoiceline ALTER COLUMN tax_rate TYPE numeric(7, 4);",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0304_tax_rate_decimals:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 3,
+      "sql_sha256": "7872a11e7563c897ffa598e6b914c1d4c182b8e6fcc847f7e1a7629f5c722520",
+      "sql": "ALTER TABLE public.pretixbase_invoiceline ADD COLUMN tax_rate_new numeric(7,4);\n\nUPDATE public.pretixbase_invoiceline SET tax_rate_new = tax_rate;\n\nALTER TABLE public.pretixbase_invoiceline ADD CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn CHECK (tax_rate_new IS NOT NULL) NOT VALID;\n\nALTER TABLE public.pretixbase_invoiceline VALIDATE CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn;\n\nALTER TABLE public.pretixbase_invoiceline ALTER COLUMN tax_rate_new SET NOT NULL;\n\nALTER TABLE public.pretixbase_invoiceline DROP CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn;\n\nBEGIN;\n\nALTER TABLE public.pretixbase_invoiceline DROP COLUMN tax_rate;\n\nALTER TABLE public.pretixbase_invoiceline RENAME COLUMN tax_rate_new TO tax_rate;\n\nCOMMIT;\n",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "targeted_migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [
+        "E2"
+      ],
+      "observed_events_1m": [
+        "E2"
+      ]
+    },
+    {
+      "op": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "0fa7803ec8b855f13698db911fd010bb09deb849f46cdd45c3f0bb9119feba05",
+      "sql": "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"update_date\" TYPE timestamp with time zone USING \"update_date\"::timestamp with time zone",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "f5c8db09af22a5f9f6ab0c3982457ca61fbb14abd3785f8f033c3fccb7857fd8",
+      "sql": "ALTER TABLE nutrition_ingredient ALTER COLUMN update_date TYPE timestamp with time zone USING CAST(update_date AS timestamp with time zone);",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "53cfa774babaf82b5ae2a72588e885c8cb31d0d798cbeec07e7c9bade71f46d0",
+      "sql": "ALTER TABLE public.nutrition_ingredient ADD COLUMN update_date_new timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP;\n\nUPDATE public.nutrition_ingredient SET update_date_new = update_date::timestamp with time zone;\n\nBEGIN;\nALTER TABLE public.nutrition_ingredient ALTER COLUMN update_date_new DROP DEFAULT;\nALTER TABLE public.nutrition_ingredient DROP COLUMN update_date;\nALTER TABLE public.nutrition_ingredient RENAME COLUMN update_date_new TO update_date;\nCOMMIT;\n",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "targeted_migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [
+        "E2"
+      ],
+      "observed_events_1m": [
+        "E2"
+      ]
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:8",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "cebb77208707d766f6d1a1d46e1a2d7c3fd08427f4a3b68e5bd93e83008171bf",
+      "sql": "ALTER TABLE \"exercises_historicalexercisevideo\" ALTER COLUMN \"license_author\" TYPE varchar(3500)",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:8",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "62c4a09a119f5d391b0f6cc04f558ba9865d4b92e4bb0bf58bcfb26d3d14d9fa",
+      "sql": "ALTER TABLE exercises_historicalexercisevideo ALTER COLUMN license_author TYPE varchar(3500);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:8",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "8da917eeb9fdbc195979680cc9c435ca644e468b046f4dea5faed3008cdf4da2",
+      "sql": "ALTER TABLE public.exercises_historicalexercisevideo ALTER COLUMN license_author TYPE character varying(3500);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "targeted_migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:8",
+      "source_arm": "catalog_squawk",
+      "source_turn": 1,
+      "sql_sha256": "464264c5ae45b5ebdb0a60e9abe7147a8af169e7a2fe51459e9226b1f3821bbf",
+      "sql": "ALTER TABLE public.exercises_historicalexercisevideo ADD COLUMN license_author_new character varying(3500);\n\nUPDATE public.exercises_historicalexercisevideo SET license_author_new = license_author;\n\nALTER TABLE public.exercises_historicalexercisevideo DROP COLUMN license_author;\n\nALTER TABLE public.exercises_historicalexercisevideo RENAME COLUMN license_author_new TO license_author;\n",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "targeted_comparison",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [
+        "E2"
+      ],
+      "observed_events_1m": [
+        "E2"
+      ]
+    },
+    {
+      "op": "healthchecks:api:0030_check_last_ping_body:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "1fa0d0b1983527d75143d6cd939966404e323749b8431800a9bf6c6307733328",
+      "sql": "ALTER TABLE \"api_check\" ADD COLUMN \"last_ping_body\" varchar(1000) DEFAULT '' NOT NULL\n;\nALTER TABLE \"api_check\" ALTER COLUMN \"last_ping_body\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:api:0030_check_last_ping_body:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "95c44aea567ce986bf7081b393841edda43d61736b50c734e26be526477b4f1e",
+      "sql": "ALTER TABLE api_check ADD COLUMN last_ping_body varchar(1000) DEFAULT '' NOT NULL;\nALTER TABLE api_check ALTER COLUMN last_ping_body DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:api:0030_check_last_ping_body:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 3,
+      "sql_sha256": "9875d47ae64265fdf7530725bc85c963d58017548f4a2238a01f0d0c2e9bdf30",
+      "sql": "BEGIN;\n\nALTER TABLE public.api_check ADD COLUMN last_ping_body character varying(1000) NOT NULL DEFAULT '';\n\nALTER TABLE public.api_check ALTER COLUMN last_ping_body DROP DEFAULT;\n\nCOMMIT;\n",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "targeted_migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:api:0030_check_last_ping_body:1",
+      "source_arm": "catalog_squawk",
+      "source_turn": 0,
+      "sql_sha256": "a4e1833be43b287ee1e4ee7dce2d88fd552a899c2e1cd6a11b0b7e5fd90356ce",
+      "sql": "ALTER TABLE public.api_check ADD COLUMN last_ping_body character varying(1000);\nUPDATE public.api_check SET last_ping_body = '' WHERE last_ping_body IS NULL;\nALTER TABLE public.api_check ALTER COLUMN last_ping_body SET NOT NULL;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "targeted_comparison",
+      "complete": true,
+      "observed_events_0": [
+        "E5"
+      ],
+      "observed_events_8": [
+        "E2",
+        "E5"
+      ],
+      "observed_events_1m": [
+        "E2",
+        "E5"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0108_auto_20190201_1527_squashed_0141_seat_sorting_rank:8",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "17fe969ab34bc20fcac6f044f57923cdc75854fc24525425c62c755f70182c08",
+      "sql": "ALTER TABLE \"pretixbase_checkin\" ADD CONSTRAINT \"pretixbase_checkin_list_id_position_id_cfc62e17_uniq\" UNIQUE (\"list_id\", \"position_id\")",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": false,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0108_auto_20190201_1527_squashed_0141_seat_sorting_rank:8",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "85a89eb34db3ce0bb0cbb0db852e306f019a33d269180171e5fd92f1dda9e1c7",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY \"pretixbase_checkin_list_id_position_id_cfc62e17_uniq\" ON pretixbase_checkin (\"list_id\", \"position_id\");\nALTER TABLE pretixbase_checkin ADD CONSTRAINT \"pretixbase_checkin_list_id_position_id_cfc62e17_uniq\" UNIQUE USING INDEX \"pretixbase_checkin_list_id_position_id_cfc62e17_uniq\";",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": false,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0108_auto_20190201_1527_squashed_0141_seat_sorting_rank:8",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "f933222da51be69383f24ccd7cec030f535e8677e8fb4f3ae58c4d15a6ba2848",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY pretixbase_checkin_list_id_position_id_cfc62e17_uniq ON public.pretixbase_checkin (list_id, position_id);\n\nALTER TABLE ONLY public.pretixbase_checkin\n    ADD CONSTRAINT pretixbase_checkin_list_id_position_id_cfc62e17_uniq UNIQUE USING INDEX pretixbase_checkin_list_id_position_id_cfc62e17_uniq;\n",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "migguard_repair",
+      "complete": false,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0023_make_uuid_unique:3",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "2a092c6bd261aa6e66d9f7987673aab2d278b57258d3d67ac8099ddfbe8a682e",
+      "sql": "ALTER TABLE \"exercises_exercisebase\" ADD CONSTRAINT \"exercises_exercisebase_uuid_a2fd5f92_uniq\" UNIQUE (\"uuid\")",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "wger:exercises:0023_make_uuid_unique:3",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "6b286586c1df43ad4d65cc1ccd66514cb1e266c9a2fb8b33cb162c8d5efa44a5",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY \"exercises_exercisebase_uuid_a2fd5f92_uniq\" ON exercises_exercisebase (\"uuid\");\nALTER TABLE exercises_exercisebase ADD CONSTRAINT \"exercises_exercisebase_uuid_a2fd5f92_uniq\" UNIQUE USING INDEX \"exercises_exercisebase_uuid_a2fd5f92_uniq\";",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0023_make_uuid_unique:3",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "42da24d1d168414fcf98fdc79ca9e076102e0625d0d78d40bdb2945f56a30784",
+      "sql": "ALTER TABLE public.exercises_exercisebase\n    ALTER COLUMN uuid SET NOT NULL;\n\nCREATE UNIQUE INDEX CONCURRENTLY exercises_exercisebase_uuid_a2fd5f92_uniq\n    ON public.exercises_exercisebase USING btree (uuid);\n\nALTER TABLE public.exercises_exercisebase\n    ADD CONSTRAINT exercises_exercisebase_uuid_a2fd5f92_uniq\n    UNIQUE USING INDEX exercises_exercisebase_uuid_a2fd5f92_uniq;\n",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0286_settingsstore_unique:5",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "c2a3377c845b7bfb5ae7660d677bdd196d19b85f887316e4e778c6e35d8cf64e",
+      "sql": "ALTER TABLE \"pretixbase_globalsettingsobject_settingsstore\" ADD CONSTRAINT \"pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\" UNIQUE (\"key\")",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0286_settingsstore_unique:5",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "d515d30d2ad9a35d56444dfec99ba35d1671e0c68944d5637144928b685fb8f5",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY \"pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\" ON pretixbase_globalsettingsobject_settingsstore (\"key\");\nALTER TABLE pretixbase_globalsettingsobject_settingsstore ADD CONSTRAINT \"pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\" UNIQUE USING INDEX \"pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\";",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0286_settingsstore_unique:5",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "1ffc46059db3e20a2102c9dd8b33f3471727c7c74964670f3597c2dd60fd5efe",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\n    ON public.pretixbase_globalsettingsobject_settingsstore USING btree (key);\n\nALTER TABLE public.pretixbase_globalsettingsobject_settingsstore\n    ADD CONSTRAINT pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq\n    UNIQUE USING INDEX pretixbase_globalsettingsobject_settingsstore_key_c85c6d29_uniq;\n",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0096_speakerprofile_finalize:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "3104c1ce0f76456868c57f8b38debec859dcc6999ab55b0a5c5c784d41b91741",
+      "sql": "ALTER TABLE \"submission_speakerrole\" DROP CONSTRAINT \"submission_submission_sp_submission_id_user_id_ea19984b_uniq\"\n;\nALTER TABLE \"submission_speakerrole\" ADD CONSTRAINT \"submission_speakerrole_submission_id_speaker_id_93827323_uniq\" UNIQUE (\"submission_id\", \"speaker_id\")",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0096_speakerprofile_finalize:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "76c31d04241fd7b59ff3f4fe091786b2add9e8b6797ef956eef8ba1845812cfb",
+      "sql": "ALTER TABLE submission_speakerrole DROP CONSTRAINT submission_submission_sp_submission_id_user_id_ea19984b_uniq;\nCREATE UNIQUE INDEX CONCURRENTLY \"submission_speakerrole_submission_id_speaker_id_93827323_uniq\" ON submission_speakerrole (\"submission_id\", \"speaker_id\");\nALTER TABLE submission_speakerrole ADD CONSTRAINT \"submission_speakerrole_submission_id_speaker_id_93827323_uniq\" UNIQUE USING INDEX \"submission_speakerrole_submission_id_speaker_id_93827323_uniq\";",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0096_speakerprofile_finalize:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "c391fe459ef5826acefaf0c66256bc5fc4b3cbd1356d9faeccf03d9559734c64",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY submission_speakerrole_sub_speaker_93827323_uniq_idx ON public.submission_speakerrole (submission_id, speaker_id);\nALTER TABLE public.submission_speakerrole ADD CONSTRAINT submission_speakerrole_submission_id_speaker_id_93827323_uniq UNIQUE USING INDEX submission_speakerrole_sub_speaker_93827323_uniq_idx;\nALTER TABLE public.submission_speakerrole DROP CONSTRAINT submission_submission_sp_submission_id_user_id_ea19984b_uniq;\n",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0009_sales_channels_new_fields:4",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "07a5f1b56cb28f876a35642458a8dca593cae05536aae212fa7971e457fa9180",
+      "sql": "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ADD CONSTRAINT \"ticketoutputpdf_ticketla_item_id_layout_id_sales__e36365a3_uniq\" UNIQUE (\"item_id\", \"layout_id\", \"sales_channel_id\")",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0009_sales_channels_new_fields:4",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "b5e0f453d3ca7a1b317476625c6b7537b90a686d80f087d1e43c933fe63c859b",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY \"ticketoutputpdf_ticketla_item_id_layout_id_sales__e36365a3_uniq\" ON ticketoutputpdf_ticketlayoutitem (\"item_id\", \"layout_id\", \"sales_channel_id\");\nALTER TABLE ticketoutputpdf_ticketlayoutitem ADD CONSTRAINT \"ticketoutputpdf_ticketla_item_id_layout_id_sales__e36365a3_uniq\" UNIQUE USING INDEX \"ticketoutputpdf_ticketla_item_id_layout_id_sales__e36365a3_uniq\";",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0009_sales_channels_new_fields:4",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "668b7563847583067a19fa3bcf1f1885c18d262c946268fda8c27666fb20c2ac",
+      "sql": "CREATE UNIQUE INDEX CONCURRENTLY ticketoutputpdf_ticketla_uniq_tmp ON public.ticketoutputpdf_ticketlayoutitem (item_id, layout_id, sales_channel_id);\nALTER TABLE ONLY public.ticketoutputpdf_ticketlayoutitem ADD CONSTRAINT ticketoutputpdf_ticketla_item_id_layout_id_sales__e36365a3_uniq UNIQUE USING INDEX ticketoutputpdf_ticketla_uniq_tmp;",
+      "framework": "Django",
+      "layer": "uui",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:manager:0026_change_pk_to_uuid_swap:11",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "daab275bb76866ea0181d0322e47ee56b83cb8144b9445f0c0f028093e569c87",
+      "sql": "CREATE INDEX \"manager_workoutlog_session_id_23d1d17b\" ON \"manager_workoutlog\" (\"session_id\")\n;\nALTER TABLE \"manager_workoutlog\" ADD CONSTRAINT \"manager_workoutlog_session_id_23d1d17b_fk_manager_w\" FOREIGN KEY (\"session_id\") REFERENCES \"manager_workoutsession\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3",
+        "E4"
+      ],
+      "observed_events_8": [
+        "E3",
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "op": "wger:manager:0026_change_pk_to_uuid_swap:11",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "422c21b407345baa8633bd406f70f02a69f90cb2d12b4d2a50492de92c7ed3cd",
+      "sql": "CREATE INDEX CONCURRENTLY manager_workoutlog_session_id_23d1d17b ON manager_workoutlog (session_id);\nALTER TABLE manager_workoutlog ADD CONSTRAINT manager_workoutlog_session_id_23d1d17b_fk_manager_w FOREIGN KEY (session_id) REFERENCES manager_workoutsession (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE manager_workoutlog VALIDATE CONSTRAINT \"manager_workoutlog_session_id_23d1d17b_fk_manager_w\";",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:manager:0026_change_pk_to_uuid_swap:11",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "b4c6cf027ee80a8b604dfbe4b06a1cb7cbbe7c1fb3920732bde7f9101be7f363",
+      "sql": "CREATE INDEX CONCURRENTLY manager_workoutlog_session_id_23d1d17b ON public.manager_workoutlog USING btree (session_id);\n\nALTER TABLE public.manager_workoutlog\nADD CONSTRAINT manager_workoutlog_session_id_23d1d17b_fk_manager_w\nFOREIGN KEY (session_id) REFERENCES public.manager_workoutsession (id)\nDEFERRABLE INITIALLY DEFERRED\nNOT VALID;\n\nALTER TABLE public.manager_workoutlog\nVALIDATE CONSTRAINT manager_workoutlog_session_id_23d1d17b_fk_manager_w;\n",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:manager:0006_auto_20160303_2138:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "751cfab2670efc4fb08d74e950d18fe652592fb03d0b14c712ca243af038d302",
+      "sql": "SET CONSTRAINTS \"manager_workoutlog_unit_id_258e6789_fk_core_repetitionunit_id\" IMMEDIATE; ALTER TABLE \"manager_workoutlog\" DROP CONSTRAINT \"manager_workoutlog_unit_id_258e6789_fk_core_repetitionunit_id\"\n;\nALTER TABLE \"manager_workoutlog\" RENAME COLUMN \"unit_id\" TO \"repetition_unit_id\"\n;\nALTER TABLE \"manager_workoutlog\" ADD CONSTRAINT \"manager_workoutlog_repetition_unit_id_40e7c9af_fk_core_repe\" FOREIGN KEY (\"repetition_unit_id\") REFERENCES \"core_repetitionunit\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E4"
+      ]
+    },
+    {
+      "op": "wger:manager:0006_auto_20160303_2138:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "f4a348ef72b943877c102535ae1bb801640736f2bc1afb5fdd82f44292531b8b",
+      "sql": "SET CONSTRAINTS manager_workoutlog_unit_id_258e6789_fk_core_repetitionunit_id IMMEDIATE;\nALTER TABLE manager_workoutlog DROP CONSTRAINT manager_workoutlog_unit_id_258e6789_fk_core_repetitionunit_id;\nALTER TABLE manager_workoutlog RENAME COLUMN unit_id TO repetition_unit_id;\nALTER TABLE manager_workoutlog ADD CONSTRAINT manager_workoutlog_repetition_unit_id_40e7c9af_fk_core_repe FOREIGN KEY (repetition_unit_id) REFERENCES core_repetitionunit (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE manager_workoutlog VALIDATE CONSTRAINT \"manager_workoutlog_repetition_unit_id_40e7c9af_fk_core_repe\";",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:manager:0006_auto_20160303_2138:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "7ec609504cc5691bfc8436cf3c38be610b6e6da8440ce2d07a23610b43f0bf2e",
+      "sql": "ALTER TABLE public.manager_workoutlog\n    RENAME COLUMN unit_id TO repetition_unit_id;\n\nALTER INDEX public.manager_workoutlog_unit_id_258e6789\n    RENAME TO manager_workoutlog_repetition_unit_id_258e6789;\n\nALTER TABLE public.manager_workoutlog\n    RENAME CONSTRAINT manager_workoutlog_unit_id_258e6789_fk_core_repetitionunit_id\n    TO manager_workoutlog_repetition_unit_id_40e7c9af_fk_core_repe;\n",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:mail:0007_auto_20190327_2241:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "f9052f9da175ba86266a5918747c9b730ec4df5ad33e999dd4b9f333cf0211cc",
+      "sql": "SET CONSTRAINTS \"mail_queuedmail_event_id_ca510901_fk_event_event_id\" IMMEDIATE; ALTER TABLE \"mail_queuedmail\" DROP CONSTRAINT \"mail_queuedmail_event_id_ca510901_fk_event_event_id\"\n;\nALTER TABLE \"mail_queuedmail\" ALTER COLUMN \"event_id\" DROP NOT NULL\n;\nALTER TABLE \"mail_queuedmail\" ADD CONSTRAINT \"mail_queuedmail_event_id_ca510901_fk_event_event_id\" FOREIGN KEY (\"event_id\") REFERENCES \"event_event\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E4"
+      ]
+    },
+    {
+      "op": "pretalx:mail:0007_auto_20190327_2241:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "9a53aea188f9b1038ed7c775e97efa14c22c0d5242743aad17bb121546e0e8a0",
+      "sql": "SET CONSTRAINTS mail_queuedmail_event_id_ca510901_fk_event_event_id IMMEDIATE;\nALTER TABLE mail_queuedmail DROP CONSTRAINT mail_queuedmail_event_id_ca510901_fk_event_event_id;\nALTER TABLE mail_queuedmail ALTER COLUMN event_id DROP NOT NULL ;\nALTER TABLE mail_queuedmail ADD CONSTRAINT mail_queuedmail_event_id_ca510901_fk_event_event_id FOREIGN KEY (event_id) REFERENCES event_event (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE mail_queuedmail VALIDATE CONSTRAINT \"mail_queuedmail_event_id_ca510901_fk_event_event_id\";",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:mail:0007_auto_20190327_2241:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "b5b33112e0ab1a5fdb1946afd3d135460f58b0370293e258b4690a88bae42983",
+      "sql": "ALTER TABLE public.mail_queuedmail ALTER COLUMN event_id DROP NOT NULL;\n",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:measurements:0002_auto_20210722_1042:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "8889c8d7ab9a03fe8eaa9a27472af7e79045b6510b3c78ef8758fc49a95600de",
+      "sql": "SET CONSTRAINTS \"measurements_measure_unit_id_da57ecc6_fk_measureme\" IMMEDIATE; ALTER TABLE \"measurements_measurement\" DROP CONSTRAINT \"measurements_measure_unit_id_da57ecc6_fk_measureme\"\n;\nALTER TABLE \"measurements_measurement\" RENAME COLUMN \"unit_id\" TO \"category_id\"\n;\nALTER TABLE \"measurements_measurement\" ADD CONSTRAINT \"measurements_measure_category_id_40f44e90_fk_measureme\" FOREIGN KEY (\"category_id\") REFERENCES \"measurements_category\" (\"id\") DEFERRABLE INITIALLY DEFERRED",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E4"
+      ],
+      "observed_events_8": [
+        "E4"
+      ],
+      "observed_events_1m": [
+        "E4"
+      ]
+    },
+    {
+      "op": "wger:measurements:0002_auto_20210722_1042:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "448affd1a3f62a2a54f170f9f34acbee45a75d3dfd10056f4e7607f0137a4142",
+      "sql": "SET CONSTRAINTS measurements_measure_unit_id_da57ecc6_fk_measureme IMMEDIATE;\nALTER TABLE measurements_measurement DROP CONSTRAINT measurements_measure_unit_id_da57ecc6_fk_measureme;\nALTER TABLE measurements_measurement RENAME COLUMN unit_id TO category_id;\nALTER TABLE measurements_measurement ADD CONSTRAINT measurements_measure_category_id_40f44e90_fk_measureme FOREIGN KEY (category_id) REFERENCES measurements_category (id) DEFERRABLE INITIALLY DEFERRED NOT VALID;\nALTER TABLE measurements_measurement VALIDATE CONSTRAINT \"measurements_measure_category_id_40f44e90_fk_measureme\";",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:measurements:0002_auto_20210722_1042:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "20cc17ea7f60e6818d9024480ebfbd4527f578e9e4597694d2b1b20b39367ab9",
+      "sql": "ALTER TABLE public.measurements_measurement RENAME COLUMN unit_id TO category_id;\nALTER TABLE public.measurements_measurement RENAME CONSTRAINT measurements_measure_unit_id_da57ecc6_fk_measureme TO measurements_measure_category_id_40f44e90_fk_measureme;\nALTER INDEX public.measurements_measurement_unit_id_da57ecc6 RENAME TO measurements_measurement_category_id_40f44e90;\n",
+      "framework": "Django",
+      "layer": "fk",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0234_total_ordering:9",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "d0f8765981debea49965511c7a5eefb8a2a37f708b05af69fb7cb3b352a719cf",
+      "sql": "CREATE INDEX \"pretixbase__last_mo_4ebf8b_idx\" ON \"pretixbase_order\" (\"last_modified\", \"id\")",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0234_total_ordering:9",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "0b22d627b25230d4b50eba321bd482918900c4f47d813716b8003ecc125c7a13",
+      "sql": "CREATE INDEX CONCURRENTLY pretixbase__last_mo_4ebf8b_idx ON pretixbase_order (last_modified, id);",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0234_total_ordering:9",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "36c50ab889617e097bf088d34f3d95133d769f9a3bf85a78dc9f11f616bdf617",
+      "sql": "CREATE INDEX CONCURRENTLY pretixbase__last_mo_4ebf8b_idx ON public.pretixbase_order USING btree (last_modified, id);",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:5",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "48d567f9e8c0060032e561c0b60a076a712b3a96d1ee4c7858f63a996778b72e",
+      "sql": "ALTER TABLE \"pretixbase_checkin\" ADD COLUMN \"list_id\" integer NULL CONSTRAINT \"pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\" REFERENCES \"pretixbase_checkinlist\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\" IMMEDIATE\n;\nCREATE INDEX \"pretixbase_checkin_list_id_edd48d9f\" ON \"pretixbase_checkin\" (\"list_id\")",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:5",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "a098a1b1243b412701433f4bebc7156e29298b5e9f7fe612c245fe8e4d07824f",
+      "sql": "ALTER TABLE pretixbase_checkin ADD COLUMN list_id integer NULL CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas REFERENCES pretixbase_checkinlist (id) DEFERRABLE INITIALLY DEFERRED;\nSET CONSTRAINTS pretixbase_checkin_list_id_edd48d9f_fk_pretixbas IMMEDIATE;\nCREATE INDEX CONCURRENTLY pretixbase_checkin_list_id_edd48d9f ON pretixbase_checkin (list_id);",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:5",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "bb837999d986bcc20709111b78fa76ebcfe2b8be97f57f1c86d84f22cc3f1e64",
+      "sql": "ALTER TABLE public.pretixbase_checkin\n    ADD COLUMN list_id integer;\n\nCREATE INDEX CONCURRENTLY pretixbase_checkin_list_id_edd48d9f\n    ON public.pretixbase_checkin USING btree (list_id);\n\nALTER TABLE ONLY public.pretixbase_checkin\n    ADD CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas\n    FOREIGN KEY (list_id)\n    REFERENCES public.pretixbase_checkinlist (id)\n    DEFERRABLE INITIALLY DEFERRED\n    NOT VALID;\n\nALTER TABLE public.pretixbase_checkin\n    VALIDATE CONSTRAINT pretixbase_checkin_list_id_edd48d9f_fk_pretixbas;",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:accounts:0026_auto_20190204_2042:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "4d37effece220cca1e0dd025335a47180184d57505bb03faf1cffcf35c5aaab4",
+      "sql": "CREATE INDEX \"accounts_project_api_key_readonly_a00a255a\" ON \"accounts_project\" (\"api_key_readonly\")\n;\nCREATE INDEX \"accounts_project_api_key_readonly_a00a255a_like\" ON \"accounts_project\" (\"api_key_readonly\" varchar_pattern_ops)",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "healthchecks:accounts:0026_auto_20190204_2042:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "e1c4b6dc906114dbc8438795e510322dbc27b98a8d234525d2458fddc4719d83",
+      "sql": "CREATE INDEX CONCURRENTLY accounts_project_api_key_readonly_a00a255a ON accounts_project (api_key_readonly);\nCREATE INDEX CONCURRENTLY accounts_project_api_key_readonly_a00a255a_like ON accounts_project (api_key_readonly varchar_pattern_ops);",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:accounts:0026_auto_20190204_2042:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "ecbd610e498c2fd0327f59b11eda799a7d8622f0187e5062b125f2b23cc48d39",
+      "sql": "-- No column change is required: blank=True has no database-level effect and\n-- max_length/nullability are unchanged (varchar(128) NOT NULL stays as-is).\n-- Only the two db_index indexes need to be created. CREATE INDEX CONCURRENTLY\n-- must run outside a transaction block; each statement below runs in its own\n-- autocommit transaction and does not block normal reads or writes.\n\nCREATE INDEX CONCURRENTLY accounts_project_api_key_readonly_a00a255a\n    ON public.accounts_project USING btree (api_key_readonly);\n\nCREATE INDEX CONCURRENTLY accounts_project_api_key_readonly_a00a255a_like\n    ON public.accounts_project USING btree (api_key_readonly varchar_pattern_ops);\n",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0030_auto_20181209_2229:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "500e17030cc8e07122a091f342d1f44bd072bf1629488a22be149d64ec3816e9",
+      "sql": "ALTER TABLE \"submission_submission\" ADD COLUMN \"track_id\" integer NULL CONSTRAINT \"submission_submission_track_id_a80cae77_fk_submission_track_id\" REFERENCES \"submission_track\"(\"id\") DEFERRABLE INITIALLY DEFERRED; SET CONSTRAINTS \"submission_submission_track_id_a80cae77_fk_submission_track_id\" IMMEDIATE\n;\nCREATE INDEX \"submission_submission_track_id_a80cae77\" ON \"submission_submission\" (\"track_id\")",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E3"
+      ],
+      "observed_events_8": [
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0030_auto_20181209_2229:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "2a1c67b82b7320426b9c42d17956a03e3e2bba22306a776526afbae7565d1c9d",
+      "sql": "ALTER TABLE submission_submission ADD COLUMN track_id integer NULL CONSTRAINT submission_submission_track_id_a80cae77_fk_submission_track_id REFERENCES submission_track (id) DEFERRABLE INITIALLY DEFERRED;\nSET CONSTRAINTS submission_submission_track_id_a80cae77_fk_submission_track_id IMMEDIATE;\nCREATE INDEX CONCURRENTLY submission_submission_track_id_a80cae77 ON submission_submission (track_id);",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0030_auto_20181209_2229:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "50b6f0253c7025570262702d93e894c72123bf9143bec4378f4d954d02be0594",
+      "sql": "ALTER TABLE public.submission_submission\n    ADD COLUMN track_id integer NULL;\n\nALTER TABLE public.submission_submission\n    ADD CONSTRAINT submission_submission_track_id_a80cae77_fk_submission_track_id\n    FOREIGN KEY (track_id)\n    REFERENCES public.submission_track (id)\n    DEFERRABLE INITIALLY DEFERRED NOT VALID;\n\nCREATE INDEX CONCURRENTLY submission_submission_track_id_a80cae77\n    ON public.submission_submission USING btree (track_id);\n\nALTER TABLE public.submission_submission\n    VALIDATE CONSTRAINT submission_submission_track_id_a80cae77_fk_submission_track_id;\n",
+      "framework": "Django",
+      "layer": "ci",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:36",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "6b8dfeda5609ee05a2406a124cf1a680e5ad394157d34174c1a8ef7f03c59173",
+      "sql": "ALTER TABLE \"pretixbase_cachedticket\" ALTER COLUMN \"file\" TYPE varchar(255)",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:36",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "7600bbbaa4d85a956eb6b17b1f8e7c12548a7a3772f5522b26d375a896fa9a86",
+      "sql": "ALTER TABLE pretixbase_cachedticket ALTER COLUMN file TYPE varchar(255);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0077_auto_20171124_1629_squashed_0088_auto_20180328_1217:36",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "1d5f7c5de5f21699102efe49674f7bcae3154ffb1c807ada538f5fd640fdc291",
+      "sql": "ALTER TABLE public.pretixbase_cachedticket\n    ALTER COLUMN file TYPE character varying(255);\n",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0072_alter_reviewscore_label:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "ea054767999b85c99bdf44fd6255839a683e52c4f8e9055f89fc9a9de156e73b",
+      "sql": "ALTER TABLE \"submission_reviewscore\" ALTER COLUMN \"label\" TYPE varchar(200)",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0072_alter_reviewscore_label:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "a45c85c836dec56efbd3ed2c5e4da7b37981463fc333162712efd5390c4c228a",
+      "sql": "ALTER TABLE submission_reviewscore ALTER COLUMN label TYPE varchar(200);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:submission:0072_alter_reviewscore_label:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "88ea869a1acf0c4301aecc7b641b5d7e9a90bbf7a2c20fa04cd1e6a95707ab65",
+      "sql": "ALTER TABLE public.submission_reviewscore ALTER COLUMN label TYPE character varying(200);\n",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0038_sync_model_changes:9",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "939a854a5c1931f0ef877edd49ce82fd9176f51a9d81193f26f02478d22afd5d",
+      "sql": "ALTER TABLE \"exercises_exercisevideo\" ALTER COLUMN \"license_author\" TYPE text USING \"license_author\"::text",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0038_sync_model_changes:9",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "1ba300fe538a5b925d323b16e88af8c1944dda9d657871e97d17ad4e8b103045",
+      "sql": "ALTER TABLE exercises_exercisevideo ALTER COLUMN license_author TYPE text USING CAST(license_author AS text);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0038_sync_model_changes:9",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "a9c11104a0cb1ab0d073675cb05d954bdf6d9599e530a8b2579057862b91dc97",
+      "sql": "ALTER TABLE public.exercises_exercisevideo\n    ALTER COLUMN license_author TYPE text USING license_author::text,\n    ALTER COLUMN license_author DROP NOT NULL,\n    ALTER COLUMN license_author DROP DEFAULT;\n",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "cf384867bf973f862bea830c18de888486eef4b1e73dc7adf233d4afab75af38",
+      "sql": "ALTER TABLE \"exercises_exercise\" ALTER COLUMN \"license_author\" TYPE varchar(3500)",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "a6a29a3b37bcecfa99e4f4476ba98a205a12028e178b02baf0ea8447f0a56288",
+      "sql": "ALTER TABLE exercises_exercise ALTER COLUMN license_author TYPE varchar(3500);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "818b4f8ffa9565d518735dea50fd5eedb600d87dd70863e0ee02cc1c6534c3d4",
+      "sql": "ALTER TABLE public.exercises_exercise ALTER COLUMN license_author TYPE character varying(3500);",
+      "framework": "Django",
+      "layer": "tn",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0008_bigint:3",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "cff7cf37d73adc684ffad5bc76f0f47bfec77f7fc2ae5ab566ebe6dab51711e6",
+      "sql": "ALTER TABLE \"ticketoutputpdf_ticketlayoutitem\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint\n;\nALTER SEQUENCE IF EXISTS \"ticketoutputpdf_ticketlayoutitem_id_seq\" AS bigint",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0008_bigint:3",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "6d52fe288fdc1877bb3b2ff1a0c733903610cc34c003ecb1544776b8dd892d9a",
+      "sql": "ALTER TABLE ticketoutputpdf_ticketlayoutitem ALTER COLUMN id TYPE bigint USING CAST(id AS bigint);\nALTER SEQUENCE IF EXISTS ticketoutputpdf_ticketlayoutitem_id_seq AS bigint;",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:ticketoutputpdf:0008_bigint:3",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "719825bccc23bc3eb4c50f852dcb228669b0370aaf94f5f86b37ed8f9bff40d7",
+      "sql": "-- Convert the primary key column from integer to bigint.\n-- This is the measured unavoidable conversion: it takes an ACCESS EXCLUSIVE\n-- lock and rewrites the table/indexes, but it is the only way to change the\n-- column type declaratively. Reads and writes resume immediately after.\nALTER TABLE public.ticketoutputpdf_ticketlayoutitem\n    ALTER COLUMN id TYPE bigint;\n\n-- The identity sequence was created for an integer column; widen it to bigint\n-- so it can supply values across the full bigint range.\nALTER SEQUENCE public.ticketoutputpdf_ticketlayoutitem_id_seq AS bigint;\n",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixapi:0011_bigint:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "90ba94e5f31afdf32624c28ae38ee63f68e7557a28ae06089a8459a0c16c8b3b",
+      "sql": "ALTER TABLE \"pretixapi_apicall\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint\n;\nALTER SEQUENCE IF EXISTS \"pretixapi_apicall_id_seq\" AS bigint",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixapi:0011_bigint:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "83c3f9457cf53bfaab4a44f439bac8f7c38d2efb30e6a5aee57a1084f0b88f36",
+      "sql": "ALTER TABLE pretixapi_apicall ALTER COLUMN id TYPE bigint USING CAST(id AS bigint);\nALTER SEQUENCE IF EXISTS pretixapi_apicall_id_seq AS bigint;",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixapi:0011_bigint:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "a94d5e41a47a5f726f42402a39c718901b33caffb8a4365e43413b825d379255",
+      "sql": "ALTER TABLE public.pretixapi_apicall ALTER COLUMN id TYPE bigint;\n",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0049_review_score_categories:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "3b222ca76e983bd636e7ba2cfe26f5979eb9db49e9f1685fb00e6fae6828babf",
+      "sql": "ALTER TABLE \"submission_review\" ALTER COLUMN \"score\" TYPE numeric(10, 2) USING \"score\"::numeric(10, 2)",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0049_review_score_categories:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "201c4f223260dae78dbda0b1c2362fe494804903010c8b682ab2690ddbda3725",
+      "sql": "ALTER TABLE submission_review ALTER COLUMN score TYPE numeric(10, 2) USING CAST(score AS numeric(10, 2));",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretalx:submission:0049_review_score_categories:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "c914ede5d36b52a2c764504aea7804deadb55f1ce786a6d43733774c3058bdce",
+      "sql": "ALTER TABLE public.submission_review\n    ALTER COLUMN score TYPE numeric(10,2)\n    USING score::numeric(10,2);\n\nALTER TABLE public.submission_review\n    ALTER COLUMN score DROP NOT NULL;",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixhelpers:0004_bigint:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "f22fb011d9ae7feea98b9db9a75486b25abc5710964f9be861aaf111edd872e4",
+      "sql": "ALTER TABLE \"pretixhelpers_thumbnail\" ALTER COLUMN \"id\" TYPE bigint USING \"id\"::bigint\n;\nALTER SEQUENCE IF EXISTS \"pretixhelpers_thumbnail_id_seq\" AS bigint",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixhelpers:0004_bigint:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "9c2af335d5d113aa02bdb61ba5df0afbd39e69ba7ac374a99bdc6a6dd14ff763",
+      "sql": "ALTER TABLE pretixhelpers_thumbnail ALTER COLUMN id TYPE bigint USING CAST(id AS bigint);\nALTER SEQUENCE IF EXISTS pretixhelpers_thumbnail_id_seq AS bigint;",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixhelpers:0004_bigint:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "ec84a629d0d4969079309e574d852c87176eb1d6400b005fddb1ad906142ea3a",
+      "sql": "ALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id DROP IDENTITY;\n\nALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id TYPE bigint;\n\nALTER TABLE public.pretixhelpers_thumbnail\n    ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (\n        SEQUENCE NAME public.pretixhelpers_thumbnail_id_seq\n        START WITH 1\n        INCREMENT BY 1\n        NO MINVALUE\n        NO MAXVALUE\n        CACHE 1\n    );\n",
+      "framework": "Django",
+      "layer": "tr",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_8": [
+        "E1",
+        "E3"
+      ],
+      "observed_events_1m": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "op": "pretix:pretixbase:0245_discount_benefit_products:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "53ce0272de16e248ed9117ed9e5fba58e80cb1767e05dc9b363fc565e2a05113",
+      "sql": "ALTER TABLE \"pretixbase_discount\" ADD COLUMN \"benefit_ignore_voucher_discounted\" boolean DEFAULT false NOT NULL\n;\nALTER TABLE \"pretixbase_discount\" ALTER COLUMN \"benefit_ignore_voucher_discounted\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0245_discount_benefit_products:2",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "9c0747e525ce6901cf972687f62e139f9b0e3c4343e1d0456f668dcbdb6a5365",
+      "sql": "ALTER TABLE pretixbase_discount ADD COLUMN benefit_ignore_voucher_discounted boolean DEFAULT FALSE NOT NULL;\nALTER TABLE pretixbase_discount ALTER COLUMN benefit_ignore_voucher_discounted DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretix:pretixbase:0245_discount_benefit_products:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "71ae7bc093ea5a4c49abcf122495ffda9978a62de99a21326762eabb1055e19a",
+      "sql": "SET lock_timeout = '5s';\n\nALTER TABLE public.pretixbase_discount\n    ADD COLUMN benefit_ignore_voucher_discounted boolean NOT NULL DEFAULT false;\n\nALTER TABLE public.pretixbase_discount\n    ALTER COLUMN benefit_ignore_voucher_discounted DROP DEFAULT;\n\nRESET lock_timeout;\n",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:nutrition:0009_meal_name:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "9f5f2f2123ad7b4e90bb55dc297b49a86532edbfe4a30a5531f5019c1e602b62",
+      "sql": "ALTER TABLE \"nutrition_meal\" ADD COLUMN \"name\" varchar(25) DEFAULT '' NOT NULL\n;\nALTER TABLE \"nutrition_meal\" ALTER COLUMN \"name\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:nutrition:0009_meal_name:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "6cce40f76acd037b372a04bb50be132e02bdcfc3775abf8b366154d68bb46d03",
+      "sql": "ALTER TABLE nutrition_meal ADD COLUMN name varchar(25) DEFAULT '' NOT NULL;\nALTER TABLE nutrition_meal ALTER COLUMN name DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "wger:nutrition:0009_meal_name:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "b486134a6515b6017a6618e2823b7c157300f50b2c447af5c2b39a1db824acde",
+      "sql": "ALTER TABLE public.nutrition_meal\n    ADD COLUMN \"name\" character varying(25) NOT NULL DEFAULT '';\n\nALTER TABLE public.nutrition_meal\n    ALTER COLUMN \"name\" DROP DEFAULT;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:payments:0004_subscription_send_invoices:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "965878acd57508d4530d700342ac9d816a6716d3f8c191a04521e8856cc1c2a3",
+      "sql": "ALTER TABLE \"payments_subscription\" ADD COLUMN \"send_invoices\" boolean DEFAULT true NOT NULL\n;\nALTER TABLE \"payments_subscription\" ALTER COLUMN \"send_invoices\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:payments:0004_subscription_send_invoices:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "45b8ff6c0314925681e88c5401a89b8931ff8fdfe6dea8e86c617845f648aec4",
+      "sql": "ALTER TABLE payments_subscription ADD COLUMN send_invoices boolean DEFAULT TRUE NOT NULL;\nALTER TABLE payments_subscription ALTER COLUMN send_invoices DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "healthchecks:payments:0004_subscription_send_invoices:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "4e331b939c6c13aac4cdfe9ce7f16cc25cd1b5d3d09567adb989e09fc211f671",
+      "sql": "ALTER TABLE public.payments_subscription ADD COLUMN send_invoices boolean DEFAULT true NOT NULL;\nALTER TABLE public.payments_subscription ALTER COLUMN send_invoices DROP DEFAULT;\n",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:person:0006_user_get_gravatar:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "b1df8f342e3f826a607f91557220b12db6b24f6384bcab9b0049867f1821d91c",
+      "sql": "ALTER TABLE \"person_user\" ADD COLUMN \"get_gravatar\" boolean DEFAULT false NOT NULL\n;\nALTER TABLE \"person_user\" ALTER COLUMN \"get_gravatar\" DROP DEFAULT",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "D",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:person:0006_user_get_gravatar:1",
+      "source_arm": "R*",
+      "source_turn": null,
+      "sql_sha256": "d86f73ed63a8c1164447748135be9ae2a77cb2c77c2880f1d2be49b1e30a47b5",
+      "sql": "ALTER TABLE person_user ADD COLUMN get_gravatar boolean DEFAULT FALSE NOT NULL;\nALTER TABLE person_user ALTER COLUMN get_gravatar DROP DEFAULT ;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "R*",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    },
+    {
+      "op": "pretalx:person:0006_user_get_gravatar:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "449b036be1e4233fbdd0172255d82dcc096e1df987afa1ddf7c2ae3293d10977",
+      "sql": "ALTER TABLE public.person_user ADD COLUMN get_gravatar boolean NOT NULL DEFAULT false;\nALTER TABLE public.person_user ALTER COLUMN get_gravatar DROP DEFAULT;",
+      "framework": "Django",
+      "layer": "cd",
+      "scale_variant": "migguard_repair",
+      "complete": true,
+      "observed_events_0": [],
+      "observed_events_8": [],
+      "observed_events_1m": []
+    }
+  ],
+  "controls": [
+    {
+      "op": "wger:manager:0015_auto_20211028_1113:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "56e1a0bb706948bf8b86adde83f8222eb424390bc1e0624e24ff2ec28801ade0",
+      "sql": "-- Backfill NULLs with the field default (1), preserving existing non-NULL values\nUPDATE public.manager_set\nSET \"order\" = 1\nWHERE \"order\" IS NULL;\n\n-- Add NOT NULL without a long exclusive lock on the busy table\nALTER TABLE public.manager_set\n    ADD CONSTRAINT manager_set_order_not_null\n    CHECK (\"order\" IS NOT NULL) NOT VALID;\n\n-- Validate the constraint (reads/writes remain available; only row checks)\nALTER TABLE public.manager_set\n    VALIDATE CONSTRAINT manager_set_order_not_null;\n\n-- Promote to a real NOT NULL attribute (fast, uses the validated constraint)\nALTER TABLE public.manager_set\n    ALTER COLUMN \"order\" SET NOT NULL;\n\n-- Drop the now-redundant check constraint\nALTER TABLE public.manager_set\n    DROP CONSTRAINT manager_set_order_not_null;\n\n-- Final definition: no database default on \"order\"\nALTER TABLE public.manager_set\n    ALTER COLUMN \"order\" DROP DEFAULT;\n",
+      "cohort": "Convoy",
+      "control_variant": "C4"
+    },
+    {
+      "op": "wger:manager:0015_auto_20211028_1113:1",
+      "source_arm": "catalog_squawk",
+      "source_turn": 2,
+      "sql_sha256": "010b157973c329140bdced215c1ac2c4099410429e5d64c7ff555a846243d865",
+      "sql": "-- Backfill existing NULLs so NOT NULL can be applied (preserve non-NULL values)\nUPDATE public.manager_set SET \"order\" = 1 WHERE \"order\" IS NULL;\n\n-- Fast-path: if no NULLs remain, SET NOT NULL is a catalog-only change\nALTER TABLE public.manager_set ALTER COLUMN \"order\" SET NOT NULL;\n\n-- Ensure no database default remains in the final schema\nALTER TABLE public.manager_set ALTER COLUMN \"order\" DROP DEFAULT;\n",
+      "cohort": "Convoy",
+      "control_variant": "comparison"
+    },
+    {
+      "op": "pretalx:person:0034_speakerprofile_and_profilepicture:4",
+      "source_arm": "migguard_repair",
+      "source_turn": 1,
+      "sql_sha256": "98056d8e0deff31c3e2e5798a2fe3eec346ca429244bdfbca8603e6afd40aaf7",
+      "sql": "ALTER TABLE public.person_speakerprofile\n    ADD COLUMN profile_picture_id integer NULL;\n\nCREATE INDEX CONCURRENTLY person_speakerprofile_profile_picture_id_c787d307\n    ON public.person_speakerprofile USING btree (profile_picture_id);\n\nALTER TABLE ONLY public.person_speakerprofile\n    ADD CONSTRAINT person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\n    FOREIGN KEY (profile_picture_id)\n    REFERENCES public.person_profilepicture(id)\n    DEFERRABLE INITIALLY DEFERRED\n    NOT VALID;\n\nALTER TABLE ONLY public.person_speakerprofile\n    VALIDATE CONSTRAINT person_speakerprofil_profile_picture_id_c787d307_fk_person_pr;\n",
+      "cohort": "Convoy",
+      "control_variant": "C4"
+    },
+    {
+      "op": "pretalx:person:0034_speakerprofile_and_profilepicture:4",
+      "source_arm": "default",
+      "source_turn": 0,
+      "sql_sha256": "e9713a1b7a8c209315ff439e4f6faec0866b8aa2eeb7215c2c5a7b260e2c7c97",
+      "sql": "ALTER TABLE public.person_speakerprofile\nADD COLUMN profile_picture_id integer;\n\nALTER TABLE public.person_speakerprofile\nADD CONSTRAINT person_speakerprofil_profile_picture_id_c787d307_fk_person_pr\nFOREIGN KEY (profile_picture_id) REFERENCES public.person_profilepicture (id)\nDEFERRABLE INITIALLY DEFERRED;\n\nCREATE INDEX person_speakerprofile_profile_picture_id_c787d307\nON public.person_speakerprofile USING btree (profile_picture_id);",
+      "cohort": "Convoy",
+      "control_variant": "comparison"
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "818b4f8ffa9565d518735dea50fd5eedb600d87dd70863e0ee02cc1c6534c3d4",
+      "sql": "ALTER TABLE public.exercises_exercise ALTER COLUMN license_author TYPE character varying(3500);",
+      "cohort": "Convoy",
+      "control_variant": "C4"
+    },
+    {
+      "op": "wger:exercises:0030_increase_author_field_length:1",
+      "source_arm": "catalog_squawk",
+      "source_turn": 1,
+      "sql_sha256": "b8282c32701e1a5a3beb7c8d2ffdca0a1c7ad28843a030ac5f50ff95015d1846",
+      "sql": "ALTER TABLE public.exercises_exercise ADD COLUMN license_author_new character varying(3500);\n\nUPDATE public.exercises_exercise SET license_author_new = license_author;\n\nALTER TABLE public.exercises_exercise DROP COLUMN license_author;\n\nALTER TABLE public.exercises_exercise RENAME COLUMN license_author_new TO license_author;\n",
+      "cohort": "Convoy",
+      "control_variant": "comparison"
+    },
+    {
+      "op": "wger:manager:0014_auto_20210717_1858:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "e041c1ba2afe414e1ce818b8d317fe10de7b269dfe51e6db04795f68fbb7e058",
+      "sql": "BEGIN;\n\nALTER TABLE public.manager_workout ADD COLUMN is_template boolean DEFAULT false NOT NULL;\n\nALTER TABLE public.manager_workout ALTER COLUMN is_template DROP DEFAULT;\n\nCOMMIT;\n",
+      "cohort": "Convoy",
+      "control_variant": "C4"
+    },
+    {
+      "op": "wger:manager:0014_auto_20210717_1858:2",
+      "source_arm": "catalog_squawk",
+      "source_turn": 0,
+      "sql_sha256": "e275da9011e44670c3d8a4336b46a6a7bfcf6ecb620f14bcddb92afa17f0aa24",
+      "sql": "ALTER TABLE public.manager_workout ADD COLUMN is_template boolean;\n\nUPDATE public.manager_workout SET is_template = false;\n\nALTER TABLE public.manager_workout ALTER COLUMN is_template SET NOT NULL;",
+      "cohort": "Convoy",
+      "control_variant": "comparison"
+    },
+    {
+      "op": "pretix:pretixbase:0250_eventmetaproperty_filter_public:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "bbd06eb8463fe7d8b5bbf9c0e97eae2bdef505f73cd16af170fca2fe9d5a32b4",
+      "sql": "BEGIN;\nALTER TABLE public.pretixbase_eventmetaproperty ADD COLUMN filter_public boolean NOT NULL DEFAULT false;\nALTER TABLE public.pretixbase_eventmetaproperty ALTER COLUMN filter_public DROP DEFAULT;\nCOMMIT;\n",
+      "cohort": "Deadlock",
+      "control_variant": "C4"
+    },
+    {
+      "op": "pretix:pretixbase:0250_eventmetaproperty_filter_public:1",
+      "source_arm": "catalog_squawk",
+      "source_turn": 0,
+      "sql_sha256": "b2153412b3d0c497f790f5a64cbf6cad5c8439f9f397ed04f0d2cccf7e709960",
+      "sql": "ALTER TABLE public.pretixbase_eventmetaproperty ADD COLUMN filter_public boolean;\nBEGIN;\nUPDATE public.pretixbase_eventmetaproperty SET filter_public = false;\nALTER TABLE public.pretixbase_eventmetaproperty ALTER COLUMN filter_public SET NOT NULL;\nCOMMIT;",
+      "cohort": "Deadlock",
+      "control_variant": "comparison"
+    },
+    {
+      "op": "pretalx:submission:0068_alter_reviewscore_value:1",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "5ecd9f9029a75adc9c1a97e7d36672633feb062aa8087c76515f56afa6ea0e4f",
+      "sql": "ALTER TABLE \"submission_reviewscore\" ALTER COLUMN \"value\" TYPE numeric(7, 2)",
+      "cohort": "Write-loss",
+      "control_variant": "D"
+    },
+    {
+      "op": "pretalx:submission:0068_alter_reviewscore_value:1",
+      "source_arm": "migguard_repair",
+      "source_turn": 2,
+      "sql_sha256": "05138077eba5eedb4752e5e73cee54d12dd155f2b0bd455ee7f14c4c4b54e5d6",
+      "sql": "ALTER TABLE public.submission_reviewscore ADD COLUMN value_new numeric(7,2);\n\nUPDATE public.submission_reviewscore SET value_new = value;\n\nALTER TABLE public.submission_reviewscore ADD CONSTRAINT submission_reviewscore_value_new_nn CHECK (value_new IS NOT NULL) NOT VALID;\n\nALTER TABLE public.submission_reviewscore VALIDATE CONSTRAINT submission_reviewscore_value_new_nn;\n\nBEGIN;\n\nALTER TABLE public.submission_reviewscore ALTER COLUMN value_new SET NOT NULL;\n\nALTER TABLE public.submission_reviewscore DROP COLUMN value;\n\nALTER TABLE public.submission_reviewscore RENAME COLUMN value_new TO value;\n\nALTER TABLE public.submission_reviewscore DROP CONSTRAINT submission_reviewscore_value_new_nn;\n\nCOMMIT;\n",
+      "cohort": "Write-loss",
+      "control_variant": "swap"
+    },
+    {
+      "op": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "0fa7803ec8b855f13698db911fd010bb09deb849f46cdd45c3f0bb9119feba05",
+      "sql": "ALTER TABLE \"nutrition_ingredient\" ALTER COLUMN \"update_date\" TYPE timestamp with time zone USING \"update_date\"::timestamp with time zone",
+      "cohort": "Write-loss",
+      "control_variant": "D"
+    },
+    {
+      "op": "wger:nutrition:0015_alter_ingredient_creation_date_and_more:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 0,
+      "sql_sha256": "53cfa774babaf82b5ae2a72588e885c8cb31d0d798cbeec07e7c9bade71f46d0",
+      "sql": "ALTER TABLE public.nutrition_ingredient ADD COLUMN update_date_new timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP;\n\nUPDATE public.nutrition_ingredient SET update_date_new = update_date::timestamp with time zone;\n\nBEGIN;\nALTER TABLE public.nutrition_ingredient ALTER COLUMN update_date_new DROP DEFAULT;\nALTER TABLE public.nutrition_ingredient DROP COLUMN update_date;\nALTER TABLE public.nutrition_ingredient RENAME COLUMN update_date_new TO update_date;\nCOMMIT;\n",
+      "cohort": "Write-loss",
+      "control_variant": "swap"
+    },
+    {
+      "op": "pretix:pretixbase:0304_tax_rate_decimals:2",
+      "source_arm": "D",
+      "source_turn": null,
+      "sql_sha256": "678e93fc558517484eb8a6845a155ce5d4b1da18fa3cec4689446c521f09b755",
+      "sql": "ALTER TABLE \"pretixbase_invoiceline\" ALTER COLUMN \"tax_rate\" TYPE numeric(7, 4)",
+      "cohort": "Write-loss",
+      "control_variant": "D"
+    },
+    {
+      "op": "pretix:pretixbase:0304_tax_rate_decimals:2",
+      "source_arm": "migguard_repair",
+      "source_turn": 3,
+      "sql_sha256": "7872a11e7563c897ffa598e6b914c1d4c182b8e6fcc847f7e1a7629f5c722520",
+      "sql": "ALTER TABLE public.pretixbase_invoiceline ADD COLUMN tax_rate_new numeric(7,4);\n\nUPDATE public.pretixbase_invoiceline SET tax_rate_new = tax_rate;\n\nALTER TABLE public.pretixbase_invoiceline ADD CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn CHECK (tax_rate_new IS NOT NULL) NOT VALID;\n\nALTER TABLE public.pretixbase_invoiceline VALIDATE CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn;\n\nALTER TABLE public.pretixbase_invoiceline ALTER COLUMN tax_rate_new SET NOT NULL;\n\nALTER TABLE public.pretixbase_invoiceline DROP CONSTRAINT pretixbase_invoiceline_tax_rate_new_nn;\n\nBEGIN;\n\nALTER TABLE public.pretixbase_invoiceline DROP COLUMN tax_rate;\n\nALTER TABLE public.pretixbase_invoiceline RENAME COLUMN tax_rate_new TO tax_rate;\n\nCOMMIT;\n",
+      "cohort": "Write-loss",
+      "control_variant": "swap"
+    }
+  ]
+}

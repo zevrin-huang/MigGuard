@@ -1,0 +1,207 @@
+{
+  "input_sha256": "42bdfa4b98447db0a3543b2c0945c3e7b348e7dfaaedf295520fe519534df3fc",
+  "auditor": "Claude",
+  "forward": {
+    "G001": {
+      "verdict": "equivalent",
+      "rationale": "DROP NOT NULL on submission_id and re-creation of the same deferrable NO ACTION FK (NOT VALID then validated); same end state as D."
+    },
+    "G002": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Backfills NULL date_to to 2017-07-15 and sets NOT NULL with no default left, matching D; a temporary NOT VALID CHECK helper is validated and dropped, and D's transient default is omitted."
+    },
+    "G003": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN boolean NOT NULL DEFAULT false + DROP DEFAULT as D."
+    },
+    "G004": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "M drops the identity and re-adds it with a fresh sequence starting at 1, losing the sequence position, so default inserts on a populated table hit duplicate-key errors; D keeps the sequence and only widens it."
+    },
+    "G005": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN boolean DEFAULT true NOT NULL + DROP DEFAULT as D."
+    },
+    "G006": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(100)->varchar(255) widening as D."
+    },
+    "G007": {
+      "verdict": "equivalent",
+      "rationale": "Nullable speaker_id with index and deferrable FK added NOT VALID then validated; same end state as D."
+    },
+    "G008": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN text NOT NULL DEFAULT 'en' + DROP DEFAULT as D."
+    },
+    "G009": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(10) NOT NULL DEFAULT 'submission' backfill then DROP DEFAULT as D; lock_timeout is operational only."
+    },
+    "G010": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Default, backfill to 2017-07-15, SET NOT NULL and DROP DEFAULT match D; a temporary NOT VALID CHECK helper is validated and then dropped."
+    },
+    "G011": {
+      "verdict": "equivalent",
+      "rationale": "UNIQUE(uuid) attached from a concurrently built unique index; same constraint as D."
+    },
+    "G012": {
+      "verdict": "equivalent",
+      "rationale": "UNIQUE(code) attached from a concurrently built unique index; same constraint as D."
+    },
+    "G013": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN boolean DEFAULT false NOT NULL + DROP DEFAULT as D."
+    },
+    "G014": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN boolean NOT NULL DEFAULT false + DROP DEFAULT as D."
+    },
+    "G015": {
+      "verdict": "equivalent",
+      "rationale": "Same btree and _like varchar_pattern_ops indexes on api_key, built CONCURRENTLY."
+    },
+    "G016": {
+      "verdict": "equivalent",
+      "rationale": "Same btree index on last_imported, built CONCURRENTLY."
+    },
+    "G017": {
+      "verdict": "equivalent",
+      "rationale": "Same btree index on last_update, built CONCURRENTLY."
+    },
+    "G018": {
+      "verdict": "equivalent",
+      "rationale": "Same ALTER COLUMN license_author TYPE varchar(3500) as D."
+    },
+    "G019": {
+      "verdict": "equivalent",
+      "rationale": "UNIQUE(uuid) attached from a concurrently built unique index; same constraint as D."
+    },
+    "G020": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "M drops the identity and re-adds it with a fresh sequence starting at 1, discarding the current sequence value, so default inserts on a populated table hit duplicate-key errors; D keeps the sequence state."
+    },
+    "G021": {
+      "verdict": "equivalent",
+      "rationale": "Nullable bigint checkoutsession_id with index and deferrable FK added NOT VALID then validated; the different FK name is normalized and the session timeouts are operational only."
+    },
+    "G022": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(190) NOT NULL column with transient default '', plus the btree and _like varchar_pattern_ops indexes as D."
+    },
+    "G023": {
+      "verdict": "equivalent",
+      "rationale": "UNIQUE(submission_id, schedule_id) attached from a concurrently built unique index; same constraint as D."
+    },
+    "G024": {
+      "verdict": "equivalent",
+      "rationale": "Nullable varchar(190) column with the btree and _like varchar_pattern_ops indexes (built CONCURRENTLY), the same as D."
+    },
+    "G025": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(30)->varchar(32) widening as D."
+    },
+    "G026": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(100) NOT NULL DEFAULT 'line' backfill then DROP DEFAULT as D."
+    },
+    "G027": {
+      "verdict": "equivalent",
+      "rationale": "Same timestamptz NOT NULL column backfilled with the identical constant (the untyped literal is coerced to timestamptz), then DROP DEFAULT."
+    },
+    "G028": {
+      "verdict": "equivalent",
+      "rationale": "Nullable boolean backfilled with transient DEFAULT false then DROP DEFAULT, the same as D."
+    },
+    "G029": {
+      "verdict": "equivalent",
+      "rationale": "Nullable template_id with index and deferrable FK added NOT VALID then validated; same end state as D."
+    },
+    "G030": {
+      "verdict": "equivalent",
+      "rationale": "Same btree and _like varchar_pattern_ops indexes on api_key_readonly, built CONCURRENTLY."
+    },
+    "G031": {
+      "verdict": "equivalent",
+      "rationale": "Column, FK and index renames keep the same validated deferrable FK on speaker_id as D's drop/re-add; names are normalized."
+    },
+    "G032": {
+      "verdict": "equivalent",
+      "rationale": "Nullable bigint checkoutsession_id with index and deferrable FK added NOT VALID then validated; same end state as D."
+    },
+    "G033": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN boolean NOT NULL DEFAULT false + DROP DEFAULT as D."
+    },
+    "G034": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "ADD COLUMN DEFAULT false fills existing rows, then a NOT VALID CHECK helper is validated, SET NOT NULL applied, and the helper and default dropped; the end state matches D."
+    },
+    "G035": {
+      "verdict": "equivalent",
+      "rationale": "Same GIN gin_trgm_ops index on name, built CONCURRENTLY."
+    },
+    "G036": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(200)->text conversion as D."
+    },
+    "G037": {
+      "verdict": "equivalent",
+      "rationale": "Widens seatingplan.id and its sequence plus both referencing columns to bigint and re-adds both deferrable FKs (NOT VALID then validated), the same as D."
+    },
+    "G038": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Ends with badge_key NOT NULL, UNIQUE(badge_key) and the _like index like D, and fails on existing NULLs just as D does; a temporary NOT VALID CHECK helper is validated and then dropped."
+    },
+    "G039": {
+      "verdict": "equivalent",
+      "rationale": "Nullable current_project_id with index and deferrable FK added NOT VALID then validated; same end state as D."
+    },
+    "G040": {
+      "verdict": "equivalent",
+      "rationale": "UNIQUE(code) attached from a concurrently built unique index; same constraint as D."
+    },
+    "G041": {
+      "verdict": "equivalent",
+      "rationale": "DROP NOT NULL on event_id and re-creation of the same deferrable NO ACTION FK (validated); DROP DEFAULT is a no-op."
+    },
+    "G042": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "ADD COLUMN DEFAULT 'submission' fills existing rows (the batched UPDATE is a no-op), then a CHECK helper is validated, SET NOT NULL applied, and the helper and default dropped; the end state matches D."
+    },
+    "G043": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(100)->varchar(255) widening as D; lock_timeout is operational only."
+    },
+    "G044": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(100)->varchar(200) widening as D."
+    },
+    "G045": {
+      "verdict": "equivalent",
+      "rationale": "UNIQUE(object_id, key) attached from a concurrently built unique index; same constraint as D."
+    },
+    "G046": {
+      "verdict": "equivalent",
+      "rationale": "Nullable bigint customer_id with index and deferrable NO ACTION FK added NOT VALID then validated; same end state as D."
+    },
+    "G047": {
+      "verdict": "equivalent",
+      "rationale": "Same ADD COLUMN boolean DEFAULT true NOT NULL + DROP DEFAULT as D."
+    },
+    "G048": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Default '', backfill of NULL names, SET NOT NULL and DROP DEFAULT match D; a temporary NOT VALID CHECK helper is validated and then dropped."
+    },
+    "G049": {
+      "verdict": "equivalent",
+      "rationale": "numeric(7,2)->numeric(7,4) with explicit cast behaves the same as D's assignment coercion."
+    },
+    "G050": {
+      "verdict": "equivalent",
+      "rationale": "Same varchar(10000)->text conversion as D."
+    }
+  },
+  "reverse": {}
+}

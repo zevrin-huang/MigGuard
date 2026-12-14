@@ -1,0 +1,1078 @@
+{
+  "input_sha256": "c3081875c97b83e25b9c11a1392d8d1e11e0519cc6baa1021de1bc792be27570",
+  "source_compact_sha256": "ba7ad1534540afdddda8355e155cef8ec632487899b1141828182a216edb84bd",
+  "families": [
+    "Claude",
+    "Codex",
+    "Gemini"
+  ],
+  "bootstrap_draws": 20000,
+  "splits": {
+    "forward": {
+      "agreement": {
+        "four_class": {
+          "n": 100,
+          "observed_pair_agreement": 0.6733333333333333,
+          "all_three_agree": 51,
+          "three_way_ties": 0,
+          "fleiss_kappa": 0.23101067168863793,
+          "gwet_ac1": 0.6194470332401367,
+          "per_family_counts": {
+            "Claude": {
+              "equivalent": 87,
+              "divergent_failure_domain": 4,
+              "equivalent_transient_note": 9
+            },
+            "Codex": {
+              "equivalent": 44,
+              "divergent_failure_domain": 12,
+              "equivalent_transient_note": 44
+            },
+            "Gemini": {
+              "equivalent": 87,
+              "divergent_failure_domain": 4,
+              "equivalent_transient_note": 9
+            }
+          }
+        },
+        "semantic_bug": {
+          "n": 100,
+          "observed_pair_agreement": 0.9466666666666668,
+          "all_three_agree": 92,
+          "three_way_ties": 0,
+          "fleiss_kappa": 0.571428571428572,
+          "gwet_ac1": 0.9390862944162438,
+          "per_family_counts": {
+            "Claude": {
+              "false": 96,
+              "true": 4
+            },
+            "Codex": {
+              "false": 88,
+              "true": 12
+            },
+            "Gemini": {
+              "false": 96,
+              "true": 4
+            }
+          }
+        }
+      },
+      "majority_class_rates": {
+        "equivalent": {
+          "population_N": 1233,
+          "sample_n": 100,
+          "sample_positive": 82,
+          "ht_count": 1007.29,
+          "ht_rate": 0.8169424168694241,
+          "bootstrap_95_ci": [
+            0.759881837152925,
+            0.8669490665484549
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "cd": {
+              "N_h": 329,
+              "n_h": 27,
+              "positive": 27
+            },
+            "ci": {
+              "N_h": 308,
+              "n_h": 25,
+              "positive": 22
+            },
+            "fk": {
+              "N_h": 93,
+              "n_h": 8,
+              "positive": 6
+            },
+            "snn": {
+              "N_h": 103,
+              "n_h": 8,
+              "positive": 0
+            },
+            "tn": {
+              "N_h": 179,
+              "n_h": 14,
+              "positive": 14
+            },
+            "tr": {
+              "N_h": 77,
+              "n_h": 6,
+              "positive": 3
+            },
+            "uui": {
+              "N_h": 144,
+              "n_h": 12,
+              "positive": 10
+            }
+          }
+        },
+        "equivalent_transient_note": {
+          "population_N": 1233,
+          "sample_n": 100,
+          "sample_positive": 14,
+          "ht_count": 175.585,
+          "ht_rate": 0.14240470397404706,
+          "bootstrap_95_ci": [
+            0.10344288418142894,
+            0.1910559489214884
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "cd": {
+              "N_h": 329,
+              "n_h": 27,
+              "positive": 0
+            },
+            "ci": {
+              "N_h": 308,
+              "n_h": 25,
+              "positive": 3
+            },
+            "fk": {
+              "N_h": 93,
+              "n_h": 8,
+              "positive": 1
+            },
+            "snn": {
+              "N_h": 103,
+              "n_h": 8,
+              "positive": 8
+            },
+            "tn": {
+              "N_h": 179,
+              "n_h": 14,
+              "positive": 0
+            },
+            "tr": {
+              "N_h": 77,
+              "n_h": 6,
+              "positive": 0
+            },
+            "uui": {
+              "N_h": 144,
+              "n_h": 12,
+              "positive": 2
+            }
+          }
+        },
+        "borderline_concurrency": {
+          "population_N": 1233,
+          "sample_n": 100,
+          "sample_positive": 0,
+          "ht_count": 0.0,
+          "ht_rate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "cd": {
+              "N_h": 329,
+              "n_h": 27,
+              "positive": 0
+            },
+            "ci": {
+              "N_h": 308,
+              "n_h": 25,
+              "positive": 0
+            },
+            "fk": {
+              "N_h": 93,
+              "n_h": 8,
+              "positive": 0
+            },
+            "snn": {
+              "N_h": 103,
+              "n_h": 8,
+              "positive": 0
+            },
+            "tn": {
+              "N_h": 179,
+              "n_h": 14,
+              "positive": 0
+            },
+            "tr": {
+              "N_h": 77,
+              "n_h": 6,
+              "positive": 0
+            },
+            "uui": {
+              "N_h": 144,
+              "n_h": 12,
+              "positive": 0
+            }
+          }
+        },
+        "divergent_failure_domain": {
+          "population_N": 1233,
+          "sample_n": 100,
+          "sample_positive": 4,
+          "ht_count": 50.125,
+          "ht_rate": 0.04065287915652879,
+          "bootstrap_95_ci": [
+            0.00912013555891195,
+            0.07218562275414563
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "cd": {
+              "N_h": 329,
+              "n_h": 27,
+              "positive": 0
+            },
+            "ci": {
+              "N_h": 308,
+              "n_h": 25,
+              "positive": 0
+            },
+            "fk": {
+              "N_h": 93,
+              "n_h": 8,
+              "positive": 1
+            },
+            "snn": {
+              "N_h": 103,
+              "n_h": 8,
+              "positive": 0
+            },
+            "tn": {
+              "N_h": 179,
+              "n_h": 14,
+              "positive": 0
+            },
+            "tr": {
+              "N_h": 77,
+              "n_h": 6,
+              "positive": 3
+            },
+            "uui": {
+              "N_h": 144,
+              "n_h": 12,
+              "positive": 0
+            }
+          }
+        },
+        "no_majority_3way_tie": {
+          "population_N": 1233,
+          "sample_n": 100,
+          "sample_positive": 0,
+          "ht_count": 0.0,
+          "ht_rate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "cd": {
+              "N_h": 329,
+              "n_h": 27,
+              "positive": 0
+            },
+            "ci": {
+              "N_h": 308,
+              "n_h": 25,
+              "positive": 0
+            },
+            "fk": {
+              "N_h": 93,
+              "n_h": 8,
+              "positive": 0
+            },
+            "snn": {
+              "N_h": 103,
+              "n_h": 8,
+              "positive": 0
+            },
+            "tn": {
+              "N_h": 179,
+              "n_h": 14,
+              "positive": 0
+            },
+            "tr": {
+              "N_h": 77,
+              "n_h": 6,
+              "positive": 0
+            },
+            "uui": {
+              "N_h": 144,
+              "n_h": 12,
+              "positive": 0
+            }
+          }
+        }
+      },
+      "binary_majority_rates": {
+        "semantic_bug": {
+          "population_N": 1233,
+          "sample_n": 100,
+          "sample_positive": 4,
+          "ht_count": 50.125,
+          "ht_rate": 0.04065287915652879,
+          "bootstrap_95_ci": [
+            0.00912013555891195,
+            0.07218562275414563
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "cd": {
+              "N_h": 329,
+              "n_h": 27,
+              "positive": 0
+            },
+            "ci": {
+              "N_h": 308,
+              "n_h": 25,
+              "positive": 0
+            },
+            "fk": {
+              "N_h": 93,
+              "n_h": 8,
+              "positive": 1
+            },
+            "snn": {
+              "N_h": 103,
+              "n_h": 8,
+              "positive": 0
+            },
+            "tn": {
+              "N_h": 179,
+              "n_h": 14,
+              "positive": 0
+            },
+            "tr": {
+              "N_h": 77,
+              "n_h": 6,
+              "positive": 3
+            },
+            "uui": {
+              "N_h": 144,
+              "n_h": 12,
+              "positive": 0
+            }
+          }
+        }
+      }
+    },
+    "reverse": {
+      "agreement": {
+        "four_class": {
+          "n": 50,
+          "observed_pair_agreement": 0.9466666666666668,
+          "all_three_agree": 46,
+          "three_way_ties": 0,
+          "fleiss_kappa": 0.6697853604843153,
+          "gwet_ac1": 0.9436319794569882,
+          "per_family_counts": {
+            "Claude": {
+              "true_semantic_break": 45,
+              "debatable_strictness": 3,
+              "true_catalog_divergence": 2
+            },
+            "Codex": {
+              "true_semantic_break": 46,
+              "true_catalog_divergence": 4
+            },
+            "Gemini": {
+              "true_semantic_break": 46,
+              "true_catalog_divergence": 3,
+              "debatable_strictness": 1
+            }
+          }
+        },
+        "false_rejection": {
+          "n": 50,
+          "observed_pair_agreement": 1.0,
+          "all_three_agree": 50,
+          "three_way_ties": 0,
+          "fleiss_kappa": null,
+          "gwet_ac1": 1.0,
+          "per_family_counts": {
+            "Claude": {
+              "false": 50
+            },
+            "Codex": {
+              "false": 50
+            },
+            "Gemini": {
+              "false": 50
+            }
+          }
+        },
+        "hard_break": {
+          "n": 50,
+          "observed_pair_agreement": 0.96,
+          "all_three_agree": 47,
+          "three_way_ties": 0,
+          "fleiss_kappa": 0.2294520547945185,
+          "gwet_ac1": 0.9578098631164448,
+          "per_family_counts": {
+            "Claude": {
+              "true": 47,
+              "false": 3
+            },
+            "Codex": {
+              "true": 50
+            },
+            "Gemini": {
+              "true": 49,
+              "false": 1
+            }
+          }
+        }
+      },
+      "majority_class_rates": {
+        "true_semantic_break": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 46,
+          "ht_count": 551.75,
+          "ht_rate": 0.9150082918739635,
+          "bootstrap_95_ci": [
+            0.8409317698688044,
+            0.9890848138791225
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 9
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 1
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 26
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 2
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 8
+            }
+          }
+        },
+        "true_catalog_divergence": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 3,
+          "ht_count": 39.16666666666667,
+          "ht_rate": 0.06495301271420675,
+          "bootstrap_95_ci": [
+            0.0,
+            0.13902953471936577
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 2
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 1
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 0
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 0
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 0
+            }
+          }
+        },
+        "debatable_strictness": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 1,
+          "ht_count": 12.083333333333334,
+          "ht_rate": 0.020038695411829743,
+          "bootstrap_95_ci": [
+            0.0,
+            0.06012864771231349
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 1
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 0
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 0
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 0
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 0
+            }
+          }
+        },
+        "false_rejection": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 0,
+          "ht_count": 0.0,
+          "ht_rate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 0
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 0
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 0
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 0
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 0
+            }
+          }
+        },
+        "no_majority_3way_tie": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 0,
+          "ht_count": 0.0,
+          "ht_rate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 0
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 0
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 0
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 0
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 0
+            }
+          }
+        }
+      },
+      "binary_majority_rates": {
+        "false_rejection": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 0,
+          "ht_count": 0.0,
+          "ht_rate": 0.0,
+          "bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 0
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 0
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 0
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 0
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 0
+            }
+          }
+        },
+        "hard_break": {
+          "population_N": 603,
+          "sample_n": 50,
+          "sample_positive": 49,
+          "ht_count": 590.9166666666666,
+          "ht_rate": 0.9799613045881702,
+          "bootstrap_95_ci": [
+            0.9398713522876864,
+            1.0
+          ],
+          "unreplicated_non_census_strata": 0,
+          "strata": {
+            "deepseek-flash": {
+              "N_h": 145,
+              "n_h": 12,
+              "positive": 11
+            },
+            "gemini-3.8-flash": {
+              "N_h": 30,
+              "n_h": 2,
+              "positive": 2
+            },
+            "gpt-6-luna": {
+              "N_h": 319,
+              "n_h": 26,
+              "positive": 26
+            },
+            "gpt-6.2-sol": {
+              "N_h": 9,
+              "n_h": 2,
+              "positive": 2
+            },
+            "qwen3.8-flash": {
+              "N_h": 100,
+              "n_h": 8,
+              "positive": 8
+            }
+          }
+        }
+      }
+    }
+  },
+  "forward_arm": "migguard_repair",
+  "comparison": {
+    "input_sha256": "42bdfa4b98447db0a3543b2c0945c3e7b348e7dfaaedf295520fe519534df3fc",
+    "source_compact_sha256": "ba7ad1534540afdddda8355e155cef8ec632487899b1141828182a216edb84bd",
+    "families": [
+      "Claude",
+      "Codex",
+      "Gemini"
+    ],
+    "bootstrap_draws": 20000,
+    "splits": {
+      "forward": {
+        "agreement": {
+          "four_class": {
+            "n": 50,
+            "observed_pair_agreement": 0.6533333333333333,
+            "all_three_agree": 24,
+            "three_way_ties": 0,
+            "fleiss_kappa": 0.2475400347289214,
+            "gwet_ac1": 0.5904365176602373,
+            "per_family_counts": {
+              "Claude": {
+                "equivalent": 42,
+                "equivalent_transient_note": 6,
+                "divergent_failure_domain": 2
+              },
+              "Codex": {
+                "equivalent_transient_note": 27,
+                "equivalent": 18,
+                "divergent_failure_domain": 5
+              },
+              "Gemini": {
+                "equivalent": 43,
+                "equivalent_transient_note": 5,
+                "divergent_failure_domain": 2
+              }
+            }
+          },
+          "semantic_bug": {
+            "n": 50,
+            "observed_pair_agreement": 0.96,
+            "all_three_agree": 47,
+            "three_way_ties": 0,
+            "fleiss_kappa": 0.6453900709219855,
+            "gwet_ac1": 0.9549143372407574,
+            "per_family_counts": {
+              "Claude": {
+                "false": 48,
+                "true": 2
+              },
+              "Codex": {
+                "false": 45,
+                "true": 5
+              },
+              "Gemini": {
+                "false": 48,
+                "true": 2
+              }
+            }
+          }
+        },
+        "majority_class_rates": {
+          "equivalent": {
+            "population_N": 1198,
+            "sample_n": 50,
+            "sample_positive": 41,
+            "ht_count": 979.1089743589744,
+            "ht_rate": 0.8172862891143359,
+            "bootstrap_95_ci": [
+              0.73468970504863,
+              0.8824690515522373
+            ],
+            "unreplicated_non_census_strata": 0,
+            "strata": {
+              "cd": {
+                "N_h": 314,
+                "n_h": 13,
+                "positive": 11
+              },
+              "ci": {
+                "N_h": 307,
+                "n_h": 13,
+                "positive": 13
+              },
+              "fk": {
+                "N_h": 89,
+                "n_h": 4,
+                "positive": 3
+              },
+              "snn": {
+                "N_h": 101,
+                "n_h": 4,
+                "positive": 0
+              },
+              "tn": {
+                "N_h": 172,
+                "n_h": 7,
+                "positive": 7
+              },
+              "tr": {
+                "N_h": 71,
+                "n_h": 3,
+                "positive": 1
+              },
+              "uui": {
+                "N_h": 144,
+                "n_h": 6,
+                "positive": 6
+              }
+            }
+          },
+          "equivalent_transient_note": {
+            "population_N": 1198,
+            "sample_n": 50,
+            "sample_positive": 7,
+            "ht_count": 171.55769230769232,
+            "ht_rate": 0.1432034159496597,
+            "bootstrap_95_ci": [
+              0.08115291092901528,
+              0.20566618885576382
+            ],
+            "unreplicated_non_census_strata": 0,
+            "strata": {
+              "cd": {
+                "N_h": 314,
+                "n_h": 13,
+                "positive": 2
+              },
+              "ci": {
+                "N_h": 307,
+                "n_h": 13,
+                "positive": 0
+              },
+              "fk": {
+                "N_h": 89,
+                "n_h": 4,
+                "positive": 1
+              },
+              "snn": {
+                "N_h": 101,
+                "n_h": 4,
+                "positive": 4
+              },
+              "tn": {
+                "N_h": 172,
+                "n_h": 7,
+                "positive": 0
+              },
+              "tr": {
+                "N_h": 71,
+                "n_h": 3,
+                "positive": 0
+              },
+              "uui": {
+                "N_h": 144,
+                "n_h": 6,
+                "positive": 0
+              }
+            }
+          },
+          "borderline_concurrency": {
+            "population_N": 1198,
+            "sample_n": 50,
+            "sample_positive": 0,
+            "ht_count": 0.0,
+            "ht_rate": 0.0,
+            "bootstrap_95_ci": [
+              0.0,
+              0.0
+            ],
+            "unreplicated_non_census_strata": 0,
+            "strata": {
+              "cd": {
+                "N_h": 314,
+                "n_h": 13,
+                "positive": 0
+              },
+              "ci": {
+                "N_h": 307,
+                "n_h": 13,
+                "positive": 0
+              },
+              "fk": {
+                "N_h": 89,
+                "n_h": 4,
+                "positive": 0
+              },
+              "snn": {
+                "N_h": 101,
+                "n_h": 4,
+                "positive": 0
+              },
+              "tn": {
+                "N_h": 172,
+                "n_h": 7,
+                "positive": 0
+              },
+              "tr": {
+                "N_h": 71,
+                "n_h": 3,
+                "positive": 0
+              },
+              "uui": {
+                "N_h": 144,
+                "n_h": 6,
+                "positive": 0
+              }
+            }
+          },
+          "divergent_failure_domain": {
+            "population_N": 1198,
+            "sample_n": 50,
+            "sample_positive": 2,
+            "ht_count": 47.333333333333336,
+            "ht_rate": 0.039510294936004456,
+            "bootstrap_95_ci": [
+              0.0,
+              0.06318863139832308
+            ],
+            "unreplicated_non_census_strata": 0,
+            "strata": {
+              "cd": {
+                "N_h": 314,
+                "n_h": 13,
+                "positive": 0
+              },
+              "ci": {
+                "N_h": 307,
+                "n_h": 13,
+                "positive": 0
+              },
+              "fk": {
+                "N_h": 89,
+                "n_h": 4,
+                "positive": 0
+              },
+              "snn": {
+                "N_h": 101,
+                "n_h": 4,
+                "positive": 0
+              },
+              "tn": {
+                "N_h": 172,
+                "n_h": 7,
+                "positive": 0
+              },
+              "tr": {
+                "N_h": 71,
+                "n_h": 3,
+                "positive": 2
+              },
+              "uui": {
+                "N_h": 144,
+                "n_h": 6,
+                "positive": 0
+              }
+            }
+          },
+          "no_majority_3way_tie": {
+            "population_N": 1198,
+            "sample_n": 50,
+            "sample_positive": 0,
+            "ht_count": 0.0,
+            "ht_rate": 0.0,
+            "bootstrap_95_ci": [
+              0.0,
+              0.0
+            ],
+            "unreplicated_non_census_strata": 0,
+            "strata": {
+              "cd": {
+                "N_h": 314,
+                "n_h": 13,
+                "positive": 0
+              },
+              "ci": {
+                "N_h": 307,
+                "n_h": 13,
+                "positive": 0
+              },
+              "fk": {
+                "N_h": 89,
+                "n_h": 4,
+                "positive": 0
+              },
+              "snn": {
+                "N_h": 101,
+                "n_h": 4,
+                "positive": 0
+              },
+              "tn": {
+                "N_h": 172,
+                "n_h": 7,
+                "positive": 0
+              },
+              "tr": {
+                "N_h": 71,
+                "n_h": 3,
+                "positive": 0
+              },
+              "uui": {
+                "N_h": 144,
+                "n_h": 6,
+                "positive": 0
+              }
+            }
+          }
+        },
+        "binary_majority_rates": {
+          "semantic_bug": {
+            "population_N": 1198,
+            "sample_n": 50,
+            "sample_positive": 2,
+            "ht_count": 47.333333333333336,
+            "ht_rate": 0.039510294936004456,
+            "bootstrap_95_ci": [
+              0.0,
+              0.06318863139832308
+            ],
+            "unreplicated_non_census_strata": 0,
+            "strata": {
+              "cd": {
+                "N_h": 314,
+                "n_h": 13,
+                "positive": 0
+              },
+              "ci": {
+                "N_h": 307,
+                "n_h": 13,
+                "positive": 0
+              },
+              "fk": {
+                "N_h": 89,
+                "n_h": 4,
+                "positive": 0
+              },
+              "snn": {
+                "N_h": 101,
+                "n_h": 4,
+                "positive": 0
+              },
+              "tn": {
+                "N_h": 172,
+                "n_h": 7,
+                "positive": 0
+              },
+              "tr": {
+                "N_h": 71,
+                "n_h": 3,
+                "positive": 2
+              },
+              "uui": {
+                "N_h": 144,
+                "n_h": 6,
+                "positive": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "forward_arm": "catalog_squawk"
+  },
+  "forward_semantic_bug_rate_difference": {
+    "left_arm": "migguard_repair",
+    "right_arm": "catalog_squawk",
+    "ht_left_minus_right": 0.001142584220524337,
+    "independent_stratified_bootstrap_95_ci": [
+      -0.0431200913771758,
+      0.05028881382967497
+    ]
+  }
+}

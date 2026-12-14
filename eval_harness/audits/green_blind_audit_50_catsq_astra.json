@@ -1,0 +1,207 @@
+{
+  "input_sha256": "42bdfa4b98447db0a3543b2c0945c3e7b348e7dfaaedf295520fe519534df3fc",
+  "auditor": "Codex",
+  "forward": {
+    "G001": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both make submission_id nullable and retain a deferred NO ACTION FK. The candidate briefly marks the replacement unvalidated before checking existing rows."
+    },
+    "G002": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The UPDATE gives null dates the same 2017-07-15 value. Validating and dropping the helper check leaves date_to required with its original absence of a default."
+    },
+    "G003": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize is_template to false and leave a required boolean without a default."
+    },
+    "G004": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Recreating the Stripe identity with START 1 loses sequence progress and can generate an existing ID. The native migration preserves the sequence while widening it."
+    },
+    "G005": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize is_visible_to_reviewers to true and remove the default while retaining NOT NULL."
+    },
+    "G006": {
+      "verdict": "equivalent",
+      "rationale": "Both widen thumb from varchar(100) to varchar(255) and preserve its required status."
+    },
+    "G007": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The staged nullable speaker_id and btree match the native definitions, and final validation completes the initially deferred FK to person_speakerprofile."
+    },
+    "G008": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize content_locale_array to 'en' and leave required text with no default."
+    },
+    "G009": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The required varchar(10) target and 'submission' backfill match, but the candidate can abort after a one-second lock wait where native DDL could succeed."
+    },
+    "G010": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both replace null dates with 2017-07-15 and finish with NOT NULL and no default. The candidate validates and removes a temporary nonnull check."
+    },
+    "G011": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent unique UUID index becomes the backing index of the native UNIQUE constraint."
+    },
+    "G012": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate first builds a unique code index concurrently, then attaches it to enforce the same constraint."
+    },
+    "G013": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize is_auto_created to false and retain NOT NULL after dropping the default."
+    },
+    "G014": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize is_public to false and leave a required boolean without a default."
+    },
+    "G015": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Concurrent builds produce both native api_key btrees, including the separate varchar_pattern_ops index."
+    },
+    "G016": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate builds the same nonunique last_imported btree concurrently."
+    },
+    "G017": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both create a nonunique btree on last_update with the same ordering and operator class. The candidate uses a concurrent build."
+    },
+    "G018": {
+      "verdict": "equivalent",
+      "rationale": "Both widen license_author from varchar(600) to varchar(3500) in place."
+    },
+    "G019": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate builds the unique exercise-comment UUID index concurrently and attaches it as the same constraint."
+    },
+    "G020": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "Recreating the bank-transaction identity restarts generation at 1, which can collide with existing IDs. Native widening preserves the existing sequence state."
+    },
+    "G021": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The candidate validates the correct deferred FK despite its spelling change, but it imposes a five-second lock timeout and disables the statement timeout for the session."
+    },
+    "G022": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both initialize full_invoice_no to empty text and leave a required varchar(190) without a default. The concurrent builds include both the ordinary and pattern-operator btrees."
+    },
+    "G023": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Attaching the concurrent unique btree gives the same (submission_id, schedule_id) constraint as native SQL."
+    },
+    "G024": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The nullable varchar(190) matches, and both the ordinary and varchar_pattern_ops indexes on auth_backend_identifier are built concurrently."
+    },
+    "G025": {
+      "verdict": "equivalent",
+      "rationale": "Both widen the required timezone from varchar(30) to varchar(32) in place."
+    },
+    "G026": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize tax_rounding_mode to 'line', preserve varchar(100) NOT NULL and remove the default."
+    },
+    "G027": {
+      "verdict": "equivalent",
+      "rationale": "The column type coerces the offset-bearing literal to the same microsecond-precise timestamptz as the native cast. Both leave created required without a default."
+    },
+    "G028": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize existing rows to false and leave last_ping_was_fail nullable without a default."
+    },
+    "G029": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both finish with nullable template_id, its btree and the validated initially deferred mail-template FK after staged installation."
+    },
+    "G030": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both ordinary and varchar_pattern_ops indexes on api_key_readonly are reproduced by the concurrent builds."
+    },
+    "G031": {
+      "verdict": "equivalent",
+      "rationale": "The column rename preserves the indexed values and the existing deferred FK to person_speakerprofile. Only normalized index and constraint names differ."
+    },
+    "G032": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate temporarily marks the checkoutsession_id FK unvalidated, builds the same btree and validates the same deferred bigint reference."
+    },
+    "G033": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize required to false and remove the default while preserving NOT NULL."
+    },
+    "G034": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate initially permits nulls, validates a temporary check, then sets NOT NULL and removes both check and default. Both migrations initialize existing tracks to false."
+    },
+    "G035": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent build preserves the GIN access method and explicitly requested gin_trgm_ops operator class on name."
+    },
+    "G036": {
+      "verdict": "equivalent",
+      "rationale": "Both convert the required varchar(200) value column to unrestricted text using the same value conversion."
+    },
+    "G037": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The parent identity and its existing sequence are widened in place along with both child columns. The same initially deferred FKs are restored and validated after commit."
+    },
+    "G038": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate stages uniqueness, the varchar_pattern_ops index and nonnull validation. Both reject duplicate or null badge keys and finish with the same constraints and indexes."
+    },
+    "G039": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate builds the current_project_id btree and then adds and validates the initially deferred FK, leaving the same nullable integer reference."
+    },
+    "G040": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The unique code btree is built concurrently and attached to api_channel as the native UNIQUE constraint."
+    },
+    "G041": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "event_id starts without a default, so dropping it has no effect. The candidate makes the column nullable and validates the replacement deferred NO ACTION FK."
+    },
+    "G042": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The constant default supplies 'submission' to all existing rows in PostgreSQL 16, independent of the UPDATE limit. The candidate validates a helper check, sets NOT NULL and removes the check and default."
+    },
+    "G043": {
+      "verdict": "divergent_failure_domain",
+      "rationale": "The varchar(255) widening matches, but the session-level five-second lock timeout can abort it while native DDL would wait for the lock."
+    },
+    "G044": {
+      "verdict": "equivalent",
+      "rationale": "Both widen the required subject_fail column from varchar(100) to varchar(200)."
+    },
+    "G045": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The concurrent unique btree is attached as the same (object_id, key) constraint with matching key order."
+    },
+    "G046": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "The candidate stages nullable bigint customer_id, its btree and the initially deferred customer FK, then validates the reference."
+    },
+    "G047": {
+      "verdict": "equivalent",
+      "rationale": "Both initialize contains_personal_data to true and leave a required boolean without a default."
+    },
+    "G048": {
+      "verdict": "equivalent_transient_note",
+      "rationale": "Both backfill null names with empty strings and finish with NOT NULL and no default. The candidate temporarily uses a validated check to establish non-nullability."
+    },
+    "G049": {
+      "verdict": "equivalent",
+      "rationale": "Both convert numeric(7,2) to numeric(7,4) with the same scale and integer-digit limit, including the same overflow behavior."
+    },
+    "G050": {
+      "verdict": "equivalent",
+      "rationale": "Both convert the nullable varchar(10000) body to unrestricted text without changing stored strings."
+    }
+  },
+  "reverse": {}
+}

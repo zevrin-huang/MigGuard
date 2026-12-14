@@ -1,0 +1,10 @@
+# Offline release verifier and figure dependencies (Python >= 3.10)
+PyYAML>=6.0
+-r figures/requirements.txt
+
+# Optional dependencies referenced by live PostgreSQL / reference harness scripts
+# under src/ and eval_harness/:
+# psycopg[binary]>=3.1
+# psycopg2-binary>=2.9
+# pglast>=6.0
+# scipy>=1.11

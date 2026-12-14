@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use this artifact or benchmark, please cite our manuscript submitted to PVLDB Volume 20 (under review)."
+title: "MigGuard: Mechanism-Based Verification and Repair of Online PostgreSQL Migrations [Experiment, Analysis & Benchmark]"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Zebin
+    affiliation: Hunan University
+    email: huangzebin@hnu.edu.cn
+  - family-names: Li
+    given-names: Youhuan
+    affiliation: Hunan University
+    email: liyouhuan@hnu.edu.cn
+  - family-names: Wang
+    given-names: Qin
+    affiliation: Hunan University
+    email: qinwang@hnu.edu.cn
+  - family-names: Shi
+    given-names: Yuncheng
+    affiliation: Hunan University
+    email: shiyuncheng@hnu.edu.cn
+  - family-names: Huang
+    given-names: Yijun
+    affiliation: Hunan University
+    email: yijunhuang.hnu@gmail.com
+  - family-names: Xiong
+    given-names: Kui
+    affiliation: Hunan University
+    email: xiongkui@hnu.edu.cn
+contact:
+  - family-names: Li
+    given-names: Youhuan
+    affiliation: Hunan University
+    email: liyouhuan@hnu.edu.cn
+repository-code: "https://github.com/zevrin-huang/MigGuard"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "MigGuard: Mechanism-Based Verification and Repair of Online PostgreSQL Migrations [Experiment, Analysis & Benchmark]"
+  authors:
+    - family-names: Huang
+      given-names: Zebin
+      affiliation: Hunan University
+      email: huangzebin@hnu.edu.cn
+    - family-names: Li
+      given-names: Youhuan
+      affiliation: Hunan University
+      email: liyouhuan@hnu.edu.cn
+    - family-names: Wang
+      given-names: Qin
+      affiliation: Hunan University
+      email: qinwang@hnu.edu.cn
+    - family-names: Shi
+      given-names: Yuncheng
+      affiliation: Hunan University
+      email: shiyuncheng@hnu.edu.cn
+    - family-names: Huang
+      given-names: Yijun
+      affiliation: Hunan University
+      email: yijunhuang.hnu@gmail.com
+    - family-names: Xiong
+      given-names: Kui
+      affiliation: Hunan University
+      email: xiongkui@hnu.edu.cn
+    - family-names: Xu
+      given-names: Quanqing
+      affiliation: OceanBase, Ant Group
+      email: xuquanqing.xqq@oceanbase.com
+    - family-names: Yang
+      given-names: Chuanhui
+      affiliation: OceanBase, Ant Group
+      email: rizhao.ych@oceanbase.com
+  year: 2026
+  notes: "Manuscript submitted to Proceedings of the VLDB Endowment (PVLDB), Volume 20 (under review)."

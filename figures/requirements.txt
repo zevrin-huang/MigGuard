@@ -1,0 +1,4 @@
+# Match the paper's PDF renderer. Matplotlib 3.11.2 fails the Figure 2 overlap check.
+matplotlib==3.10.1
+numpy>=1.26
+PyMuPDF>=1.24
