@@ -360,7 +360,7 @@ def scale_invariance(scale, replay):
     ax.set(xscale="log", yscale="log", ylabel="Latency (ms)", xlabel="Rows",
            xlim=(rows[0] * .70, rows[-1] * 1.25), ylim=(.32, 42000))
     ax.set_xticks(rows, units)
-    ax.set_yticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1k", "10k"])
+    ax.set_yticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1K", "10K"])
     ax.xaxis.set_minor_locator(NullLocator())
     ax.yaxis.set_minor_locator(NullLocator())
     ax.grid(axis="y", zorder=0)

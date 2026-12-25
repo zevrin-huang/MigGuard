@@ -5,7 +5,7 @@ from math import isclose
 from pathlib import Path
 from statistics import median
 
-from plot_all import EVAL, Plate, DASH, BLACK, INK, NAVY, RED, SLATE, TEAL, WHITE, LIGHT_SLATE, PALE
+from plot_all import EVAL, Plate, DASH, BLACK, INK, NAVY, OCHRE, OCHRE_TEXT, RED, SLATE, TEAL, WHITE, LIGHT_SLATE, PALE
 from matplotlib.ticker import NullLocator
 
 TOP, BOTTOM = 40, 138.5
@@ -23,8 +23,8 @@ def no_trial(p, x, y):
 
 
 def legend(p):
-    for x, color, label in [(230, NAVY, "C3 comparator"), (304, TEAL, "C4"),
-                            (340, RED, "C4 invalid CIC"), (410, None, "No trial")]:
+    for x, color, label in [(230, RED, "C3 comparator"), (304, TEAL, "C4"),
+                            (340, OCHRE, "C4 invalid CIC"), (410, None, "No trial")]:
         if color:
             p.box(x - 3, 21.5, x + 3, 27.5, INK, color, .55)
         else:
@@ -53,7 +53,7 @@ def paired(p, replay):
     ax.set_xlim(0, 135)
     ax.axvline(67.5, color="#929ba3", lw=.65, ls=DASH)
     ticks = []
-    for i, (key, label, color) in enumerate([("A", "Hazard", INK), ("B", "Random", INK)]):
+    for i, (key, label, color) in enumerate([("A", "Hazard", INK), ("B", "Quota pairs", INK)]):
         cohort = replay["cohorts"][key]
         stats = cohort["metrics"][METRIC]
         pairs = [r for r in replay["pair_medians"] if r["cohort"] == key]
@@ -81,7 +81,7 @@ def paired(p, replay):
         assert medians == [median(v) for v in zip(*values)]
         # B is bimodal. Its marginal medians obscure the near-parity paired ratio.
         if key == "A":
-            for x, m, c in zip(xs, medians, (NAVY, TEAL)):
+            for x, m, c in zip(xs, medians, (RED, TEAL)):
                 ax.plot(x, m, ls="none", marker="o", ms=4.65, mew=1.2, mec=c, mfc=WHITE, zorder=5)
         speedup = stats["paired_median_speedup"]
         wins, losses = stats["wins"], stats["losses"]
@@ -133,7 +133,7 @@ def factorials(scale):
 def compact(ms):
     if ms >= 1000:
         return f"{ms/1000:.1f}k"
-    return f"{ms:.1f}" if ms < 200 else f"{ms:.0f}"
+    return f"{ms:.1f}" if ms < 100 else f"{ms:.0f}"
 
 
 def retries(p, scale):
@@ -155,7 +155,7 @@ def retries(p, scale):
         for j, regime in enumerate(REGIMES):
             group = i * GROUP_WIDTH + centers[j]
             p.text(196 + group, 146, ("None", "Global", "Attach")[j], 7.1)
-            for arm, delta, color in [("C3", -6.5, NAVY), ("C4", 6.5, TEAL)]:
+            for arm, delta, color in [("C3", -6.5, RED), ("C4", 6.5, TEAL)]:
                 x = group + delta
                 cell = fact.get((layer, arm, regime))
                 if cell is None:
@@ -166,7 +166,7 @@ def retries(p, scale):
                 ms = cell["write_max_median_ms"]
                 invalid = cell["invalid_attempt_trials"]
                 if invalid:
-                    color = RED
+                    color = OCHRE
                 floor = ax.get_ylim()[0]
                 ax.bar(x, ms - floor, bottom=floor, width=10.6, fc=color,
                        edgecolor=INK, lw=.6, zorder=2)
@@ -174,7 +174,7 @@ def retries(p, scale):
                 dx = -.8 if arm == "C3" else (1.7, 1.5 if invalid else 3.5, -.6)[j]
                 ax.annotate(label_text, (x, ms), xytext=(dx, 2.1),
                             textcoords="offset points", ha="center", va="bottom",
-                            color=RED if invalid else INK, weight="bold" if invalid else "normal",
+                            color=OCHRE_TEXT if invalid else INK, weight="bold" if invalid else "normal",
                             bbox=dict(fc=WHITE, ec="none", pad=.1), size=7.05, zorder=5)
     assert absent == {("snn", "C3", REGIMES[2]), ("snn", "C4", REGIMES[2]),
                       ("uui", "C3", REGIMES[2])}
@@ -198,7 +198,7 @@ def convoy(p, scale):
     by_layer = {c["layer"]: c for c in scale["convoys"]}
     metric = "max_waiting_connections"
     for i, layer in enumerate(layers):
-        for delta, arm, color in [(-.174, "comparison", NAVY), (.174, "C4", TEAL)]:
+        for delta, arm, color in [(-.174, "comparison", RED), (.174, "C4", TEAL)]:
             n = by_layer[layer][arm][metric]["median"]
             assert n == median(t["windows"]["ddl"]["locks"][metric] for t in trials
                                if t["layer"] == layer and t["control_variant"] == arm)

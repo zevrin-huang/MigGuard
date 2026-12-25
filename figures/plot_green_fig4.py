@@ -10,9 +10,9 @@ import numpy as np
 
 
 ARMS = {
-    "default": ("Default", SLATE, "o"),
-    "zero_dt_prompt": ("Zero-DT Prompt", SLATE, "o"),
-    "zero_dt_protocol": ("Zero-DT + Protocol†", SLATE, "o"),
+    "default": ("Default", INK, "o"),
+    "zero_dt_prompt": ("Zero-DT Prompt", INK, "o"),
+    "zero_dt_protocol": ("Zero-DT + Protocol†", INK, "o"),
     "squawk_k3": ("Squawk", SLATE, "v"),
     "catalog_only": ("Catalog-Only", OCHRE, "s"),
     "catalog_squawk": ("Catalog + Squawk", NAVY, "D"),
