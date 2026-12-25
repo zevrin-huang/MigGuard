@@ -40,7 +40,7 @@ The paper numbers figures from 1. The [plotting code](../figures/plot_all.py) nu
 ## Additional analyses
 
 - **Section 3.3.** The [blind audit](../eval_harness/audits/) includes both sampled inputs, sampling keys, three ratings per bundle, the combined summary and first-author sign-off. [Rebuild the audit](REPRODUCIBILITY.md#rebuild-the-blind-audit).
-- **Section 4.3.** The [AST prescreen and Stage-1 OLTP file](../results/ast_prescreen_and_stage1_oltp.json) (`experiment_A`) records the `pglast` AST prescreen combined with MigObs-Lite across all 450 boundary probes and 1,405 diagnostic scripts.
+- **Section 4.2.** The [AST prescreen and Stage-1 OLTP file](../results/ast_prescreen_and_stage1_oltp.json) (`experiment_A`) records the `pglast` AST prescreen combined with MigObs-Lite across all 450 boundary probes and 1,405 diagnostic scripts.
 - **Section 5.4.** Compare the [Alembic transfer results](../results/green_alembic_38_analysis.json), [observer parity](../results/green_provenance_and_parity.json) and [second-stage diagnostics](../results/green_stage2_diagnostics.json).
 - **Section 6.2.** In addition to Cohorts A and B, [AST prescreen and Stage-1 OLTP](../results/ast_prescreen_and_stage1_oltp.json) (`experiment_B`) records 210 counterbalanced 1M-row trials timing Stage-1 AST-Rules against native DDL across 20 Django and 15 Alembic operations.
 - **Section 6.4.** The [concurrency controls](../results/r2_e_production_hazards.json) cover three 300K-row write-loss comparisons and six 1M-row validation trials with and without an enclosing atomic transaction.
@@ -58,6 +58,6 @@ MigGuard coordinates **MigObs**, a lightweight PostgreSQL 16.15 kernel observer,
 | Mech-LLM (Stage 2, iterative mechanism feedback) | `migguard_repair` |
 | MigObs-Lite (optional fallback) | `stock_pg_v2_*`, `stock_v2_*`, `src/observers/stock_pg_observer_v2.py` |
 
-The frozen JSON keys and observer filename retain their pre-rename identifiers to preserve exact SHA-256 verification against the sealed archive. The `migguard_repair` arm records the LLM loop alone.
+The frozen JSON keys and observer filename retain their pre-rename identifiers to preserve exact SHA-256 verification against the sealed archive. The `migguard_repair` arm records the LLM loop alone; in `results/pgfence_snapshot_repair_1300.json`, frozen shorthand keys such as `Mech` and the paired mechanism-comparator label likewise refer to `Mech-LLM`.
 
 See [source provenance](../src/PROVENANCE.md) for the frozen file identities and [installation](INSTALLATION.md#read-the-verdict) for C1–C4 verdicts.

@@ -266,7 +266,7 @@ def verify_generators(results):
                  block["pooled"]["winners"]["verdict_category_agrees"],
                  block["migguard_repair"]["executable_turns"]["exact_loop_agrees"])
         check(f"{name} parity counts", tuple(b[k] for b in pools for k in ("agree", "compared")), expected)
-    print("PASS Generator gates, seven arms, transfer, provider coverage, repair requests, and parity")
+    print("PASS Generator gates, seven core arms, transfer, provider coverage, repair requests, and parity")
 
 
 def verify_audit(directory, compact_sha):

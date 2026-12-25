@@ -46,7 +46,7 @@ python -B verify_reproducibility.py --checkers-manifest ../assets/migguard_v1_ch
 python -B verify_reproducibility.py --oltp-streams ../assets/migguard_v1_oltp_raw_streams.tar.gz
 ```
 
-Each command adds a `PASS` message for the selected archive. The OLTP check streams roughly 1 GB of uncompressed data without writing those files to disk. For an independent checksum comparison, use [SHA256SUMS](SHA256SUMS) with `(cd ../assets && sha256sum -c ../MigGuard/docs/SHA256SUMS)` on Linux after downloading all three, or compare `Get-FileHash -Algorithm SHA256 ..\assets\*.tar.gz | Format-List` in PowerShell.
+Each flag runs the corresponding archive check and prints a `PASS` line (`--checkers-manifest` replaces the default manifest receipt check). The OLTP check streams roughly 1 GB of uncompressed data without writing those files to disk. For an independent checksum comparison, use [SHA256SUMS](SHA256SUMS) with `(cd ../assets && sha256sum -c ../MigGuard/docs/SHA256SUMS)` on Linux after downloading all three, or compare `Get-FileHash -Algorithm SHA256 ..\assets\*.tar.gz | Format-List` in PowerShell.
 
 ## Rebuild the blind audit
 
