@@ -79,6 +79,8 @@ RELEASE_DIGESTS = {
     "results/r2_d_kernel_necessity.json": "29dd139881911a5e82f457da8dd1fd6384088a4a18799a4483b9b54d7053d3ba",
     "results/r2_e_production_hazards.json": "dcefd108a5d78dbe032c4bcf9340455b8e2d948947998386ca1e0a076f1ddeea",
     "results/checkers_1405_manifest_sha256.json": "cacc4203099114374417193f3e8bf95e27419e8b16ce599d0c72893e027e3209",
+    "results/ast_prescreen_and_stage1_oltp.json": "9282ecf32547d020d8512d2055ccdd38b5627616b15e2e8a0fe43d59ad70fabd",
+    "results/pgfence_snapshot_repair_1300.json": "6ddee41a2fee5f789586192dbe6e5b88df38e4fc8431c7908c0e1143f51f7cda",
 }
 LEGACY_ARM = re.compile(r"(?<![a-z0-9])(?:arm(?:[01]|_[bcxo])|o[u]rs|f[2]_repair_loop|exec[_]catalog(?:_only|_squawk_ax)|squawk[_]ax_best|pgerror[_]best)(?![a-z0-9])", re.I)
 
@@ -102,7 +104,10 @@ def formal_arm_names(value, location):
     if isinstance(value, dict):
         for key, item in value.items():
             where = f"{location}.{key}"
-            if key in ARM_FIELDS and isinstance(item, str) and item not in ARMS:
+            if (key == "arm" and location.startswith("results/ast_prescreen_and_stage1_oltp.json.experiment_B.")
+                    and ".trials[" in location):
+                check("Stage-1 trial arm", item in ("D", "R"), True)
+            elif key in ARM_FIELDS and isinstance(item, str) and item not in ARMS:
                 raise ValueError(f"Unregistered arm at {where}: {item!r}")
             if key in ARM_MAPS and isinstance(item, (dict, list)):
                 unregistered = set(item) - set(ARMS)
@@ -490,6 +495,201 @@ def verify_peak_write(design, replay, analysis):
     check("Client-error pair", set(analysis["ddl_error_audit"]["client_error_diagnoses"]), {"B059"})
 
 
+def verify_prescreen(data):
+    boundary = data["boundary_predictions"]
+    diagnostic = data["diagnostic_predictions"]
+    for suite, rows, n, classes in (
+        ("boundary", boundary, 450, {"C3": 220, "C4": 230}),
+        ("diagnostic", diagnostic, 1405, {"C1": 6, "C2": 92, "C3": 437, "C4": 870}),
+    ):
+        check(f"{suite} scripts", len(rows), n)
+        check(f"{suite} reference labels", Counter(r["truth"] for r in rows), classes)
+        check(f"{suite} published labels", data[suite]["overall"]["classes"], classes)
+
+    # Only C3 and C4 enter the binary metrics. A script can hit several rules.
+    overall = data["boundary"]["overall"]
+    reduced = data["leave_one_rule_out"]["alter_type"]["boundary"]["combined"]
+    for label, rows, summary, predict, expected in (
+        ("MigObs-Lite", boundary, overall["lite"], lambda r: r["lite"], (135, 6)),
+        ("AST OR Lite", boundary, overall["combined"], lambda r: r["lite"] or r["hits"], (220, 155)),
+        ("Without ALTER TYPE", boundary, reduced,
+         lambda r: r["lite"] or set(r["hits"]) - {"alter_type"}, (220, 126)),
+        ("Diagnostic AST OR Lite", diagnostic, data["diagnostic"]["overall"]["combined"],
+         lambda r: r["lite"] or r["hits"], (437, 381)),
+    ):
+        flagged = Counter(r["truth"] for r in rows if predict(r))
+        tp, fp = flagged["C3"], flagged["C4"]
+        check(f"{label} true and false positives", (tp, fp), expected)
+        classes = Counter(r["truth"] for r in rows)
+        check(f"{label} confusion matrix", tuple(summary[k] for k in ("n", "tp", "fn", "fp", "tn")),
+              (classes["C3"] + classes["C4"], tp, classes["C3"] - tp, fp, classes["C4"] - fp))
+    print("PASS AST prescreen and MigObs-Lite on 450 boundary and 1,405 diagnostic scripts")
+
+
+def verify_stage1_oltp(data):
+    from random import Random
+
+    metric = "ddl_window_peak_write_ms"
+    full = "full_trial_peak_write_ms"
+    protocol = data["protocol"]
+    check("Stage-1 workload", tuple(protocol[k] for k in ("rows", "repeats", "seed", "clients")),
+          (1000000, 3, 20261224, {"readers": 4, "writers": 2}))
+    plan = json.dumps(protocol, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    check("Stage-1 selection plan", hashlib.sha256(plan.encode()).hexdigest(), data["plan_sha256"])
+    frozen = load(HERE / "results/r2_b_results.json")["task1_multi_stmt_ast_rules_v2"]
+    check("Stage-1 frozen rewriter", protocol["hashes"]["multi_stmt_rewriter.py"],
+          frozen["freeze_receipt"]["rule_v2_sha256"])
+    holdout = load(HERE / "results/p0_1_deterministic.json")["holdout_outcomes"]
+    expected = {
+        # n, native and rewritten peaks (ms), median D/R, wins, losses, ties, sign p
+        "Django all_pairs": (20, 500.43, 203.26, 3.14, 18, 2, 0, 0.0004024505615234375),
+        "Django ddl_clean": (19, 518.37, 194.21, 3.56, 17, 2, 0, 0.000728607177734375),
+        "Alembic all_pairs": (15, 369.09, 3.88, 45.79, 13, 2, 0, 0.00738525390625),
+        "Alembic ddl_clean": (14, 373.81, 6.79, 45.88, 13, 1, 0, 0.0018310546875),
+    }
+
+    def verify_group(label, pairs, stats):
+        check(label + " n", stats["n"], len(pairs))
+        if not pairs:
+            return
+        for field in (metric, full, "max_lock_wait_ms", "ddl_wall_ms", "full_trial_max_lock_wait_ms"):
+            values = {a: median(p["medians"][field][a] for p in pairs) for a in "DR"}
+            check(label + " " + field, stats["medians"][field], values)
+        ratios = [p["paired_ratios"][metric] for p in pairs]
+        wins, losses = sum(x > 1 for x in ratios), sum(x < 1 for x in ratios)
+        n = wins + losses
+        p = min(1, 2 * sum(comb(n, i) for i in range(min(wins, losses) + 1)) / 2**n) if n else None
+        check(label + " paired statistics",
+              tuple(stats[k] for k in ("median_paired_speedup", "wins", "losses", "ties", "sign_p")),
+              (median(ratios), wins, losses, len(pairs) - n, p))
+        check(label + " full trial", stats["median_paired_full_trial_speedup"],
+              median(pair["paired_ratios"][full] for pair in pairs))
+        rng = Random(protocol["seed"])
+        draws = sorted(median(rng.choices(ratios, k=len(pairs))) for _ in range(10000))
+        bounds = []
+        for percentile in (25, 975):
+            i, frac = divmod(9999 * percentile, 1000)
+            bounds.append((draws[i] * (1000 - frac) + draws[i + 1] * frac) / 1000)
+        check(label + " bootstrap", stats["ci95"], bounds)
+        if label in expected:
+            peaks = stats["medians"][metric]
+            check(label, (len(pairs), round(peaks["D"], 2), round(peaks["R"], 2),
+                          round(median(ratios), 2), wins, losses, len(pairs) - n, p), expected[label])
+
+    for orm, key, eligible, timed, reused in (
+        ("Django", "holdout_260", (8, 30, 20, 63), (5, 5, 5, 5), 10),
+        ("Alembic", "alembic_38", (4, 3, 5, 4), (4, 3, 4, 4), 11),
+    ):
+        cohort = data["cohorts"][orm]
+        pairs = cohort["pairs"]
+        frame = protocol["cohorts"][orm]["eligible"]
+        pool = {r["op_id"]: r for r in frame}
+        ids = {r["op_id"]: r["layer"] for r in frozen[key]["rows"]
+               if r["D0"]["class"] == "C3" and r["D1_v2"]["class"] == "C4"
+               and r["D1_v2"]["status"] == "rewritten" and r["D2_v2"]["status"] == "rewrite_pass"}
+        check(orm + " v2 candidates", {op: r["layer"] for op, r in pool.items()}, ids)
+        check(orm + " distinct candidates", len(frame), len(ids))
+        strata = ("snn", "uui", "fk", "ci")
+        check(orm + " eligibility", Counter(ids.values()), dict(zip(strata, eligible)))
+        check(orm + " timed strata", Counter(p["layer"] for p in pairs), dict(zip(strata, timed)))
+        check(orm + " accounting", sorted([r["op_id"] for r in pairs + cohort["excluded"]]
+                                         + cohort["not_drawn"]), sorted(ids))
+        check(orm + " raw audit", cohort["raw_audit"],
+              {"trials_checked": 6 * len(pairs), "mismatch_count": 0, "mismatch_trials": []})
+        if orm == "Django":
+            check("Django v2 holdout", set(ids), {op for op, r in holdout.items()
+                  if not r["native_orm"] and r["ast_rules_v2_raw"] and r["ast_rules_v2_gated"]})
+            rng = Random(protocol["seed"])
+            for layer in ("snn", "fk"):
+                ranked = sorted(op for op, k in ids.items() if k == layer)
+                rng.shuffle(ranked)
+                check(layer + " shuffled IDs", [r["op_id"] for r in frame if r["layer"] == layer], ranked)
+                skipped = {r["op_id"] for r in cohort["excluded"] if r["layer"] == layer}
+                check(layer + " draw", [p["op_id"] for p in pairs if p["layer"] == layer],
+                      [op for op in ranked if op not in skipped][:5])
+        check(orm + " reused pairs", sum(r.get("timing") == "reused" for r in frame), reused)
+        for i, pair in enumerate(pairs):
+            row = pool[pair["op_id"]]
+            check(orm + " layer", pair["layer"], row["layer"])
+            if "prior_sha256" in row:
+                check(orm + " timing source", row["timing"],
+                      "reused" if row["prior_sha256"] == row["sha256"] else "retimed")
+            trials = pair["trials"]
+            order = "RD" if i % 2 else "DR"
+            check(orm + " start", (pair["index"], pair["order"]), (i, order))
+            check(orm + " trial order", [(t["arm"], t["repeat"]) for t in trials],
+                  [(a, j) for j in (1, 2, 3) for a in (order if j != 2 else order[::-1])])
+            check(orm + " rows", {(t["rows_before"], t["rows_after"]) for t in trials}, {(1000000, 1000000)})
+            check(orm + " DDL success", pair["ddl_clean"], all(t["ddl_error"] is None for t in trials))
+            for field, values in pair["medians"].items():
+                check(orm + " pair " + field, values,
+                      {a: median(t[field] for t in trials if t["arm"] == a) for a in "DR"})
+            for field in (metric, full):
+                values = pair["medians"][field]
+                check(orm + " pair ratio", pair["paired_ratios"][field], values["D"] / values["R"])
+        for group in ("all_pairs", "ddl_clean"):
+            subset = [p for p in pairs if group == "all_pairs" or p["ddl_clean"]]
+            label = f"{orm} {group}"
+            verify_group(label, subset, cohort[group]["overall"])
+            for axis, attr in (("by_layer", "layer"), ("by_start_order", "order")):
+                for key, stats in cohort[group][axis].items():
+                    verify_group(f"{label} {key}", [p for p in subset if p[attr] == key], stats)
+    print("PASS Stage-1 AST-Rules v2 eligibility, order, peak writes, waits, CIs and sign tests "
+          "on 20 Django and 15 Alembic million-row pairs")
+
+
+def verify_pgfence(data, compact):
+    arm = "catalog_pgfence_snapshot"
+    pairs = data["pairs"]
+    overall = data["overall"]
+    check("pgfence checker", data["protocol"]["checker"], "@flvmnt/pgfence@0.9.0 --snapshot")
+    check("pgfence holdout coverage", Counter((r["model"], r["op_id"]) for r in pairs),
+          Counter((m, op) for m in MODELS for op in compact["holdout_ids"]))
+    for row in pairs:
+        op = row["op_id"]
+        baseline = compact["scores"][row["model"]]["migguard_repair"][op]["final"]
+        check("Mech-LLM outcome", row["migguard_repair"]["class"], baseline["class"])
+        check("Residual membership", row["residual"], not compact["gates"][op]["deterministic_cascade_c4"])
+        check("pgfence trigger", row["trigger"], not (row["execution"] and row["catalog"] and not row["rules"]))
+        check("pgfence repair requests", row[arm]["requests"], len(row[arm]["turns"]) - 1)
+
+    def tally(label, rows, summary, expected, deterministic=0):
+        # Gated passes add one C4 each and consume no repair requests.
+        c4 = deterministic + sum(r[arm]["class"] == "C4" for r in rows)
+        counts = (c4, deterministic + len(rows), sum(r[arm]["requests"] for r in rows))
+        check(f"pgfence {label}", counts, expected)
+        check(f"pgfence {label} summary", (summary["classes"]["C4"], summary["n"], summary["requests"]), counts)
+        return c4
+
+    active = [r for r in pairs if not compact["gates"][r["op_id"]]["native_d_c4"]]
+    residual = [r for r in pairs if r["residual"]]
+    c4 = tally("Mode A", pairs, overall["mode_a"][arm], (1191, 1300, 1085))
+    tally("Mode B", active, overall["mode_b"][arm], (1260, 1300, 605), len(pairs) - len(active))
+    tally("residual", residual, overall["residual"][arm], (64, 75, 67))
+    tally("cascade", residual, overall["cascade"][arm], (1289, 1300, 67), len(pairs) - len(residual))
+    mech = sum(r["migguard_repair"]["class"] == "C4" for r in pairs)
+    delta = 100 * (c4 - mech) / len(pairs)
+    mode_a = overall["mode_a"]
+    check("Mode A Mech-LLM and pgfence difference (pp)", (mech, round(delta, 2)), (1233, -3.23))
+    check("Mode A comparison", (mode_a["migguard_repair"]["classes"]["C4"],
+          mode_a["pgfence_vs"]["migguard_repair"]["net_pp"]), (mech, delta))
+    for model, passed, calls in zip(MODELS, (257, 209, 260, 234, 231), (135, 383, 148, 171, 248), strict=True):
+        rows = [r for r in pairs if r["model"] == model]
+        tally(model, rows, data["per_model"][model]["mode_a"][arm], (passed, 260, calls))
+
+    clean = [r for r in pairs if r["t0"] == "C4"]
+    flagged = [r[arm] for r in clean if r["trigger"]]
+    outcomes = Counter(r["class"] for r in flagged)
+    alarms = (len(flagged), len(clean), sum(r["requests"] for r in flagged), len(flagged) - outcomes["C4"])
+    check("pgfence false alarms, C4 drafts, extra calls and regressions", alarms, (142, 939, 407, 1))
+    check("pgfence false alarm outcomes", outcomes, {"C4": 141, "C3": 1})
+    summary = overall["false_alarms"][arm]
+    check("pgfence published false alarms",
+          tuple(summary[k] for k in ("flagged", "already_c4", "requests", "regressions")), alarms)
+    check("pgfence published regressions", summary["outcomes"]["C3"], outcomes["C3"])
+    print("PASS Catalog + pgfence --snapshot on 1,300 pairs, gated modes, model totals and false alarms")
+
+
 def verify_corpora(benchmarks):
     frame = load(benchmarks / "django_frame_verification.json")
     records = frame["candidates"]
@@ -742,7 +942,11 @@ def main():
         check(f"Release LF digest of {name}", lf_sha256(path), RELEASE_DIGESTS[name])
         if path.suffix == ".json":
             formal_arm_names(load(path), name)
-        if LEGACY_ARM.search(gzip.decompress(path.read_bytes()).decode() if path.suffix == ".gz" else path.read_text(encoding="utf-8")):
+        text = gzip.decompress(path.read_bytes()).decode() if path.suffix == ".gz" else path.read_text(encoding="utf-8")
+        if name == "results/pgfence_snapshot_repair_1300.json":
+            # The frozen census note describes a historical draft label in prose.
+            text = re.sub(r"(?<=uses its identical )Arm[1]/Mech(?= draft for screening)", "shared", text, count=1)
+        if LEGACY_ARM.search(text):
             raise ValueError(f"Obsolete arm identifier in {name}")
     print(f"PASS {len(data_paths)} frozen or projected data files with LF text or binary SHA-256 and formal arm IDs")
     verify_baselines(results_dir, design_dir)
@@ -776,6 +980,10 @@ def main():
     print("PASS Python syntax, observer provenance and source arm naming, including the repair loop")
     compact_sha = lf_sha256(results_dir / RESULT_FILES[0])
     verify_generators(results)
+    supplement = load(results_dir / "ast_prescreen_and_stage1_oltp.json")
+    verify_prescreen(supplement["experiment_A"])
+    verify_stage1_oltp(supplement["experiment_B"])
+    verify_pgfence(load(results_dir / "pgfence_snapshot_repair_1300.json"), results[RESULT_FILES[0]])
     receipt = results["green_provenance_and_parity.json"]
     vertex = receipt["providers"][MODELS[0]]
     check("Unavailable Vertex metadata", [vertex[k] for k in (

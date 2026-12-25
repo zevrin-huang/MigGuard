@@ -17,7 +17,7 @@ def timeline(p, times):
     p.text(44, 41.4, "Pass 0 · drop CHECK", 7.25)
     p.box(85, 26, 231, 47.5, RED, RED_SOFT, .8)
     p.text(158, 32.2, "AccessExclusiveLock · full scan", 7.8, RED, bold=True)
-    p.text(158, 41.4, f"Ctrl. scan: {times[100_000]:.1f} ms (100K) → {times[5_000_000]:.1f} ms (5M)",
+    p.text(158, 41.4, f"Scan: {times[100_000]:.1f} ms (100K) → {times[5_000_000]:.1f} ms (5M)",
            7.1, INK)
     end = 236.75
     arrivals = range(93, 231, 16)
@@ -38,7 +38,7 @@ def timeline(p, times):
     for x in (98, 194):
         p.line([(x, 73.5), (x, 81.5)], TEAL, 2.35)
     p.text(146, 77.5, "metadata only", 7.15, TEAL)
-    p.text(3, 87.5, "No E5 scan", 7.4, TEAL, align="left")
+    p.text(3, 87.5, "no full scan", 7.4, TEAL, align="left")
     p.line([(85, 87.5), (231, 87.5)], SLATE, .55)
     for x in arrivals:
         p.arrow([(x, 90.8), (x, 83.5)], TEAL, .8, head=3)
@@ -46,14 +46,15 @@ def timeline(p, times):
 
 def worked_trace(p):
     p.line([(3, 95), (236.75, 95)], SLATE, .5)
-    p.title(119.88, 100.7, "(b)  Worked MigOracle + CSEF trace (8-row fixture)")
+    p.title(119.88, 100.7, "(b)  Worked MigOracle trace (8-row fixture)")
     p.text(119.88, 110.4, "ALTER TABLE t ALTER c SET NOT NULL, DROP CONSTRAINT c_nn;", 7.15)
     p.box(3, 115.4, 236.75, 125.9, "none", RED_TINT)
     p.text(8, 120.65, "M  ·  MigObs", 7.55, RED, bold=True, align="left")
-    p.text(61, 120.65, "E5=1  (excess over DAMP=0)", 7.55, align="left")
-    p.text(231, 120.65, "→  C3", 8, RED, bold=True, align="right")
+    p.text(61, 120.65, "E5=1 scan,  allowance 0", 7.55, align="left")
+    p.text(231, 120.65, "→  C3 avoidable", 8, RED, bold=True, align="right")
 
-    p.text(8, 131.7, "CSEF", 7.6, NAVY, bold=True, align="left")
+    p.text(8, 131.7, "Feedback", 7.6, NAVY, bold=True, align="left")
+    p.text(8, 140.6, "(CSEF)", 7.3, NAVY, align="left")
     p.text(61, 131.7, "[AVOIDABLE_LOCK_SCAN]  E5: split", 7.4, NAVY, bold=True, align="left")
     p.text(61, 140.6, "SET NOT NULL and DROP CONSTRAINT", 7.3, NAVY, align="left")
     p.text(8, 151.4, "M′", 7.8, TEAL, bold=True, align="left")
@@ -61,10 +62,9 @@ def worked_trace(p):
     p.text(61, 160.3, "ALTER TABLE t DROP CONSTRAINT c_nn;", 7.3, align="left")
     p.box(3, 165, 236.75, 174.6, "none", TEAL_TINT)
     p.text(8, 169.8, "M′  ·  MigObs", 7.55, TEAL, bold=True, align="left")
-    p.text(61, 169.8, "E5=0  ·", 7.55, align="left")
-    p.text(89.5, 169.8, "D", 7.55, style="italic", align="left")
-    p.text(95.6, 169.8, "-Cat match", 7.55, align="left")
-    p.text(231, 169.8, "→  C4", 8, TEAL, bold=True, align="right")
+    p.text(61, 169.8, "E5=0,  matches", 7.55, align="left")
+    p.text(116.3, 169.8, "D", 7.55, style="italic", align="left")
+    p.text(231, 169.8, "→  C4 pass", 8, TEAL, bold=True, align="right")
 
 
 def build_motivation(replay, output_dir):

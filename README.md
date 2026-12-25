@@ -56,7 +56,14 @@ Consider a validated `CHECK (c IS NOT NULL)` constraint. Combining `SET NOT NULL
 
 ## Scope of This Release
 
-The checkout includes [358 Django and Alembic operations](benchmarks/), [450 boundary probes](benchmarks/boundary_450_dataset.jsonl), the [104-pair timing design](benchmarks/green_oltp_design.json), [blind audits](eval_harness/audits/) and [frozen results](results/). Inspect the inputs and preview a replay from the repository root with Python alone.
+The verifier pins 44 files by SHA-256, including [21 result JSON files](results/). The checkout includes [358 Django and Alembic operations](benchmarks/), [450 boundary probes](benchmarks/boundary_450_dataset.jsonl), the [104-pair timing design](benchmarks/green_oltp_design.json) and [blind audits](eval_harness/audits/).
+
+Two supplementary files support offline checks.
+
+- [AST prescreen and Stage-1 OLTP](results/ast_prescreen_and_stage1_oltp.json) records predictions for 450 boundary and 1,405 diagnostic scripts, plus million-row peak write latencies for 20 Django and 15 Alembic operations across SET NOT NULL, ADD UNIQUE, ADD FK and CREATE INDEX. The median paired peak-write speedup with AST-Rules v2 was 3.14× for Django (3.56× across 19 DDL-clean pairs) and 45.79× for Alembic (45.88× across 14 DDL-clean pairs).
+- [Catalog + pgfence --snapshot](results/pgfence_snapshot_repair_1300.json) records 1,300 Django draft outcomes across five models. In Mode A, 1,191 passed compared with 1,233 for mechanism feedback. The file also covers native and deterministic gates, repair requests and false alarms.
+
+Inspect the inputs and preview a replay from the repository root with Python alone.
 
 ```sh
 python -B eval_harness/export_runnable_inputs.py --summary
@@ -97,4 +104,4 @@ If you use MigGuard or its benchmark, cite the manuscript listed under `preferre
 | Zebin Huang, Youhuan Li, Qin Wang, Yuncheng Shi, Yijun Huang, Kui Xiong | Hunan University, China |
 | Quanqing Xu, Chuanhui Yang | OceanBase, Ant Group, China |
 
-[Youhuan Li](mailto:liyouhuan@hnu.edu.cn) is the corresponding author. The software authors are listed separately in the citation file. The artifact is available under the [MIT license](LICENSE).
+[Youhuan Li](CITATION.cff) is the corresponding author. The software authors are listed separately in the citation file. The artifact is available under the [MIT license](LICENSE).

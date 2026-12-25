@@ -15,7 +15,7 @@ METRIC, REPAIR = "write_max_ms", "migguard_repair"
 
 
 IDENTICAL = dict(color=LIGHT_SLATE, lw=.45)
-DISTINCT = dict(color=TEAL, lw=.8, ls=(0, (3, 1.5)))
+DISTINCT = dict(color=INK, lw=.8, ls=(0, (3, 1.5)))
 
 
 def no_trial(p, x, y):
@@ -53,7 +53,7 @@ def paired(p, replay):
     ax.set_xlim(0, 135)
     ax.axvline(67.5, color="#929ba3", lw=.65, ls=DASH)
     ticks = []
-    for i, (key, label, color) in enumerate([("A", "Hazard", NAVY), ("B", "Random", TEAL)]):
+    for i, (key, label, color) in enumerate([("A", "Hazard", INK), ("B", "Random", INK)]):
         cohort = replay["cohorts"][key]
         stats = cohort["metrics"][METRIC]
         pairs = [r for r in replay["pair_medians"] if r["cohort"] == key]
@@ -72,7 +72,7 @@ def paired(p, replay):
             assert ax.get_ylim()[0] < min(ys) <= max(ys) < ax.get_ylim()[1]
             values.append(ys)
             if key == "A":
-                ax.plot(xs, ys, lw=.55, color=NAVY, alpha=.33, zorder=2)
+                ax.plot(xs, ys, lw=.55, color=SLATE, alpha=.4, zorder=2)
             else:
                 ax.plot(xs, ys, **(IDENTICAL if pair["sql_byte_identical"] else DISTINCT))
 
@@ -81,8 +81,8 @@ def paired(p, replay):
         assert medians == [median(v) for v in zip(*values)]
         # B is bimodal. Its marginal medians obscure the near-parity paired ratio.
         if key == "A":
-            ax.plot(xs, medians, ls="none", marker="o", ms=4.65, mew=1.2,
-                    mec=color, mfc=WHITE, zorder=5)
+            for x, m, c in zip(xs, medians, (NAVY, TEAL)):
+                ax.plot(x, m, ls="none", marker="o", ms=4.65, mew=1.2, mec=c, mfc=WHITE, zorder=5)
         speedup = stats["paired_median_speedup"]
         wins, losses = stats["wins"], stats["losses"]
         assert isclose(median(a / b for a, b in values), speedup)
@@ -95,10 +95,10 @@ def paired(p, replay):
         p.line([(center - 30, 38), (center - 30, 35.6),
                 (center + 30, 35.6), (center + 30, 38)], color, .65)
     ax.set_xticks(ticks, ["Comp.", "Mech-LLM"] * 2)
-    p.page.plot(6, 155.5, "o", ms=4, mew=1, mfc=WHITE, mec=NAVY)
+    p.page.plot(6, 155.5, "o", ms=4, mew=1, mfc=WHITE, mec=INK)
     p.text(11, 155.5, "A median", 7.15, align="left")
     p.text(51, 155.5, "A/B: Paired speedup (wins/losses)", 7.15, align="left")
-    p.text(4, 164.2, "B", 7.1, TEAL, bold=True, align="left")
+    p.text(4, 164.2, "B", 7.1, INK, bold=True, align="left")
     for x, style, label in [(14, IDENTICAL, f"Identical SQL ({len(identical)})"),
                             (94, DISTINCT, f"Distinct SQL ({len(distinct)})")]:
         p.page.plot([x, x + 12], [164.2, 164.2], **style)
@@ -210,7 +210,7 @@ def convoy(p, scale):
             else:
                 ax.text(n + .85, i + delta, f"{n:g}", size=7.5, color=color, weight="bold",
                         va="center", ha="left")
-    p.text(435, 161.7, "Median peak waiting sessions", 7.6, BLACK)
+    p.text(503, 161.7, "Median peak waiting sessions", 7.6, BLACK, align="right")
 
 
 def main():

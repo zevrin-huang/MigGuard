@@ -17,7 +17,9 @@ The paper reports multiple routes. Mode A reviews every model draft. Mode B firs
 | Alembic transfer | Mech-LLM produced **189/190** C4 outcomes on 38 operations across five models. Catalog + Squawk produced 188/190. |
 | MigObs-Lite parity | Across all scored turns, verdict categories agreed on **11,999/12,006 Django** and **1,374/1,375 Alembic** turns. Exact executable-loop agreement for Mech-LLM was 1,716/1,718 and 194/194, respectively. |
 
-The Cascade residual set contains 15 operations across five models. Mode A contains all 260 operations across the same five models. The registered generator IDs are `default`, `zero_dt_prompt`, `zero_dt_protocol`, `squawk_k3`, `catalog_only`, `catalog_squawk` and `migguard_repair`. See the [Django scores](../results/green_holdout_260_scores_compact.json), [Django analysis](../results/green_holdout_260_analysis.json) and [Alembic analysis](../results/green_alembic_38_analysis.json).
+The Cascade residual set contains 15 operations across five models. Mode A contains all 260 operations across the same five models. The registered generator IDs in the 9,980-trajectory archive are `default`, `zero_dt_prompt`, `zero_dt_protocol`, `squawk_k3`, `catalog_only`, `catalog_squawk` and `migguard_repair`. See the [Django scores](../results/green_holdout_260_scores_compact.json), [Django analysis](../results/green_holdout_260_analysis.json) and [Alembic analysis](../results/green_alembic_38_analysis.json).
+
+The supplementary [schema-aware pgfence --snapshot repair file](../results/pgfence_snapshot_repair_1300.json) evaluates an eighth policy across all 1,300 Django draft pairs using the same five first-party models. In Mode A it reaches 1,191/1,300 C4 passes with 1,085 scored repair requests (versus 1,233/1,300 and 587 for Mech-LLM, paired p = 5.71e−8 on passes and 45.9% fewer calls), flagging 142/939 already-C4 drafts (407 wasted calls and 1 C3 regression). In Mode B it reaches 1,260/1,300 (605 requests), and under the Cascade it resolves 64/75 residual pairs (1,289/1,300 total, 67 requests).
 
 ### Advisory sensitivity
 
@@ -48,6 +50,8 @@ Cohort A tests whether oracle-selected C3/C4 hazard contrasts translate into pea
 **Comparator mix matters.** In cohort A, 38 of the 43 timed pairs used unhinted Default as the comparator and five used Catalog + Squawk. In cohort B, the 57 clean pairs included 46 with byte-identical SQL. The 11 distinct-SQL pairs had a median paired ratio of 1.01×.
 
 Both fixture strategies rejected A022 because of a foreign-key cycle before any timing trial began. Six timed pairs (A001, A023, A026, A030, B020, B041) had terminal DDL errors on both candidates in all repeats. In B059 both candidates completed DDL, while concurrent writers recorded six check violations under Mech-LLM and five lock timeouts under Catalog + Squawk. The analysis includes the successful-DDL sensitivity results and per-pair SQLSTATEs. [Design](../benchmarks/green_oltp_design.json) · [Selection checks](../benchmarks/green_oltp_firewall.json) · [Replay analysis](../results/green_oltp_replay_analysis.json)
+
+**Counterbalanced Stage-1 AST-Rules replays.** The [AST prescreen and Stage-1 OLTP file](../results/ast_prescreen_and_stage1_oltp.json) (`experiment_B`) additionally times Stage-1 AST-Rules v2 against native DDL across 210 counterbalanced 1M-row trials spanning four strata (`SET NOT NULL`, `ADD UNIQUE`, `ADD FK` and `CREATE INDEX`). Median paired peak-write speedups are **3.14×** on Django (n = 20, 95% CI 1.79–9.64, p = 4.02e−4; **3.56×** across 19 DDL-clean pairs) and **45.79×** on Alembic (n = 15, 95% CI 3.40–72.41, p = 0.0074; **45.88×** across 14 DDL-clean pairs), with both arm-order starts consistent.
 
 ### Concurrent writes
 

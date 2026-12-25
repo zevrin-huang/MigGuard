@@ -134,22 +134,25 @@ def accuracy(p, matrix, hard_n):
         ax.grid(axis="x", zorder=0)
         for y in (positions[3] + .51, positions[-1] - .56):
             ax.axhline(y, color="#a2abb1", lw=.55, ls=(0, (3, 2)), zorder=1)
+        for i in (0, 1, 2, 4, 5, 6, 7, 8, 9):
+            ax.axhline(positions[i] + .5, color="#d8dde2", lw=.5, zorder=0)
 
-    series = [(NAVY, "o", "Mode A"), (TEAL, "s", "Mode B"),
-              (OCHRE, "D", f"{hard_n}-op residual")]
-    cascade = (TEAL, "*", "Cascade")
-    lanes = {1: (0,), 2: (-.22, .22), 3: (-1/3, 0, 1/3)}
-    sizes = {"o": 2.4, "s": 2.4, "D": 1.75, "*": 4.8}
+    series = [(INK, "o", "Mode A"), (INK, "O", "Mode B"),
+              (INK, "P", f"{hard_n}-op residual")]
+    cascade = (INK, "*", "Cascade")
+    lanes = {1: (0,), 2: (-.2, .2), 3: (-.3, 0, .3)}
+    row_color = {name: c for name, c, _ in ARMS.values()}
+    sizes = {"o": 2.4, "O": 2.4, "P": 2.6, "*": 4.8}
 
     def symbol(color, mark):
-        return dict(ls="none", marker=mark, color=color, ms=sizes[mark], mew=.45,
-                    mec=color if mark in "o*" else INK,
-                    mfc={"o": WHITE, "*": INK}.get(mark, color))
+        return dict(ls="none", marker=mark.lower() if mark == "O" else mark, color=color, ms=sizes[mark],
+                    mew=.7 if mark == "O" else .3, mec=color, mfc=WHITE if mark == "O" else color)
 
     for y, (name, results) in zip(positions, matrix, strict=True):
         available = [(series[i], r) for i, r in enumerate(results) if r is not None]
         for dy, (style, (middle, (lo, hi))) in zip(lanes[len(available)], available, strict=True):
-            color, mark, _ = cascade if y == positions[-1] else style
+            _, mark, _ = cascade if y == positions[-1] else style
+            color = row_color.get(name, INK)
             for ax in (overview, detail):
                 if ax is detail:
                     if middle < 85:
@@ -159,10 +162,10 @@ def accuracy(p, matrix, hard_n):
                 ax.errorbar(middle, y + dy, xerr=[[middle-lo], [hi-middle]], fmt="none",
                             ecolor=color, capsize=.8, capthick=.65, lw=.8, zorder=2)
                 ax.plot(middle, y + dy, **symbol(color, mark), zorder=3)
-            if (mark == "D" and name in ("Default", "Catalog + Squawk", "Mech-LLM")) or mark == "*":
+            if (mark == "P" and name in ("Default", "Catalog + Squawk", "Mech-LLM")) or mark == "*":
                 overview.annotate(f"{middle:.1f}" if middle else "0", (lo, y + dy),
                                   xytext=(-4 if middle else 4, 0), textcoords="offset points",
-                                  size=7.2, color=INK if mark == "*" else OCHRE_TEXT,
+                                  size=7.2, color=color,
                                   weight="bold", va="center", ha="right" if middle else "left")
     handles = [Line2D([], [], label=label, **symbol(color, mark))
                for color, mark, label in [*series, cascade]]

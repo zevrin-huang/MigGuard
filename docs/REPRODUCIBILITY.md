@@ -11,7 +11,7 @@ python -m pip install "PyYAML>=6.0"
 python -B verify_reproducibility.py
 ```
 
-The [verifier](../verify_reproducibility.py) should finish with `PASS Green release checks`. It checks the hashes of 42 data files, validates the SQL triples, recomputes Django scores from operation-level records, checks transfer results, rebuilds both audit samples and bootstrap summaries, and verifies the first author's adjudication. It recomputes paired peak-write statistics from the 618 recorded trials.
+The [verifier](../verify_reproducibility.py) should finish with `PASS Green release checks`. It checks the hashes of 44 data files, validates the SQL triples, recomputes Django scores from operation-level records, checks transfer results, rebuilds both audit samples and bootstrap summaries, and verifies the first author's adjudication. It recomputes paired peak-write statistics from the 618 recorded trials and verifies the supplementary AST prescreen, counterbalanced Stage-1 OLTP replays, and 1,300-pair `Catalog + pgfence --snapshot` repair checks.
 
 By default, the verifier checks the **inventory** of raw files against the trial list and the frozen recheck summary. The optional `--oltp-streams` flag checks the downloaded bytes for each stream. Both paths use saved measurements. [Run a new PostgreSQL trial](EXPERIMENTS.md#replay-the-oltp-design) to collect new timings.
 

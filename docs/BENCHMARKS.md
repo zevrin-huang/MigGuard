@@ -99,3 +99,5 @@ For live replay, review the SQL first. Use a disposable Linux environment with P
 ## Observer boundary cases
 
 MigObs-Lite and MigOracle agreed on all 1,405 diagnostic pass decisions. The separate [450-script boundary suite](../benchmarks/boundary_450_dataset.jsonl) tests observer blind spots directly. MigObs-Lite matched exact event counts on 334/450 scripts and detected 61.4% of the labeled hazards. See `partition_summaries` in the [boundary results](../results/r2_d_kernel_necessity.json) for the breakdown by slice.
+
+The [AST prescreen sensitivity file](../results/ast_prescreen_and_stage1_oltp.json) (`experiment_A`) also records combining a `pglast` AST prescreen with MigObs-Lite across all 450 boundary probes and 1,405 diagnostic scripts: boundary recall rises to 220/220 (100%), while boundary false positives climb from 6/230 (2.6%) to 155/230 (67.4%) and 381/870 (43.8%) diagnostic C4 scripts are flagged.

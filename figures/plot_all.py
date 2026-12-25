@@ -223,7 +223,7 @@ def system_layers(p, rows, loc, version, orm, counts, tpr):
     p.text(108.9, 21.6, "S", 8.4, style="italic")
     p.text(117.8, 23.25, "pre", 7.1)
     p.text(126.3, 21.6, f"+ {rows}-row fixture", 8.05, align="left", bold=True)
-    p.text(125, 32.5, "Native D, candidate M", 7.6)
+    p.text(125, 32.5, "Native $D$, candidate $M$", 7.6)
 
     def layer(top, bottom, title, color=INK):
         p.box(3, top, 247, bottom, "none", PALE)
@@ -254,8 +254,10 @@ def system_layers(p, rows, loc, version, orm, counts, tpr):
 
     p.box(8, 104, 242, 123.5)
     p.text(125, 109.7, "MigOracle", 8.1, bold=True)
-    p.text(125, 118.7, "D-Catalog diff + DAMP allowances → C1–C4 & CSEF", 7.55)
+    p.text(125, 118.7, "Catalog and data diff + DAMP allowances → C1–C4", 7.55)
     p.arrow([(125, 123.5), (125, 133.6)])
+    p.text(242, 99.5, "C4: accept", 7.5, TEAL, bold=True, align="right")
+    p.text(242, 139, "C1–C3: repair with CSEF", 7.5, INK, align="right")
     p.box(8, 148.5, 116, 162, TEAL, TEAL_TINT)
     p.box(134, 148.5, 242, 162, TEAL, TEAL_TINT)
     p.text(62, 155.25, "Stage 1: AST-Rules", 7.6)
@@ -265,7 +267,7 @@ def system_layers(p, rows, loc, version, orm, counts, tpr):
     # Leave a gap in the feedback path for its rotated label.
     p.line([(242, 155.25), (256, 155.25), (256, 129)], SLATE, .7)
     p.arrow([(256, 53), (256, 26.5), (205.4, 26.5)], SLATE, .7)
-    p.text(256, 91, "Revised candidate M", 7.4, SLATE, rotation=90)
+    p.text(256, 91, "Revised candidate", 7.4, SLATE, rotation=90)
 
 
 def routes(p):
@@ -284,15 +286,15 @@ def routes(p):
         p.text(277, y, mode, 7.75, BLACK, align="left", bold=True)
         p.text(328, y, route, 7.75, BLACK, align="left")
 
-    p.text(386, 95.5, "Raw vs. DAMP verdict logic", 8.1, NAVY, bold=True)
-    p.text(386, 107, "Excess = raw E1–E6 events in M − DAMP(D) allowances", 7.7)
+    p.text(386, 95.5, "MigOracle verdict logic", 8.1, BLACK, bold=True)
+    p.text(386, 107, "Excess = raw E1–E6 events in $M$ − DAMP($D$) allowances", 7.7)
     for y, verdict, test, tag in [
         (121, "C1", "Execution failure", "[EXEC]"),
         (133.5, "C2", "$D$-Catalog or seed diff", "[SCHEMA_DIFF]"),
         (146, "C3", "Match, excess events", "[AVOIDABLE_LOCK_SCAN]"),
         (158.5, "C4", "Match, no excess", "Pass"),
     ]:
-        color = TEAL if verdict == "C4" else INK
+        color = {"C4": TEAL, "C3": RED}.get(verdict, INK)
         p.text(277, y, verdict, 7.7, color, bold=True, align="left")
         p.text(294, y, test, 7.45, color, align="left")
         p.text(379, y, "CSEF  " + tag if verdict != "C4" else tag, 7.2,
@@ -495,7 +497,7 @@ def checker_heatmap(baselines, checkers, audit):
         silent_rates[tool] = rate
         if rate:
             silent.barh(row, rate, height=.59, color=OCHRE, edgecolor=OCHRE_TEXT, lw=.4)
-        p.text(395, y, f"{rate:.1f}" + (" (D)" if direct else ""), 7.3, align="right")
+        p.text(395, y, f"{rate:.1f}" , 7.3, align="right")
         ms = result["latency_ms"]["median_ms"]
         latency.barh(row, ms - 1, left=1, height=.59, color=SLATE, edgecolor=LIGHT_SLATE, lw=.4)
         p.text(499, y, f"{ms:.1f}" if ms < 100 else f"{ms:,.0f}", 7.3, align="right")
@@ -509,13 +511,10 @@ def checker_heatmap(baselines, checkers, audit):
             p.line([(x, bottom + .5), (x, bottom + 3.4)], BLACK, .7)
             label = {60: "60%", 1000: "1k"}.get(tick, str(tick))
             p.text(x, bottom + 8.7, label, 7.1, BLACK)
-    measure = "migrate_safe_measure_dynamic"
-    rates = [silent_rates[k] for k in selected if k != measure]
     p.text(5, 173.8, "Darker = higher TPR or lower FPR and error rates (%). "
            "* C4 FPR excludes Type Rewrite.", 7.2, INK, align="left")
-    p.text(5, 184.1, f"Silent C2 = no alert on a divergent script (n = {n_c2}). D = direct detection. "
-           f"† Silent C2 for selected profiles is {min(rates):.1f}–{max(rates):.1f}% (lint/trace), "
-           f"{silent_rates[measure]:.1f}% (measure).", 7.2, INK, align="left")
+    p.text(5, 184.1, f"Silent C2 = no alert on a divergent script (n = {n_c2}). AX = Squawk's availability-blocking rules. "
+           "† Selected lock profile (Section 4.1).", 7.2, INK, align="left")
     p.save("fig3_checkers_heatmap")
 
 
