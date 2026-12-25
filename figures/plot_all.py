@@ -456,8 +456,8 @@ def checker_heatmap(baselines, checkers, audit):
     ink_lum = luminance(mpl.colors.to_rgb(INK))
     for left, key in ((100, "canonical_776"), (219, "stress_llm_629")):
         width = 113 / 4
-        for col, names in enumerate([("C3", "TPR"), ("C4", "FPR*"),
-                                      ("Widen", "FPR"), ("Error /", "unsup.")]):
+        for col, names in enumerate([("C3", "TPR ↑"), ("C4", "FPR* ↓"),
+                                      ("Widen", "FPR ↓"), ("Error /", "unsup.")]):
             header(left + (col + .5) * width, *names)
         for y, (tool, _) in zip(centers, CHECKER_ROWS):
             v = matrix[key][tool]

@@ -215,7 +215,8 @@ def trajectories(p, tracks, gates):
                           xytext=(-5 if left else 5, 3), textcoords="offset points",
                           va="center", ha="right" if left else "left", size=7.2, color=color)
         offset, align = offsets[arm]
-        path.annotate(name, (stage[-1, 0], yy[-1]), xytext=offset,
+        label_text = name + (f" ({stage[-1, 0]:,})" if arm in PEERS else "")
+        path.annotate(label_text, (stage[-1, 0], yy[-1]), xytext=offset,
                       textcoords="offset points", ha=align, va="center",
                       color=color if color != OCHRE else OCHRE_TEXT, size=7.35, weight="bold")
     assert [gates[arm]["repair_requests"] for arm in PEERS] == [324, 325]
